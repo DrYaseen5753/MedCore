@@ -1,0 +1,1077 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MedCore · Block J Medicine & Psychiatry Quiz</title>
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Roboto, sans-serif;
+        }
+        body {
+            background: #f0f5f9;
+            padding: 20px;
+        }
+        .back-home {
+            background: #1A2B4C;
+            padding: 15px 30px;
+            margin-bottom: 20px;
+            border-radius: 50px;
+            max-width: 1200px;
+            margin: 0 auto 20px;
+        }
+        .back-home a {
+            color: white;
+            text-decoration: none;
+            font-size: 1.1rem;
+        }
+        .back-home i {
+            margin-right: 10px;
+        }
+        .quiz-wrapper {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 32px;
+            box-shadow: 0 20px 40px -10px rgba(26,43,76,0.2);
+            overflow: hidden;
+        }
+        .quiz-header {
+            background: #1A2B4C;
+            padding: 25px 30px;
+            color: white;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        .logo {
+            font-size: 1.9rem;
+            font-weight: 700;
+        }
+        .logo span {
+            color: #2A9D8F;
+        }
+        .badge {
+            background: #2A9D8F;
+            padding: 8px 20px;
+            border-radius: 40px;
+            font-weight: 600;
+        }
+        .score-panel {
+            background: #e9f0f9;
+            padding: 15px 30px;
+            display: flex;
+            justify-content: space-between;
+            border-bottom: 2px solid #cbd6e4;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+        .score-display {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: #1A2B4C;
+        }
+        .score-display i {
+            color: #2A9D8F;
+            margin-right: 10px;
+        }
+        .progress-text {
+            background: white;
+            padding: 8px 20px;
+            border-radius: 40px;
+            font-weight: 600;
+        }
+        .quiz-container {
+            padding: 30px;
+            max-height: 500px;
+            overflow-y: auto;
+        }
+        .question-box {
+            margin-bottom: 30px;
+            border-bottom: 1px dashed #cbd6e4;
+            padding-bottom: 25px;
+        }
+        .q-num {
+            background: #2A9D8F;
+            color: white;
+            padding: 5px 14px;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            display: inline-block;
+            margin-bottom: 15px;
+        }
+        .q-text {
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 20px;
+            color: #0a1a2f;
+            line-height: 1.5;
+        }
+        .options-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        .option-item {
+            display: flex;
+            align-items: center;
+            background: #f8fafd;
+            border: 2px solid #dee7f0;
+            border-radius: 16px;
+            padding: 12px 20px;
+            cursor: pointer;
+            transition: all 0.15s ease;
+        }
+        .option-item:hover {
+            background: #e2ecf9;
+            border-color: #2A9D8F;
+        }
+        .option-item.selected {
+            background: #d5f0ec;
+            border-color: #2A9D8F;
+        }
+        .option-prefix {
+            font-weight: 800;
+            background: white;
+            width: 30px;
+            height: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            margin-right: 18px;
+            border: 2px solid #1A2B4C;
+        }
+        .option-item.selected .option-prefix {
+            background: #1A2B4C;
+            color: white;
+        }
+        .option-text {
+            font-size: 1rem;
+            font-weight: 500;
+        }
+        .nav-buttons {
+            display: flex;
+            justify-content: space-between;
+            padding: 0 30px 30px;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+        .btn {
+            background: white;
+            border: 2px solid #1A2B4C;
+            color: #1A2B4C;
+            font-weight: 700;
+            padding: 12px 30px;
+            border-radius: 60px;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            transition: 0.2s;
+            text-decoration: none;
+        }
+        .btn-primary {
+            background: #2A9D8F;
+            border-color: #2A9D8F;
+            color: white;
+        }
+        .btn-primary:hover {
+            background: #1e7b6f;
+            transform: scale(1.02);
+        }
+        .btn:disabled {
+            opacity: 0.4;
+            pointer-events: none;
+        }
+        .review-section {
+            background: #f3f9ff;
+            border-radius: 32px;
+            padding: 30px;
+            margin: 0 30px 30px;
+            border: 2px solid #cbd6e4;
+            max-height: 500px;
+            overflow-y: auto;
+        }
+        .review-title {
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .review-item {
+            background: white;
+            border-radius: 20px;
+            padding: 18px;
+            margin-bottom: 18px;
+            border-left: 8px solid;
+        }
+        .review-correct {
+            border-left-color: #2A9D8F;
+        }
+        .review-wrong {
+            border-left-color: #e76f51;
+        }
+        .review-question {
+            font-weight: 700;
+            font-size: 1rem;
+            margin-bottom: 10px;
+        }
+        .review-meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px 30px;
+            margin: 10px 0;
+            font-size: 0.95rem;
+        }
+        .review-exp {
+            background: #f2f7fc;
+            padding: 12px;
+            border-radius: 14px;
+            margin-top: 12px;
+            font-style: italic;
+            border-left: 4px solid #2A9D8F;
+            font-size: 0.95rem;
+        }
+        .hide {
+            display: none;
+        }
+        .score-final {
+            background: #1A2B4C;
+            color: white;
+            padding: 15px 30px;
+            border-radius: 60px;
+            font-size: 1.5rem;
+            display: inline-block;
+        }
+        @media (max-width: 600px) {
+            .quiz-container, .nav-buttons { padding: 20px; }
+            .review-section { margin: 0 20px 20px; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Back to Home Link -->
+    <div class="back-home">
+        <a href="index.html"><i class="fas fa-arrow-left"></i> Back to MedCore Home</a>
+    </div>
+
+    <div class="quiz-wrapper">
+        <div class="quiz-header">
+            <div class="logo">Med<span>Core</span></div>
+            <div class="badge"><i class="fas fa-heart"></i> Block J · Medicine & Psychiatry (100 MCQs)</div>
+        </div>
+        <div class="score-panel">
+            <div class="score-display"><i class="fas fa-star"></i> <span id="scoreDisplay">0/100</span></div>
+            <div class="progress-text" id="progressText">Question 1 / 100</div>
+        </div>
+
+        <div class="quiz-container" id="quizContainer"></div>
+
+        <div class="nav-buttons">
+            <button class="btn" id="prevBtn"><i class="fas fa-arrow-left"></i> Previous</button>
+            <button class="btn btn-primary" id="submitBtn">Submit Quiz <i class="fas fa-clipboard-list"></i></button>
+            <button class="btn" id="nextBtn">Next <i class="fas fa-arrow-right"></i></button>
+        </div>
+        
+        <div id="reviewContainer" class="review-section hide"></div>
+    </div>
+
+    <script>
+        // ==================== 100 MEDICINE & PSYCHIATRY MCQs ====================
+        // Based on Block J syllabus: Alzheimer's disease, Dementia, Stroke, Seizures,
+        // Parkinson's Disease, Meningitis, Multiple Sclerosis, Transverse Myelitis,
+        // Guillain-Barre Syndrome, Myasthenia Gravis, Sleep Disorders,
+        // Depressive Disorders, Bipolar Disorder, Suicide, Anxiety Disorders,
+        // Psychotic Disorders, Schizophrenia, Personality Disorders
+        
+        const questions = [
+            // ===== ALZHEIMER'S DISEASE AND DEMENTIA (1-8) =====
+            {
+                q: "A 75-year-old man presents with gradual memory loss over 2 years, difficulty finding words, and getting lost in familiar places. Neurological exam is otherwise normal. Most likely diagnosis:",
+                options: ["Vascular dementia", "Alzheimer's disease", "Frontotemporal dementia", "Lewy body dementia", "Normal pressure hydrocephalus"],
+                correct: 1,
+                explanation: "Alzheimer's disease: insidious onset, progressive memory loss, word-finding difficulty, visuospatial impairment; normal neuro exam early."
+            },
+            {
+                q: "Which pathologic finding is characteristic of Alzheimer's disease?",
+                options: ["Lewy bodies", "Neurofibrillary tangles and amyloid plaques", "Pick bodies", "Tau inclusions in astrocytes", "Huntingtin aggregates"],
+                correct: 1,
+                explanation: "Alzheimer's: extracellular amyloid plaques (Aβ) and intracellular neurofibrillary tangles (hyperphosphorylated tau)."
+            },
+            {
+                q: "The earliest and most prominent symptom in Alzheimer's disease is:",
+                options: ["Personality changes", "Language difficulty", "Short-term memory loss", "Motor deficits", "Visuospatial impairment"],
+                correct: 2,
+                explanation: "Alzheimer's typically begins with impairment in short-term memory (hippocampal involvement)."
+            },
+            {
+                q: "Which medication is used to slow cognitive decline in Alzheimer's disease?",
+                options: ["Levodopa", "Donepezil (cholinesterase inhibitor)", "Memantine", "Both B and C", "Antipsychotics"],
+                correct: 3,
+                explanation: "Cholinesterase inhibitors (donepezil, rivastigmine, galantamine) for mild-moderate; memantine (NMDA antagonist) for moderate-severe."
+            },
+            {
+                q: "A 70-year-old with dementia, parkinsonism, visual hallucinations, and fluctuating cognition most likely has:",
+                options: ["Alzheimer's disease", "Parkinson's disease dementia", "Lewy body dementia", "Vascular dementia", "Frontotemporal dementia"],
+                correct: 2,
+                explanation: "Lewy body dementia: triad of fluctuating cognition, visual hallucinations, and parkinsonism."
+            },
+            {
+                q: "Vascular dementia is characterized by:",
+                options: ["Stepwise deterioration", "Gradual progressive decline", "Early personality changes", "Hallucinations", "Ophthalmoplegia"],
+                correct: 0,
+                explanation: "Vascular dementia: stepwise deterioration corresponding to stroke events; often with focal neurological signs."
+            },
+            {
+                q: "Frontotemporal dementia (Pick's disease) typically presents with:",
+                options: ["Early memory loss", "Early behavioral/personality changes and language dysfunction", "Visual hallucinations", "Parkinsonism", "Myoclonus"],
+                correct: 1,
+                explanation: "Frontotemporal dementia: prominent early changes in behavior (disinhibition, apathy) and language, relative memory sparing."
+            },
+            {
+                q: "Which of the following is associated with rapidly progressive dementia and myoclonus?",
+                options: ["Alzheimer's disease", "Creutzfeldt-Jakob disease", "Huntington disease", "Vascular dementia", "Normal pressure hydrocephalus"],
+                correct: 1,
+                explanation: "CJD: rapidly progressive dementia, myoclonus, ataxia, periodic sharp waves on EEG."
+            },
+
+            // ===== STROKE (9-18) =====
+            {
+                q: "A 70-year-old with atrial fibrillation develops sudden-onset right-sided weakness and aphasia. CT head is normal. Most likely diagnosis:",
+                options: ["Hemorrhagic stroke", "Ischemic stroke", "Subdural hematoma", "Brain tumor", "Migraine"],
+                correct: 1,
+                explanation: "Acute ischemic stroke: CT may be normal in first hours; atrial fibrillation suggests cardioembolic stroke."
+            },
+            {
+                q: "The most common cause of ischemic stroke is:",
+                options: ["Cardioembolism", "Large artery atherosclerosis", "Small vessel occlusion (lacunar)", "Cryptogenic", "Arterial dissection"],
+                correct: 1,
+                explanation: "Large artery atherosclerosis is most common; cardioembolism is second most common."
+            },
+            {
+                q: "A patient presents with left-sided weakness, left-sided neglect, and left homonymous hemianopia. Most likely artery involved:",
+                options: ["Left middle cerebral artery", "Right middle cerebral artery", "Left anterior cerebral artery", "Right posterior cerebral artery", "Basilar artery"],
+                correct: 1,
+                explanation: "Right MCA stroke: contralateral (left) hemiparesis, neglect, and homonymous hemianopia."
+            },
+            {
+                q: "A patient with right leg weakness and sensory loss, urinary incontinence, and grasp reflex. Most likely artery:",
+                options: ["Middle cerebral artery", "Anterior cerebral artery", "Posterior cerebral artery", "Basilar artery", "Vertebral artery"],
+                correct: 1,
+                explanation: "Anterior cerebral artery supplies medial frontal lobe and paracentral lobule (leg area); causes contralateral leg weakness, abulia, incontinence."
+            },
+            {
+                q: "Contralateral homonymous hemianopia with macular sparing indicates occlusion of:",
+                options: ["Middle cerebral artery", "Anterior cerebral artery", "Posterior cerebral artery", "Basilar artery", "Vertebral artery"],
+                correct: 2,
+                explanation: "Posterior cerebral artery supplies occipital lobe; macular sparing due to collateral supply from MCA."
+            },
+            {
+                q: "Lateral medullary (Wallenberg) syndrome is caused by occlusion of:",
+                options: ["Anterior spinal artery", "Posterior inferior cerebellar artery (PICA)", "Anterior inferior cerebellar artery", "Superior cerebellar artery", "Basilar artery"],
+                correct: 1,
+                explanation: "PICA occlusion → lateral medullary syndrome: ipsilateral ataxia, facial sensory loss, Horner; contralateral body sensory loss."
+            },
+            {
+                q: "A patient presents with vertigo, dysarthria, diplopia, and quadriparesis. This suggests:",
+                options: ["MCA stroke", "ACA stroke", "PCA stroke", "Basilar artery stroke", "Lacunar stroke"],
+                correct: 3,
+                explanation: "Basilar artery occlusion: multiple cranial nerve deficits, quadriparesis, coma (locked-in syndrome)."
+            },
+            {
+                q: "The time window for IV thrombolysis (tPA) in acute ischemic stroke is:",
+                options: ["Within 3 hours", "Within 4.5 hours", "Within 6 hours", "Within 12 hours", "Within 24 hours"],
+                correct: 1,
+                explanation: "IV tPA approved within 3 hours, extended to 4.5 hours in eligible patients."
+            },
+            {
+                q: "Which of the following is a contraindication to thrombolysis?",
+                options: ["Age >80", "Mild deficits", "Recent intracranial surgery", "All of the above", "None"],
+                correct: 3,
+                explanation: "Contraindications: intracranial hemorrhage, recent surgery/trauma, uncontrolled hypertension, coagulopathy, etc."
+            },
+            {
+                q: "A patient with pure motor stroke involving face, arm, and leg without cortical signs most likely has a:",
+                options: ["Lacunar infarct", "MCA stroke", "ACA stroke", "PCA stroke", "Brainstem stroke"],
+                correct: 0,
+                explanation: "Lacunar infarcts: small vessel disease causing pure motor stroke, pure sensory stroke, ataxic hemiparesis, etc."
+            },
+
+            // ===== SEIZURES (19-26) =====
+            {
+                q: "A 25-year-old has a 2-minute episode of staring and unresponsiveness, then returns to normal. EEG shows 3 Hz spike-wave discharges. Most likely seizure type:",
+                options: ["Focal impaired awareness seizure", "Generalized tonic-clonic seizure", "Absence seizure", "Myoclonic seizure", "Atonic seizure"],
+                correct: 2,
+                explanation: "Absence seizures: brief staring spells, 3 Hz spike-wave on EEG, often in children, provoked by hyperventilation."
+            },
+            {
+                q: "A patient experiences a rising epigastric sensation, then impaired awareness with lip-smacking and fumbling. This is most consistent with:",
+                options: ["Generalized tonic-clonic seizure", "Focal aware seizure", "Focal impaired awareness seizure (temporal lobe)", "Absence seizure", "Myoclonic seizure"],
+                correct: 2,
+                explanation: "Temporal lobe seizures: aura (epigastric rising), automatisms (lip-smacking), impaired awareness."
+            },
+            {
+                q: "The drug of choice for generalized tonic-clonic seizures is:",
+                options: ["Ethosuximide", "Valproate", "Phenytoin", "Carbamazepine", "Levetiracetam"],
+                correct: 1,
+                explanation: "Valproate is broad-spectrum for generalized seizures; alternatives: lamotrigine, levetiracetam."
+            },
+            {
+                q: "Status epilepticus is defined as:",
+                options: [">5 minutes of continuous seizure or multiple seizures without recovery", ">30 minutes of seizure", ">1 hour of seizure", ">2 seizures in 24 hours", "Seizure with fever"],
+                correct: 0,
+                explanation: "Operational definition: ≥5 minutes continuous seizure or ≥2 seizures without return to baseline."
+            },
+            {
+                q: "First-line treatment for status epilepticus is:",
+                options: ["IV phenytoin", "IV lorazepam", "IV valproate", "IV levetiracetam", "IV phenobarbital"],
+                correct: 1,
+                explanation: "Benzodiazepines (lorazepam IV, midazolam IM) are first-line for status epilepticus."
+            },
+            {
+                q: "Which of the following is NOT a feature of generalized tonic-clonic seizure?",
+                options: ["Tonic phase", "Clonic phase", "Post-ictal confusion", "Aura always present", "Urinary incontinence"],
+                correct: 3,
+                explanation: "Aura is focal onset (focal to bilateral tonic-clonic); primary generalized seizures may not have aura."
+            },
+            {
+                q: "A patient with juvenile myoclonic epilepsy presents with:",
+                options: ["Tonic-clonic seizures only", "Myoclonic jerks, especially on awakening", "Absence seizures only", "Focal seizures", "Infantile spasms"],
+                correct: 1,
+                explanation: "JME: myoclonic jerks shortly after awakening, generalized tonic-clonic seizures, absence seizures; onset adolescence."
+            },
+            {
+                q: "Carbamazepine may exacerbate which seizure type?",
+                options: ["Focal seizures", "Generalized tonic-clonic", "Absence and myoclonic seizures", "Tonic seizures", "Atonic seizures"],
+                correct: 2,
+                explanation: "Carbamazepine can worsen absence and myoclonic seizures; avoid in generalized epilepsies."
+            },
+
+            // ===== PARKINSON'S DISEASE (27-33) =====
+            {
+                q: "A 65-year-old presents with resting tremor, bradykinesia, rigidity, and shuffling gait. Most likely diagnosis:",
+                options: ["Essential tremor", "Parkinson's disease", "Multiple system atrophy", "Progressive supranuclear palsy", "Huntington disease"],
+                correct: 1,
+                explanation: "Parkinson's disease: classic triad of resting tremor, bradykinesia, rigidity; plus postural instability (later)."
+            },
+            {
+                q: "The characteristic tremor of Parkinson's disease is:",
+                options: ["Action tremor", "Postural tremor", "Resting tremor (pill-rolling)", "Intention tremor", "Orthostatic tremor"],
+                correct: 2,
+                explanation: "Parkinsonian tremor: 4-6 Hz resting tremor, 'pill-rolling', decreases with action."
+            },
+            {
+                q: "Which pathology is characteristic of Parkinson's disease?",
+                options: ["Loss of dopaminergic neurons in substantia nigra with Lewy bodies", "Striatal atrophy", "Olivopontocerebellar atrophy", "Alzheimer-type pathology", "Huntingtin aggregates"],
+                correct: 0,
+                explanation: "Parkinson's: loss of pigmented neurons in substantia nigra pars compacta, Lewy bodies (α-synuclein inclusions)."
+            },
+            {
+                q: "The most effective medication for motor symptoms of Parkinson's disease is:",
+                options: ["Levodopa/carbidopa", "Pramipexole", "Selegiline", "Amantadine", "Trihexyphenidyl"],
+                correct: 0,
+                explanation: "Levodopa is most effective; dopamine agonists (pramipexole, ropinirole) are also used, especially in younger patients."
+            },
+            {
+                q: "A patient on levodopa develops 'on-off' fluctuations and dyskinesias. This is due to:",
+                options: ["Disease progression", "Levodopa toxicity", "Wearing-off phenomenon", "Both A and C", "Drug interaction"],
+                correct: 3,
+                explanation: "Motor fluctuations and dyskinesias occur with disease progression and long-term levodopa therapy."
+            },
+            {
+                q: "Which drug is a COMT inhibitor used to reduce 'off' time in Parkinson's?",
+                options: ["Selegiline", "Entacapone", "Rasagiline", "Amantadine", "Apomorphine"],
+                correct: 1,
+                explanation: "Entacapone inhibits COMT, prolonging levodopa half-life and reducing off-time."
+            },
+            {
+                q: "Which medication can cause drug-induced parkinsonism?",
+                options: ["Metoclopramide", "Haloperidol", "Prochlorperazine", "All of the above", "None"],
+                correct: 3,
+                explanation: "Dopamine blockers (antipsychotics, antiemetics like metoclopramide) can cause drug-induced parkinsonism."
+            },
+
+            // ===== MENINGITIS (34-40) =====
+            {
+                q: "A 20-year-old presents with fever, headache, neck stiffness, and photophobia. CSF shows: WBC 2000/μL (90% neutrophils), glucose 20 mg/dL, protein 150 mg/dL. Most likely organism:",
+                options: ["Streptococcus pneumoniae", "Neisseria meningitidis", "Listeria monocytogenes", "Escherichia coli", "Cryptococcus neoformans"],
+                correct: 1,
+                explanation: "Purulent meningitis with low glucose, high protein; in young adult, N. meningitidis is common."
+            },
+            {
+                q: "A 70-year-old with diabetes presents with subacute meningitis. CSF: lymphocytic predominance, low glucose. Most likely organism:",
+                options: ["S. pneumoniae", "N. meningitidis", "Listeria monocytogenes", "Group B strep", "H. influenzae"],
+                correct: 2,
+                explanation: "Listeria causes meningitis in elderly, immunocompromised; CSF may show lymphocytes and low glucose."
+            },
+            {
+                q: "Which of the following is TRUE about tuberculous meningitis?",
+                options: ["CSF shows PMN predominance", "CSF glucose is normal", "CSF protein is very high", "Acid-fast smear always positive", "No complications"],
+                correct: 2,
+                explanation: "TB meningitis: lymphocytic predominance, very high protein (due to obstruction), low glucose."
+            },
+            {
+                q: "Waterhouse-Friderichsen syndrome (adrenal hemorrhage) is associated with:",
+                options: ["S. pneumoniae", "N. meningitidis", "H. influenzae", "L. monocytogenes", "E. coli"],
+                correct: 1,
+                explanation: "Waterhouse-Friderichsen: overwhelming N. meningitidis sepsis with DIC, adrenal hemorrhage, purpura, shock."
+            },
+            {
+                q: "Kernig sign and Brudzinski sign test for:",
+                options: ["Cerebellar dysfunction", "Meningeal irritation", "Pyramidal tract lesion", "Extrapyramidal dysfunction", "Peripheral neuropathy"],
+                correct: 1,
+                explanation: "Kernig (pain on knee extension with hip flexed) and Brudzinski (neck flexion causes hip flexion) indicate meningeal irritation."
+            },
+            {
+                q: "CSF in viral meningitis typically shows:",
+                options: ["PMN predominance, low glucose", "Lymphocytic predominance, normal glucose", "PMN predominance, normal glucose", "Lymphocytic predominance, low glucose", "No cells, normal glucose"],
+                correct: 1,
+                explanation: "Viral meningitis: lymphocytic pleocytosis, normal or slightly low glucose, normal to mildly elevated protein."
+            },
+            {
+                q: "Empiric antibiotics for community-acquired bacterial meningitis in adults include:",
+                options: ["Ceftriaxone + vancomycin", "Penicillin G", "Ampicillin + gentamicin", "Ciprofloxacin", "Doxycycline"],
+                correct: 0,
+                explanation: "Empiric: third-gen cephalosporin (ceftriaxone) + vancomycin to cover S. pneumoniae (including resistant strains)."
+            },
+
+            // ===== MULTIPLE SCLEROSIS (41-44) =====
+            {
+                q: "A 30-year-old woman presents with unilateral optic neuritis and paresthesias in both legs. MRI shows periventricular white matter lesions. Most likely diagnosis:",
+                options: ["Acute disseminated encephalomyelitis", "Multiple sclerosis", "Neuromyelitis optica", "Progressive multifocal leukoencephalopathy", "ADEM"],
+                correct: 1,
+                explanation: "MS: relapsing-remitting, optic neuritis, sensory symptoms, periventricular plaques, young women."
+            },
+            {
+                q: "Which pathologic finding is characteristic of MS plaques?",
+                options: ["Demyelination with relative axon preservation", "Axonal loss only", "Gray matter involvement only", "Vascular proliferation", "Calcification"],
+                correct: 0,
+                explanation: "MS plaques: demyelination with relative preservation of axons; perivascular inflammation, gliosis."
+            },
+            {
+                q: "CSF finding in multiple sclerosis includes:",
+                options: ["Neutrophilic pleocytosis", "Oligoclonal bands", "Low glucose", "High protein only", "No abnormalities"],
+                correct: 1,
+                explanation: "CSF: oligoclonal bands (IgG synthesis), mild lymphocytic pleocytosis, normal glucose."
+            },
+            {
+                q: "Neuromyelitis optica (NMO) is associated with antibodies against:",
+                options: ["Myelin basic protein", "Aquaporin-4", "MOG", "GFAP", "Neurofilament"],
+                correct: 1,
+                explanation: "NMO: anti-aquaporin-4 antibodies, optic neuritis and transverse myelitis, longitudinally extensive cord lesions."
+            },
+
+            // ===== GUILLAIN-BARRÉ SYNDROME (45-48) =====
+            {
+                q: "A 40-year-old presents with ascending weakness, areflexia, and paresthesias 2 weeks after diarrheal illness. CSF shows albuminocytologic dissociation (high protein, normal cells). Diagnosis:",
+                options: ["CIDP", "Guillain-Barré syndrome", "Transverse myelitis", "Myasthenia gravis", "Polio"],
+                correct: 1,
+                explanation: "GBS: post-infectious, ascending paralysis, areflexia, albuminocytologic dissociation."
+            },
+            {
+                q: "Which organism is most commonly associated with GBS?",
+                options: ["E. coli", "Campylobacter jejuni", "Salmonella", "Shigella", "Yersinia"],
+                correct: 1,
+                explanation: "C. jejuni infection is most common antecedent; associated with axonal form (AMAN) and anti-GM1 antibodies."
+            },
+            {
+                q: "Miller Fisher variant of GBS presents with triad of:",
+                options: ["Ophthalmoplegia, ataxia, areflexia", "Ptosis, diplopia, weakness", "Facial diplegia, paresthesias", "Autonomic dysfunction, ileus", "Ascending paralysis, sensory loss"],
+                correct: 0,
+                explanation: "Miller Fisher: ophthalmoplegia, ataxia, areflexia; associated with anti-GQ1b antibodies."
+            },
+            {
+                q: "Treatment of GBS includes:",
+                options: ["IVIg", "Plasmapheresis", "Corticosteroids (not effective)", "Both A and B", "All including C"],
+                correct: 3,
+                explanation: "IVIg and plasmapheresis are equally effective; corticosteroids NOT effective in GBS."
+            },
+
+            // ===== MYASTHENIA GRAVIS (49-52) =====
+            {
+                q: "A 30-year-old woman presents with fluctuating ptosis, diplopia, and weakness that worsens with exercise. Most likely diagnosis:",
+                options: ["Guillain-Barré syndrome", "Myasthenia gravis", "Lambert-Eaton syndrome", "Botulism", "Multiple sclerosis"],
+                correct: 1,
+                explanation: "Myasthenia gravis: fluctuating weakness, fatigability, ocular involvement common."
+            },
+            {
+                q: "Which test is most specific for myasthenia gravis?",
+                options: ["EMG showing decremental response", "Anti-AChR antibodies", "Edrophonium (Tensilon) test", "Muscle biopsy", "Creatine kinase"],
+                correct: 1,
+                explanation: "Anti-AChR antibodies are highly specific (85% in generalized MG)."
+            },
+            {
+                q: "Myasthenia gravis is associated with which thymic pathology in young patients?",
+                options: ["Thymic atrophy", "Thymic hyperplasia with germinal centers", "Thymoma (spindle cell)", "Thymoma (lymphocytic)", "Thymic cyst"],
+                correct: 1,
+                explanation: "Young MG patients: thymic follicular hyperplasia (germinal centers). Older: thymoma (15%)."
+            },
+            {
+                q: "A patient with known MG develops respiratory failure, dysphagia, and weakness. This is called:",
+                options: ["Cholinergic crisis", "Myasthenic crisis", "Lambert-Eaton syndrome", "Botulism", "Guillain-Barré"],
+                correct: 1,
+                explanation: "Myasthenic crisis: severe weakness requiring ventilation; triggered by infection, surgery, medication changes."
+            },
+
+            // ===== SLEEP DISORDERS (53-56) =====
+            {
+                q: "A 50-year-old obese man with excessive daytime sleepiness, loud snoring, and witnessed apneas most likely has:",
+                options: ["Insomnia", "Narcolepsy", "Obstructive sleep apnea", "Restless legs syndrome", "Circadian rhythm disorder"],
+                correct: 2,
+                explanation: "OSA: obesity, snoring, apneas, daytime sleepiness; confirmed by polysomnography."
+            },
+            {
+                q: "A patient with sudden sleep attacks, cataplexy (sudden loss of muscle tone with emotions), and hypnagogic hallucinations most likely has:",
+                options: ["Sleep apnea", "Narcolepsy", "Restless legs syndrome", "REM sleep behavior disorder", "Insomnia"],
+                correct: 1,
+                explanation: "Narcolepsy: tetrad of excessive daytime sleep, cataplexy, hypnagogic hallucinations, sleep paralysis; associated with hypocretin deficiency."
+            },
+            {
+                q: "Restless legs syndrome is characterized by:",
+                options: ["Urge to move legs, worse at rest, relieved by movement", "Leg weakness", "Leg pain with walking", "Muscle cramps", "Nocturnal leg cramps"],
+                correct: 0,
+                explanation: "RLS: uncomfortable sensations, urge to move legs, worse at rest/evening, relieved by movement; associated with iron deficiency."
+            },
+            {
+                q: "REM sleep behavior disorder involves:",
+                options: ["Sleepwalking", "Acting out dreams (loss of REM atonia)", "Night terrors", "Bruxism", "Enuresis"],
+                correct: 1,
+                explanation: "RBD: loss of normal REM atonia → patients act out dreams; associated with synucleinopathies (Parkinson, MSA, DLB)."
+            },
+
+            // ===== DEPRESSIVE DISORDERS (57-64) =====
+            {
+                q: "A 45-year-old presents with depressed mood, anhedonia, insomnia, fatigue, and weight loss for 6 weeks. This meets criteria for:",
+                options: ["Dysthymia", "Major depressive disorder", "Adjustment disorder", "Bipolar depression", "Seasonal affective disorder"],
+                correct: 1,
+                explanation: "Major depression: ≥2 weeks of depressed mood or anhedonia plus ≥5 symptoms (sleep, appetite, energy, concentration, worthlessness, etc.)."
+            },
+            {
+                q: "Which of the following is a core symptom of major depression?",
+                options: ["Anhedonia (loss of interest/pleasure)", "Hallucinations", "Flight of ideas", "Grandiosity", "Compulsions"],
+                correct: 0,
+                explanation: "Core symptoms: depressed mood or anhedonia (must have one)."
+            },
+            {
+                q: "A patient with depression and history of manic episodes has:",
+                options: ["Major depressive disorder", "Bipolar I disorder (current episode depressed)", "Cyclothymia", "Schizoaffective disorder", "Dysthymia"],
+                correct: 1,
+                explanation: "Bipolar disorder: history of manic/hypomanic episodes; depressive episodes are common."
+            },
+            {
+                q: "First-line pharmacotherapy for major depressive disorder includes:",
+                options: ["SSRIs", "TCAs", "MAOIs", "Benzodiazepines", "Antipsychotics"],
+                correct: 0,
+                explanation: "SSRIs are first-line due to favorable side effect profile and safety."
+            },
+            {
+                q: "ECT is indicated for depression in which scenario?",
+                options: ["Treatment-resistant depression", "Depression with psychosis", "Catatonia", "High suicide risk", "All of the above"],
+                correct: 4,
+                explanation: "ECT: severe, treatment-resistant, psychotic depression, catatonia, high suicide risk, pregnancy."
+            },
+            {
+                q: "Which of the following is a symptom of melancholic depression?",
+                options: ["Weight gain", "Hypersomnia", "Mood reactivity", "Anhedonia, early morning awakening, worse in morning", "Leaden paralysis"],
+                correct: 3,
+                explanation: "Melancholic features: anhedonia, non-reactive mood, early morning awakening, diurnal variation (worse AM), psychomotor changes."
+            },
+            {
+                q: "Atypical depression is characterized by:",
+                options: ["Mood reactivity, hypersomnia, hyperphagia, leaden paralysis", "Anhedonia, early awakening", "Psychosis", "Catatonia", "Melancholia"],
+                correct: 0,
+                explanation: "Atypical: mood reactivity, increased sleep/appetite, leaden paralysis, rejection sensitivity."
+            },
+            {
+                q: "Which medication can cause depressive symptoms?",
+                options: ["Beta-blockers", "Corticosteroids", "Interferon-α", "All of the above", "None"],
+                correct: 3,
+                explanation: "Many drugs can cause depression: beta-blockers, corticosteroids, interferon, isotretinoin, etc."
+            },
+
+            // ===== BIPOLAR AFFECTIVE DISORDER (65-69) =====
+            {
+                q: "A patient presents with elevated mood, decreased need for sleep, grandiosity, pressured speech, and goal-directed activity for 1 week. This meets criteria for:",
+                options: ["Hypomanic episode", "Manic episode", "Mixed episode", "Cyclothymia", "Schizophrenia"],
+                correct: 1,
+                explanation: "Manic episode: ≥1 week, marked impairment, psychosis or hospitalization. Hypomanic: ≥4 days, not severe."
+            },
+            {
+                q: "First-line mood stabilizer for acute mania is:",
+                options: ["Lithium", "Valproate", "Carbamazepine", "Olanzapine", "All are first-line"],
+                correct: 4,
+                explanation: "Lithium, valproate, carbamazepine, and atypical antipsychotics are first-line for acute mania."
+            },
+            {
+                q: "Lithium monitoring includes:",
+                options: ["Renal function", "Thyroid function", "Serum lithium levels", "All of the above", "None"],
+                correct: 3,
+                explanation: "Lithium: monitor renal function, thyroid, levels (therapeutic 0.6-1.2 mEq/L)."
+            },
+            {
+                q: "A patient on lithium develops polyuria and polydipsia. Most likely cause:",
+                options: ["SIADH", "Nephrogenic diabetes insipidus", "Diabetes mellitus", "Psychogenic polydipsia", "Hypercalcemia"],
+                correct: 1,
+                explanation: "Lithium causes nephrogenic DI (ADH resistance) in up to 40% of patients."
+            },
+            {
+                q: "Which mood stabilizer is effective for bipolar depression and requires slow titration due to rash risk?",
+                options: ["Lithium", "Valproate", "Lamotrigine", "Carbamazepine", "Oxcarbazepine"],
+                correct: 2,
+                explanation: "Lamotrigine effective for bipolar depression; slow titration to prevent Stevens-Johnson syndrome."
+            },
+
+            // ===== SUICIDE (70-72) =====
+            {
+                q: "Which of the following is a major risk factor for completed suicide?",
+                options: ["Prior suicide attempt", "Male gender", "Psychiatric illness (depression, bipolar, schizophrenia)", "All of the above", "None"],
+                correct: 3,
+                explanation: "Major risk factors: prior attempts, male gender, psychiatric illness, substance abuse, family history, medical illness."
+            },
+            {
+                q: "Asking a patient about suicidal thoughts:",
+                options: ["Increases suicide risk", "Does not increase risk and is essential", "Should be avoided", "Only done by psychiatrists", "Is not helpful"],
+                correct: 1,
+                explanation: "Asking about suicidal thoughts does NOT increase risk; it is essential for assessment."
+            },
+            {
+                q: "A patient with suicidal ideation, plan, means, and intent requires:",
+                options: ["Outpatient follow-up", "Emergency psychiatric hospitalization", "Phone call next day", "Reassurance", "Antidepressants only"],
+                correct: 1,
+                explanation: "Imminent risk requires hospitalization to ensure safety."
+            },
+
+            // ===== ANXIETY DISORDERS (73-79) =====
+            {
+                q: "A 30-year-old presents with recurrent, unexpected panic attacks, and persistent worry about having another attack. This is:",
+                options: ["Generalized anxiety disorder", "Panic disorder", "Agoraphobia", "Social anxiety disorder", "Specific phobia"],
+                correct: 1,
+                explanation: "Panic disorder: recurrent unexpected panic attacks + ≥1 month of worry about attacks or their consequences."
+            },
+            {
+                q: "Generalized anxiety disorder (GAD) is characterized by:",
+                options: ["Panic attacks", "Excessive worry about multiple topics for ≥6 months", "Fear of social situations", "Fear of specific object", "Flashbacks"],
+                correct: 1,
+                explanation: "GAD: excessive anxiety/worry about various domains ≥6 months, with associated symptoms (restlessness, fatigue, etc.)."
+            },
+            {
+                q: "First-line treatment for anxiety disorders includes:",
+                options: ["Benzodiazepines", "SSRIs/SNRIs", "Antipsychotics", "Beta-blockers", "Antihistamines"],
+                correct: 1,
+                explanation: "SSRIs/SNRIs are first-line; benzodiazepines for short-term use only."
+            },
+            {
+                q: "A patient with intense fear and avoidance of social situations due to fear of negative evaluation has:",
+                options: ["Agoraphobia", "Social anxiety disorder (social phobia)", "Specific phobia", "Panic disorder", "GAD"],
+                correct: 1,
+                explanation: "Social anxiety disorder: fear of social/performance situations where may be scrutinized."
+            },
+            {
+                q: "Agoraphobia is defined as:",
+                options: ["Fear of open spaces", "Fear of situations where escape may be difficult or help unavailable", "Fear of flying", "Fear of heights", "Fear of crowds only"],
+                correct: 1,
+                explanation: "Agoraphobia: fear/avoidance of situations (crowds, public transport, open spaces) due to fear of panic-like symptoms."
+            },
+            {
+                q: "Obsessive-compulsive disorder (OCD) is characterized by:",
+                options: ["Obsessions (recurrent thoughts) and compulsions (repetitive behaviors)", "Panic attacks", "Excessive worry", "Social avoidance", "Flashbacks"],
+                correct: 0,
+                explanation: "OCD: obsessions (intrusive thoughts) and/or compulsions (repetitive behaviors) to reduce anxiety."
+            },
+            {
+                q: "First-line treatment for OCD includes:",
+                options: ["High-dose SSRIs", "Benzodiazepines", "Antipsychotics", "Bupropion", "Beta-blockers"],
+                correct: 0,
+                explanation: "OCD requires higher doses of SSRIs (fluoxetine, fluvoxamine, sertraline) and CBT (ERP)."
+            },
+
+            // ===== STRESS-RELATED DISORDERS (80-82) =====
+            {
+                q: "A patient develops intrusive memories, nightmares, avoidance, and hyperarousal after a car accident 2 months ago. Diagnosis:",
+                options: ["Acute stress disorder", "Post-traumatic stress disorder", "Adjustment disorder", "Panic disorder", "GAD"],
+                correct: 1,
+                explanation: "PTSD: symptoms >1 month after trauma; ASD if <1 month."
+            },
+            {
+                q: "Adjustment disorder is characterized by:",
+                options: ["Symptoms within 3 months of stressor", "Symptoms resolve within 6 months after stressor ends", "Not meeting criteria for other disorders", "All of the above", "None"],
+                correct: 3,
+                explanation: "Adjustment disorder: emotional/behavioral symptoms in response to identifiable stressor, within 3 months, resolves within 6 months."
+            },
+            {
+                q: "Treatment of PTSD includes:",
+                options: ["SSRIs", "Trauma-focused psychotherapy", "Prazosin for nightmares", "All of the above", "None"],
+                correct: 3,
+                explanation: "SSRIs (sertraline, paroxetine) and trauma-focused therapy are first-line; prazosin for nightmares."
+            },
+
+            // ===== SOMATOFORM DISORDERS (83-85) =====
+            {
+                q: "A patient presents with multiple physical complaints (pain, GI symptoms, fatigue) over several years without organic cause. This is most likely:",
+                options: ["Somatic symptom disorder", "Illness anxiety disorder", "Conversion disorder", "Factitious disorder", "Malingering"],
+                correct: 0,
+                explanation: "Somatic symptom disorder: distressing somatic symptoms with excessive thoughts/behaviors related to symptoms."
+            },
+            {
+                q: "Conversion disorder presents with:",
+                options: ["Neurological symptoms (paralysis, blindness) inconsistent with anatomy", "Pain", "GI complaints", "Fatigue", "Multiple physical complaints"],
+                correct: 0,
+                explanation: "Conversion disorder: neurological symptoms (pseudoseizures, paralysis, blindness) that are inconsistent with known pathophysiology."
+            },
+            {
+                q: "Illness anxiety disorder (hypochondriasis) is characterized by:",
+                options: ["Preoccupation with having a serious illness despite minimal symptoms", "Multiple physical complaints", "Intentional production of symptoms", "Feigned symptoms for external gain", "Neurological symptoms"],
+                correct: 0,
+                explanation: "Illness anxiety: high health anxiety, easily alarmed about illness, excessive health-related behaviors."
+            },
+
+            // ===== DISSOCIATIVE DISORDERS (86-87) =====
+            {
+                q: "Dissociative identity disorder (multiple personality disorder) is characterized by:",
+                options: ["Two or more distinct personality states", "Memory gaps for everyday events", "Inability to recall personal information", "All of the above", "None"],
+                correct: 3,
+                explanation: "DID: disruption of identity with ≥2 distinct personality states, recurrent gaps in memory, often with history of severe trauma."
+            },
+            {
+                q: "Depersonalization/derealization disorder involves:",
+                options: ["Feeling detached from one's own mind/body", "Feeling that surroundings are unreal", "Both A and B", "Multiple personalities", "Memory loss"],
+                correct: 2,
+                explanation: "Depersonalization: sense of unreality/detachment from self; derealization: unreality of external world."
+            },
+
+            // ===== PSYCHOTIC DISORDERS (88-94) =====
+            {
+                q: "A 25-year-old presents with delusions, hallucinations, disorganized speech, and negative symptoms for 6 months. Most likely diagnosis:",
+                options: ["Schizophreniform disorder", "Schizophrenia", "Brief psychotic disorder", "Schizoaffective disorder", "Delusional disorder"],
+                correct: 1,
+                explanation: "Schizophrenia: ≥2 symptoms (delusions, hallucinations, disorganized speech, negative) for ≥6 months with functional decline."
+            },
+            {
+                q: "A patient with schizophrenia and prominent mood symptoms (mania) for >50% of total duration has:",
+                options: ["Schizophrenia", "Schizoaffective disorder (bipolar type)", "Bipolar disorder with psychotic features", "Delusional disorder", "Schizophreniform"],
+                correct: 1,
+                explanation: "Schizoaffective disorder: uninterrupted period of illness with both psychotic and mood symptoms, with delusions/hallucinations for ≥2 weeks without mood symptoms."
+            },
+            {
+                q: "Delusional disorder is characterized by:",
+                options: ["Non-bizarre delusions for ≥1 month without other psychotic symptoms", "Bizarre delusions", "Hallucinations prominent", "Disorganized speech", "Negative symptoms"],
+                correct: 0,
+                explanation: "Delusional disorder: non-bizarre delusions (e.g., persecutory, jealous) for ≥1 month, functioning not markedly impaired."
+            },
+            {
+                q: "Which of the following is a negative symptom of schizophrenia?",
+                options: ["Hallucinations", "Delusions", "Avolition (lack of motivation)", "Disorganized speech", "Catatonia"],
+                correct: 2,
+                explanation: "Negative symptoms: avolition, alogia, anhedonia, affective flattening, asociality."
+            },
+            {
+                q: "First-line antipsychotic for schizophrenia includes:",
+                options: ["Haloperidol", "Risperidone", "Olanzapine", "All of the above", "None"],
+                correct: 3,
+                explanation: "Both first-generation (haloperidol) and second-generation (risperidone, olanzapine) antipsychotics are first-line."
+            },
+            {
+                q: "Clozapine is reserved for treatment-resistant schizophrenia due to risk of:",
+                options: ["Agranulocytosis", "Seizures", "Myocarditis", "All of the above", "Weight gain"],
+                correct: 3,
+                explanation: "Clozapine requires monitoring for agranulocytosis (weekly CBC), also risk of seizures, myocarditis."
+            },
+            {
+                q: "A patient on antipsychotic develops acute dystonia (neck spasm, oculogyric crisis). Immediate treatment is:",
+                options: ["Oral benztropine", "IV diphenhydramine", "IV lorazepam", "Oral propranolol", "Haloperidol dose increase"],
+                correct: 1,
+                explanation: "Acute dystonia is treated with parenteral anticholinergics (diphenhydramine or benztropine IV/IM)."
+            },
+
+            // ===== PERSONALITY DISORDERS (95-100) =====
+            {
+                q: "A patient with unstable relationships, impulsivity, recurrent suicidal behavior, and chronic emptiness most likely has:",
+                options: ["Narcissistic personality disorder", "Borderline personality disorder", "Antisocial personality disorder", "Histrionic personality disorder", "Avoidant personality disorder"],
+                correct: 1,
+                explanation: "Borderline PD: instability in relationships, self-image, affect; impulsivity, suicidal behavior, emptiness."
+            },
+            {
+                q: "A patient with pervasive disregard for others' rights, lack of remorse, and history of conduct disorder before age 15 most likely has:",
+                options: ["Narcissistic personality disorder", "Borderline personality disorder", "Antisocial personality disorder", "Histrionic personality disorder", "Paranoid personality disorder"],
+                correct: 2,
+                explanation: "Antisocial PD: pattern of violating others' rights, lack of empathy/remorse, deceitfulness, impulsivity, with conduct disorder before 15."
+            },
+            {
+                q: "Cluster A personality disorders (odd/eccentric) include:",
+                options: ["Paranoid, schizoid, schizotypal", "Antisocial, borderline, histrionic, narcissistic", "Avoidant, dependent, obsessive-compulsive", "All of the above", "None"],
+                correct: 0,
+                explanation: "Cluster A: paranoid, schizoid, schizotypal (odd/eccentric). Cluster B: dramatic/emotional. Cluster C: anxious/fearful."
+            },
+            {
+                q: "A patient with social inhibition, feelings of inadequacy, and hypersensitivity to negative evaluation has:",
+                options: ["Avoidant personality disorder", "Dependent personality disorder", "Obsessive-compulsive personality disorder", "Schizoid personality disorder", "Paranoid personality disorder"],
+                correct: 0,
+                explanation: "Avoidant PD: social inhibition, feeling inadequate, hypersensitive to criticism, desires relationships but avoids due to fear of rejection."
+            },
+            {
+                q: "A patient with preoccupation with orderliness, perfectionism, and control at expense of flexibility has:",
+                options: ["Obsessive-compulsive personality disorder", "OCD", "Narcissistic PD", "Dependent PD", "Histrionic PD"],
+                correct: 0,
+                explanation: "OCPD: pattern of orderliness, perfectionism, control; distinct from OCD (obsessions/compulsions)."
+            },
+            {
+                q: "A patient with excessive emotionality and attention-seeking behavior, with rapidly shifting shallow emotions has:",
+                options: ["Narcissistic personality disorder", "Borderline personality disorder", "Histrionic personality disorder", "Antisocial personality disorder", "Dependent personality disorder"],
+                correct: 2,
+                explanation: "Histrionic PD: excessive emotionality, attention-seeking, seductive behavior, suggestible, considers relationships more intimate than they are."
+            }
+        ];
+
+        // Ensure we have exactly 100 questions
+        const totalQ = 100;
+        
+        // State variables
+        let currentIndex = 0;
+        let userAnswers = new Array(totalQ).fill(null);
+        let quizSubmitted = false;
+
+        // DOM elements
+        const quizContainer = document.getElementById('quizContainer');
+        const prevBtn = document.getElementById('prevBtn');
+        const nextBtn = document.getElementById('nextBtn');
+        const submitBtn = document.getElementById('submitBtn');
+        const reviewContainer = document.getElementById('reviewContainer');
+        const scoreSpan = document.getElementById('scoreDisplay');
+        const progressSpan = document.getElementById('progressText');
+
+        function renderQuestion(index) {
+            if (quizSubmitted) return;
+            const q = questions[index];
+            const selected = userAnswers[index];
+            
+            let html = `<div class="question-box">
+                <span class="q-num">Q${index+1} / ${totalQ}</span>
+                <div class="q-text">${q.q}</div>
+                <div class="options-grid">`;
+
+            q.options.forEach((opt, optIdx) => {
+                const selectedClass = (selected === optIdx) ? 'selected' : '';
+                html += `<div class="option-item ${selectedClass}" data-qidx="${index}" data-oidx="${optIdx}">
+                    <span class="option-prefix">${String.fromCharCode(65+optIdx)}</span>
+                    <span class="option-text">${opt}</span>
+                </div>`;
+            });
+            
+            html += `</div></div>`;
+            quizContainer.innerHTML = html;
+
+            // Add click listeners
+            document.querySelectorAll('.option-item').forEach(el => {
+                el.addEventListener('click', function() {
+                    if (quizSubmitted) return;
+                    const qidx = parseInt(this.dataset.qidx);
+                    const oidx = parseInt(this.dataset.oidx);
+                    
+                    // Remove selected from siblings
+                    this.parentNode.querySelectorAll('.option-item').forEach(opt => {
+                        opt.classList.remove('selected');
+                    });
+                    
+                    this.classList.add('selected');
+                    userAnswers[qidx] = oidx;
+                    updateScore();
+                });
+            });
+
+            progressSpan.innerText = `Question ${index+1} / ${totalQ}`;
+            updateScore();
+            updateNavButtons();
+        }
+
+        function updateScore() {
+            const answered = userAnswers.filter(a => a !== null).length;
+            scoreSpan.innerText = `${answered}/${totalQ}`;
+        }
+
+        function updateNavButtons() {
+            prevBtn.disabled = currentIndex === 0;
+            nextBtn.disabled = currentIndex === totalQ - 1;
+        }
+
+        prevBtn.addEventListener('click', () => {
+            if (currentIndex > 0 && !quizSubmitted) {
+                currentIndex--;
+                renderQuestion(currentIndex);
+            }
+        });
+
+        nextBtn.addEventListener('click', () => {
+            if (currentIndex < totalQ - 1 && !quizSubmitted) {
+                currentIndex++;
+                renderQuestion(currentIndex);
+            }
+        });
+
+        submitBtn.addEventListener('click', () => {
+            if (quizSubmitted) return;
+            
+            // Calculate score
+            let correctCount = 0;
+            for (let i = 0; i < totalQ; i++) {
+                if (userAnswers[i] !== null && userAnswers[i] === questions[i].correct) {
+                    correctCount++;
+                }
+            }
+            
+            quizSubmitted = true;
+            
+            // Disable option clicks
+            document.querySelectorAll('.option-item').forEach(el => {
+                el.style.pointerEvents = 'none';
+            });
+            
+            // Build review HTML
+            let reviewHtml = `<div class="review-title">
+                <i class="fas fa-check-circle" style="color:#2A9D8F;"></i> 
+                Your Score: ${correctCount}/${totalQ}
+            </div>`;
+            
+            for (let i = 0; i < totalQ; i++) {
+                const q = questions[i];
+                const userChoice = userAnswers[i];
+                const isCorrect = (userChoice === q.correct);
+                const statusClass = isCorrect ? 'review-correct' : 'review-wrong';
+                const correctLetter = String.fromCharCode(65 + q.correct);
+                const correctText = q.options[q.correct];
+                const userLetter = userChoice !== null ? String.fromCharCode(65 + userChoice) : 'Not answered';
+                
+                reviewHtml += `<div class="review-item ${statusClass}">
+                    <div class="review-question">Q${i+1}: ${q.q.substring(0, 100)}...</div>
+                    <div class="review-meta">
+                        <span><strong>Your answer:</strong> ${userLetter}</span>
+                        <span><strong>Correct:</strong> ${correctLetter}</span>
+                    </div>
+                    <div class="review-exp">${q.explanation}</div>
+                </div>`;
+            }
+            
+            reviewHtml += `<div style="text-align:center; margin-top:30px;"><span class="score-final">${correctCount}/${totalQ}</span></div>`;
+            reviewContainer.innerHTML = reviewHtml;
+            reviewContainer.classList.remove('hide');
+            
+            submitBtn.disabled = true;
+            submitBtn.innerText = 'Quiz Submitted';
+            
+            // Scroll to review
+            reviewContainer.scrollIntoView({ behavior: 'smooth' });
+        });
+
+        // Initialize
+        renderQuestion(0);
+    </script>
+</body>
+</html>

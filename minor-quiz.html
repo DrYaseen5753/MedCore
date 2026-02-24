@@ -1,0 +1,1050 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MedCore · Block J Minor Subjects Quiz</title>
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Roboto, sans-serif;
+        }
+        body {
+            background: #f0f5f9;
+            padding: 20px;
+        }
+        .back-home {
+            background: #1A2B4C;
+            padding: 15px 30px;
+            margin-bottom: 20px;
+            border-radius: 50px;
+            max-width: 1200px;
+            margin: 0 auto 20px;
+        }
+        .back-home a {
+            color: white;
+            text-decoration: none;
+            font-size: 1.1rem;
+        }
+        .back-home i {
+            margin-right: 10px;
+        }
+        .quiz-wrapper {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 32px;
+            box-shadow: 0 20px 40px -10px rgba(26,43,76,0.2);
+            overflow: hidden;
+        }
+        .quiz-header {
+            background: #1A2B4C;
+            padding: 25px 30px;
+            color: white;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        .logo {
+            font-size: 1.9rem;
+            font-weight: 700;
+        }
+        .logo span {
+            color: #2A9D8F;
+        }
+        .badge {
+            background: #2A9D8F;
+            padding: 8px 20px;
+            border-radius: 40px;
+            font-weight: 600;
+        }
+        .score-panel {
+            background: #e9f0f9;
+            padding: 15px 30px;
+            display: flex;
+            justify-content: space-between;
+            border-bottom: 2px solid #cbd6e4;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+        .score-display {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: #1A2B4C;
+        }
+        .score-display i {
+            color: #2A9D8F;
+            margin-right: 10px;
+        }
+        .progress-text {
+            background: white;
+            padding: 8px 20px;
+            border-radius: 40px;
+            font-weight: 600;
+        }
+        .quiz-container {
+            padding: 30px;
+            max-height: 500px;
+            overflow-y: auto;
+        }
+        .question-box {
+            margin-bottom: 30px;
+            border-bottom: 1px dashed #cbd6e4;
+            padding-bottom: 25px;
+        }
+        .q-num {
+            background: #2A9D8F;
+            color: white;
+            padding: 5px 14px;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            display: inline-block;
+            margin-bottom: 15px;
+        }
+        .q-text {
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 20px;
+            color: #0a1a2f;
+            line-height: 1.5;
+        }
+        .options-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        .option-item {
+            display: flex;
+            align-items: center;
+            background: #f8fafd;
+            border: 2px solid #dee7f0;
+            border-radius: 16px;
+            padding: 12px 20px;
+            cursor: pointer;
+            transition: all 0.15s ease;
+        }
+        .option-item:hover {
+            background: #e2ecf9;
+            border-color: #2A9D8F;
+        }
+        .option-item.selected {
+            background: #d5f0ec;
+            border-color: #2A9D8F;
+        }
+        .option-prefix {
+            font-weight: 800;
+            background: white;
+            width: 30px;
+            height: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            margin-right: 18px;
+            border: 2px solid #1A2B4C;
+        }
+        .option-item.selected .option-prefix {
+            background: #1A2B4C;
+            color: white;
+        }
+        .option-text {
+            font-size: 1rem;
+            font-weight: 500;
+        }
+        .nav-buttons {
+            display: flex;
+            justify-content: space-between;
+            padding: 0 30px 30px;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+        .btn {
+            background: white;
+            border: 2px solid #1A2B4C;
+            color: #1A2B4C;
+            font-weight: 700;
+            padding: 12px 30px;
+            border-radius: 60px;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            transition: 0.2s;
+            text-decoration: none;
+        }
+        .btn-primary {
+            background: #2A9D8F;
+            border-color: #2A9D8F;
+            color: white;
+        }
+        .btn-primary:hover {
+            background: #1e7b6f;
+            transform: scale(1.02);
+        }
+        .btn:disabled {
+            opacity: 0.4;
+            pointer-events: none;
+        }
+        .review-section {
+            background: #f3f9ff;
+            border-radius: 32px;
+            padding: 30px;
+            margin: 0 30px 30px;
+            border: 2px solid #cbd6e4;
+            max-height: 500px;
+            overflow-y: auto;
+        }
+        .review-title {
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .review-item {
+            background: white;
+            border-radius: 20px;
+            padding: 18px;
+            margin-bottom: 18px;
+            border-left: 8px solid;
+        }
+        .review-correct {
+            border-left-color: #2A9D8F;
+        }
+        .review-wrong {
+            border-left-color: #e76f51;
+        }
+        .review-question {
+            font-weight: 700;
+            font-size: 1rem;
+            margin-bottom: 10px;
+        }
+        .review-meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px 30px;
+            margin: 10px 0;
+            font-size: 0.95rem;
+        }
+        .review-exp {
+            background: #f2f7fc;
+            padding: 12px;
+            border-radius: 14px;
+            margin-top: 12px;
+            font-style: italic;
+            border-left: 4px solid #2A9D8F;
+            font-size: 0.95rem;
+        }
+        .hide {
+            display: none;
+        }
+        .score-final {
+            background: #1A2B4C;
+            color: white;
+            padding: 15px 30px;
+            border-radius: 60px;
+            font-size: 1.5rem;
+            display: inline-block;
+        }
+        @media (max-width: 600px) {
+            .quiz-container, .nav-buttons { padding: 20px; }
+            .review-section { margin: 0 20px 20px; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Back to Home Link -->
+    <div class="back-home">
+        <a href="index.html"><i class="fas fa-arrow-left"></i> Back to MedCore Home</a>
+    </div>
+
+    <div class="quiz-wrapper">
+        <div class="quiz-header">
+            <div class="logo">Med<span>Core</span></div>
+            <div class="badge"><i class="fas fa-stethoscope"></i> Block J · Minor Subjects (100 MCQs)</div>
+        </div>
+        <div class="score-panel">
+            <div class="score-display"><i class="fas fa-star"></i> <span id="scoreDisplay">0/100</span></div>
+            <div class="progress-text" id="progressText">Question 1 / 100</div>
+        </div>
+
+        <div class="quiz-container" id="quizContainer"></div>
+
+        <div class="nav-buttons">
+            <button class="btn" id="prevBtn"><i class="fas fa-arrow-left"></i> Previous</button>
+            <button class="btn btn-primary" id="submitBtn">Submit Quiz <i class="fas fa-clipboard-list"></i></button>
+            <button class="btn" id="nextBtn">Next <i class="fas fa-arrow-right"></i></button>
+        </div>
+        
+        <div id="reviewContainer" class="review-section hide"></div>
+    </div>
+
+    <script>
+        // ==================== 100 MINOR SUBJECTS MCQs ====================
+        // Based on Block J syllabus: Neurosurgery, Pediatrics, Anesthesia, 
+        // Family Medicine, PRIME, Orthopedics
+        
+        const questions = [
+            // ===== NEUROSURGERY (1-20) =====
+            {
+                q: "A patient with severe head trauma has a lucid interval followed by rapid neurological deterioration. CT shows a lens-shaped hyperdense lesion. Most likely diagnosis:",
+                options: ["Acute subdural hematoma", "Epidural hematoma", "Cerebral contusion", "Diffuse axonal injury", "Subarachnoid hemorrhage"],
+                correct: 1,
+                explanation: "Epidural hematoma (often from middle meningeal artery tear) presents with lucid interval then deterioration. Lens-shaped on CT."
+            },
+            {
+                q: "A 70-year-old on anticoagulants presents with gradual confusion and headache after minor fall. MRI shows crescent-shaped collection over cerebral convexity. Most likely:",
+                options: ["Epidural hematoma", "Acute subdural hematoma", "Chronic subdural hematoma", "Subarachnoid hemorrhage", "Intracerebral hemorrhage"],
+                correct: 2,
+                explanation: "Chronic subdural hematoma occurs in elderly on anticoagulants, often with minor trauma. Crescent-shaped on imaging."
+            },
+            {
+                q: "Battle sign (mastoid ecchymosis) indicates:",
+                options: ["Frontal bone fracture", "Basilar skull fracture (posterior fossa)", "Temporal bone fracture", "Orbital fracture", "Maxillary fracture"],
+                correct: 1,
+                explanation: "Battle sign: bruising over mastoid process, indicates basilar skull fracture (posterior fossa)."
+            },
+            {
+                q: "Raccoon eyes (periorbital ecchymosis) is a sign of:",
+                options: ["Orbital fracture", "Basilar skull fracture (anterior fossa)", "Subgaleal hematoma", "Epidural hematoma", "Subdural hematoma"],
+                correct: 1,
+                explanation: "Raccoon eyes: periorbital bruising, indicates anterior cranial fossa basilar skull fracture."
+            },
+            {
+                q: "CSF rhinorrhea indicates:",
+                options: ["Nasal fracture", "Dural tear with skull base fracture", "Sinusitis", "Allergic rhinitis", "Increased ICP"],
+                correct: 1,
+                explanation: "CSF leak from nose indicates fracture of cribriform plate or anterior skull base with dural tear."
+            },
+            {
+                q: "Which of the following is the most common type of intracranial hemorrhage in traumatic brain injury?",
+                options: ["Epidural hematoma", "Subdural hematoma", "Subarachnoid hemorrhage", "Intracerebral hemorrhage", "Intraventricular hemorrhage"],
+                correct: 1,
+                explanation: "Subdural hematoma is most common traumatic intracranial hemorrhage, especially in elderly and anticoagulated patients."
+            },
+            {
+                q: "A patient with diffuse axonal injury typically presents with:",
+                options: ["Immediate prolonged coma without mass lesion", "Lucid interval then deterioration", "Focal neurological deficit", "Seizures only", "Headache and vomiting"],
+                correct: 0,
+                explanation: "Diffuse axonal injury: immediate loss of consciousness, prolonged coma, no mass lesion on CT (microscopic shearing injuries)."
+            },
+            {
+                q: "The goal of surgical management for epidural hematoma is:",
+                options: ["Burr hole drainage", "Craniectomy", "Craniotomy and clot evacuation", "Ventriculostomy", "Medical management only"],
+                correct: 2,
+                explanation: "Epidural hematoma requires emergent craniotomy for clot evacuation to prevent herniation."
+            },
+            {
+                q: "Intracranial pressure (ICP) monitoring is indicated in head trauma with:",
+                options: ["GCS ≤8 and abnormal CT", "GCS 15", "No neurological deficits", "Minor headache", "Scalp laceration only"],
+                correct: 0,
+                explanation: "ICP monitoring indicated in severe TBI (GCS ≤8) with abnormal CT, or normal CT with risk factors (age, hypotension)."
+            },
+            {
+                q: "Cushing's triad (hypertension, bradycardia, irregular breathing) indicates:",
+                options: ["Hypovolemic shock", "Increased intracranial pressure", "Septic shock", "Cardiac tamponade", "Spinal shock"],
+                correct: 1,
+                explanation: "Cushing's triad is a late sign of severely increased ICP, indicating impending herniation."
+            },
+            {
+                q: "Which of the following is a contraindication to lumbar puncture?",
+                options: ["Suspected meningitis", "Fever of unknown origin", "Increased ICP with mass effect", "Headache", "Neck stiffness"],
+                correct: 2,
+                explanation: "LP contraindicated if signs of increased ICP or mass effect (risk of herniation). CT scan first."
+            },
+            {
+                q: "A patient with a depressed skull fracture requires surgery if:",
+                options: ["Depression > thickness of skull", "No neurological deficit", "Minor depression", "Patient is stable", "Fracture is linear"],
+                correct: 0,
+                explanation: "Surgery indicated for depressed fractures > skull thickness, with dural tear, or significant cosmetic deformity."
+            },
+            {
+                q: "The most common cause of spontaneous subarachnoid hemorrhage is:",
+                options: ["Hypertension", "Arteriovenous malformation", "Berry aneurysm rupture", "Mycotic aneurysm", "CNS vasculitis"],
+                correct: 2,
+                explanation: "Ruptured saccular (berry) aneurysm accounts for 75-80% of spontaneous SAH."
+            },
+            {
+                q: "A patient with SAH develops sudden worsening 7 days later with hemiparesis. Most likely complication:",
+                options: ["Re-bleeding", "Vasospasm", "Hydrocephalus", "Seizures", "Cerebral edema"],
+                correct: 1,
+                explanation: "Vasospasm typically occurs 4-14 days after SAH, causing delayed cerebral ischemia."
+            },
+            {
+                q: "Which of the following is associated with berry aneurysms?",
+                options: ["Adult polycystic kidney disease", "Ehlers-Danlos syndrome type IV", "Coarctation of aorta", "All of the above", "None"],
+                correct: 3,
+                explanation: "Berry aneurysms associated with ADPKD, Ehlers-Danlos type IV, coarctation, fibromuscular dysplasia."
+            },
+            {
+                q: "The most common primary brain tumor in adults is:",
+                options: ["Glioblastoma", "Meningioma", "Astrocytoma", "Oligodendroglioma", "Medulloblastoma"],
+                correct: 1,
+                explanation: "Meningioma is most common primary brain tumor (benign, from arachnoid cap cells)."
+            },
+            {
+                q: "A 60-year-old presents with headache, seizures, and rapid neurological decline. MRI shows irregular ring-enhancing mass with central necrosis. Most likely:",
+                options: ["Meningioma", "Pilocytic astrocytoma", "Glioblastoma (WHO grade IV)", "Oligodendroglioma", "Metastasis"],
+                correct: 2,
+                explanation: "Glioblastoma: highly malignant, ring enhancement, necrosis, pseudopalisading cells, rapid growth."
+            },
+            {
+                q: "A 10-year-old with midline cerebellar tumor causing ataxia and hydrocephalus. Tumor shows Homer-Wright rosettes. Most likely:",
+                options: ["Pilocytic astrocytoma", "Medulloblastoma", "Ependymoma", "Hemangioblastoma", "Choroid plexus papilloma"],
+                correct: 1,
+                explanation: "Medulloblastoma: primitive neuroectodermal tumor of cerebellum in children; Homer-Wright rosettes."
+            },
+            {
+                q: "A cystic cerebellar tumor with mural nodule in a young adult is most likely:",
+                options: ["Medulloblastoma", "Hemangioblastoma", "Pilocytic astrocytoma", "Ependymoma", "Metastasis"],
+                correct: 1,
+                explanation: "Hemangioblastoma: cystic cerebellar tumor with mural nodule, associated with von Hippel-Lindau."
+            },
+            {
+                q: "Which tumor is associated with NF2 and shows psammoma bodies?",
+                options: ["Glioblastoma", "Meningioma", "Schwannoma", "Oligodendroglioma", "Ependymoma"],
+                correct: 1,
+                explanation: "Meningioma: psammoma bodies (calcified lamellated structures), associated with NF2."
+            },
+
+            // ===== PEDIATRICS (21-40) =====
+            {
+                q: "A 6-month-old with poor head control, hypotonia, and developmental delay. MRI shows cerebellar vermian hypoplasia and cystic dilation of fourth ventricle. Most likely:",
+                options: ["Chiari malformation", "Dandy-Walker malformation", "Hydrocephalus", "Spina bifida", "Tethered cord"],
+                correct: 1,
+                explanation: "Dandy-Walker malformation: cystic dilation of fourth ventricle, cerebellar vermian hypoplasia, enlarged posterior fossa."
+            },
+            {
+                q: "A newborn with a sac-like protrusion in the lumbar region containing neural elements. Most likely:",
+                options: ["Meningocele", "Myelomeningocele", "Spina bifida occulta", "Lipoma", "Teratoma"],
+                correct: 1,
+                explanation: "Myelomeningocele: neural elements protrude through spinal defect; associated with neurologic deficits."
+            },
+            {
+                q: "A 2-year-old with sunset eyes, enlarged head, and dilated scalp veins. Most likely:",
+                options: ["Hydrocephalus", "Microcephaly", "Craniosynostosis", "Brain tumor", "Subdural hematoma"],
+                correct: 0,
+                explanation: "Hydrocephalus in infants: macrocephaly, sunset sign (eyes deviated down), full fontanelle, dilated scalp veins."
+            },
+            {
+                q: "A 3-year-old with brief staring spells, unresponsive, then returns to normal. Hyperventilation provokes episodes. EEG shows 3 Hz spike-wave. Most likely:",
+                options: ["Complex partial seizures", "Absence seizures", "Myoclonic seizures", "Febrile seizures", "Infantile spasms"],
+                correct: 1,
+                explanation: "Absence seizures: brief staring, 3 Hz spike-wave on EEG, provoked by hyperventilation."
+            },
+            {
+                q: "Infantile spasms (West syndrome) are associated with which EEG pattern?",
+                options: ["3 Hz spike-wave", "Hypsarrhythmia", "Periodic lateralizing epileptiform discharges", "Burst suppression", "Slow spike-wave"],
+                correct: 1,
+                explanation: "West syndrome: infantile spasms, developmental regression, hypsarrhythmia (chaotic high-amplitude EEG)."
+            },
+            {
+                q: "A 6-month-old with rapid head growth, vomiting, and irritability. Ultrasound shows enlarged ventricles. Most likely:",
+                options: ["Hydrocephalus", "Subdural hematoma", "Brain tumor", "Hydranencephaly", "Arachnoid cyst"],
+                correct: 0,
+                explanation: "Hydrocephalus in infants presents with macrocephaly, bulging fontanelle, sunset sign, vomiting."
+            },
+            {
+                q: "Which of the following is a common cause of neonatal meningitis?",
+                options: ["S. pneumoniae", "N. meningitidis", "Group B Streptococcus (S. agalactiae)", "H. influenzae", "L. monocytogenes"],
+                correct: 2,
+                explanation: "Neonatal meningitis: Group B strep (early onset), E. coli, L. monocytogenes."
+            },
+            {
+                q: "A newborn with poor feeding, lethargy, seizures, and bulging fontanelle. CSF shows gram-positive cocci. Most likely organism:",
+                options: ["Group B Streptococcus", "E. coli", "Listeria monocytogenes", "S. pneumoniae", "N. meningitidis"],
+                correct: 0,
+                explanation: "Group B strep is most common cause of neonatal meningitis in first week of life."
+            },
+            {
+                q: "A child with acute cerebellar ataxia, nystagmus, and vomiting after viral illness. Most likely:",
+                options: ["Brain tumor", "Acute cerebellar ataxia (post-infectious)", "Guillain-Barré syndrome", "Miller Fisher syndrome", "Opsoclonus-myoclonus syndrome"],
+                correct: 1,
+                explanation: "Acute cerebellar ataxia in children often post-viral (varicella, EBV), presents with ataxia, nystagmus, dysmetria."
+            },
+            {
+                q: "A 4-year-old with opsoclonus, myoclonus, and ataxia. Should raise suspicion for:",
+                options: ["Brain tumor", "Neuroblastoma", "Leukemia", "Lymphoma", "Wilms tumor"],
+                correct: 1,
+                explanation: "Opsoclonus-myoclonus syndrome (dancing eyes, dancing feet) is paraneoplastic, associated with neuroblastoma."
+            },
+            {
+                q: "Friedreich ataxia is associated with which genetic abnormality?",
+                options: ["Trinucleotide repeat (GAA) in frataxin gene", "CAG repeat in huntingtin", "CTG repeat", "CGG repeat", "Deletion"],
+                correct: 0,
+                explanation: "Friedreich ataxia: GAA trinucleotide repeat in frataxin gene (autosomal recessive), causes spinocerebellar degeneration."
+            },
+            {
+                q: "A child with progressive ataxia, areflexia, loss of proprioception, and cardiomyopathy most likely has:",
+                options: ["Friedreich ataxia", "Ataxia-telangiectasia", "Spinocerebellar ataxia", "Charcot-Marie-Tooth disease", "Metachromatic leukodystrophy"],
+                correct: 0,
+                explanation: "Friedreich ataxia: progressive ataxia, loss of DTRs, loss of vibration/proprioception, cardiomyopathy, diabetes."
+            },
+            {
+                q: "Hereditary neuropathies (Charcot-Marie-Tooth disease) typically present with:",
+                options: ["Distal muscle weakness and atrophy (inverted champagne bottle legs)", "Proximal weakness", "Sensory loss only", "Autonomic dysfunction", "Cranial nerve involvement"],
+                correct: 0,
+                explanation: "CMT: distal weakness, atrophy, foot deformities (pes cavus), steppage gait, areflexia."
+            },
+            {
+                q: "A child with progressive weakness, areflexia, and enlarged palpable nerves most likely has:",
+                options: ["Guillain-Barré syndrome", "Charcot-Marie-Tooth disease", "Myasthenia gravis", "Muscular dystrophy", "Spinal muscular atrophy"],
+                correct: 1,
+                explanation: "CMT: hypertrophic nerves palpable, progressive distal weakness, areflexia, pes cavus."
+            },
+            {
+                q: "Spinal muscular atrophy (SMA) is caused by mutation in which gene?",
+                options: ["SMN1 (survival motor neuron)", "Dystrophin", "Frataxin", "PMP22", "MFN2"],
+                correct: 0,
+                explanation: "SMA: homozygous deletion of SMN1 gene → loss of anterior horn cells → progressive weakness."
+            },
+            {
+                q: "A 6-month-old with floppy baby, areflexia, tongue fasciculations, and respiratory difficulty. Most likely:",
+                options: ["SMA type 1 (Werdnig-Hoffmann)", "SMA type 2", "SMA type 3", "Myasthenia gravis", "Muscular dystrophy"],
+                correct: 0,
+                explanation: "SMA type 1: onset <6 months, severe hypotonia, areflexia, fasciculations, respiratory failure."
+            },
+            {
+                q: "A child with recurrent bacterial infections, ataxia, and oculocutaneous telangiectasia most likely has:",
+                options: ["Friedreich ataxia", "Ataxia-telangiectasia", "Louis-Bar syndrome", "Both B and C", "Xeroderma pigmentosum"],
+                correct: 3,
+                explanation: "Ataxia-telangiectasia (Louis-Bar): progressive ataxia, telangiectasias, immunodeficiency, increased cancer risk."
+            },
+            {
+                q: "A child with cherry-red spot on macula, progressive neurodegeneration, and startle myoclonus most likely has:",
+                options: ["Tay-Sachs disease", "Niemann-Pick disease", "Gaucher disease", "Metachromatic leukodystrophy", "Krabbe disease"],
+                correct: 0,
+                explanation: "Tay-Sachs (GM2 gangliosidosis): cherry-red spot, progressive neurodegeneration, startle response, developmental regression."
+            },
+            {
+                q: "A child with progressive weakness, loss of milestones, and optic atrophy. MRI shows leukodystrophy. Most likely:",
+                options: ["Metachromatic leukodystrophy", "Adrenoleukodystrophy", "Krabbe disease", "Alexander disease", "Canavan disease"],
+                correct: 0,
+                explanation: "Metachromatic leukodystrophy: AR deficiency of arylsulfatase A → accumulation of sulfatides → demyelination."
+            },
+            {
+                q: "X-linked adrenoleukodystrophy presents with:",
+                options: ["Progressive behavioral changes, visual loss, adrenal insufficiency", "Ataxia", "Peripheral neuropathy only", "Seizures only", "Muscle weakness"],
+                correct: 0,
+                explanation: "Adrenoleukodystrophy: progressive neurologic deterioration, visual/auditory loss, adrenal insufficiency, in boys."
+            },
+
+            // ===== ANESTHESIA (41-55) =====
+            {
+                q: "A patient develops malignant hyperthermia after succinylcholine. Which drug is the specific treatment?",
+                options: ["Neostigmine", "Atropine", "Dantrolene", "Sugammadex", "Protamine"],
+                correct: 2,
+                explanation: "Dantrolene inhibits calcium release from sarcoplasmic reticulum, specific treatment for malignant hyperthermia."
+            },
+            {
+                q: "Malignant hyperthermia presents with all EXCEPT:",
+                options: ["Hyperthermia", "Muscle rigidity", "Tachycardia", "Bradycardia", "Metabolic acidosis"],
+                correct: 3,
+                explanation: "MH: hyperthermia, rigidity, tachycardia, tachypnea, metabolic acidosis, hyperkalemia. Bradycardia is not typical."
+            },
+            {
+                q: "Which inhaled anesthetic is associated with malignant hyperthermia?",
+                options: ["Halothane", "Isoflurane", "Sevoflurane", "Desflurane", "All volatile agents"],
+                correct: 4,
+                explanation: "All volatile anesthetics (halothane, isoflurane, sevoflurane, desflurane) and succinylcholine can trigger MH."
+            },
+            {
+                q: "A patient with prolonged neuromuscular blockade after succinylcholine may have deficiency of:",
+                options: ["Pseudocholinesterase", "Acetylcholinesterase", "CYP450", "MAO", "COMT"],
+                correct: 0,
+                explanation: "Pseudocholinesterase deficiency (genetic) prolongs succinylcholine action (apnea for hours instead of minutes)."
+            },
+            {
+                q: "Rocuronium-induced neuromuscular blockade can be reversed with:",
+                options: ["Neostigmine", "Atropine", "Sugammadex", "Edrophonium", "Naloxone"],
+                correct: 2,
+                explanation: "Sugammadex selectively encapsulates rocuronium (and vecuronium) for rapid reversal without anticholinesterase."
+            },
+            {
+                q: "Ketamine produces dissociative anesthesia by antagonizing which receptor?",
+                options: ["GABA-A", "NMDA", "AMPA", "Dopamine D2", "μ-opioid"],
+                correct: 1,
+                explanation: "Ketamine is an NMDA receptor antagonist; produces catalepsy, analgesia, and cardiovascular stimulation."
+            },
+            {
+                q: "Which IV anesthetic causes respiratory depression but maintains BP well and is often used in hemodynamically unstable patients?",
+                options: ["Thiopental", "Propofol", "Etomidate", "Ketamine", "Midazolam"],
+                correct: 2,
+                explanation: "Etomidate is hemodynamically stable (minimal cardiovascular depression), but causes adrenal suppression."
+            },
+            {
+                q: "Propofol infusion syndrome includes all EXCEPT:",
+                options: ["Metabolic acidosis", "Rhabdomyolysis", "Cardiac failure", "Hyperkalemia", "Hypoglycemia"],
+                correct: 4,
+                explanation: "Propofol infusion syndrome: metabolic acidosis, rhabdomyolysis, cardiac failure, hyperkalemia, hepatomegaly."
+            },
+            {
+                q: "Which local anesthetic is an ester and may cause allergic reactions due to PABA metabolite?",
+                options: ["Lidocaine", "Bupivacaine", "Procaine", "Ropivacaine", "Mepivacaine"],
+                correct: 2,
+                explanation: "Ester LA (procaine, cocaine, tetracaine) metabolized to PABA, which can cause allergic reactions. Amides (lidocaine) rarely allergic."
+            },
+            {
+                q: "Lidocaine with epinephrine is used to:",
+                options: ["Reduce systemic toxicity", "Prolong duration", "Decrease bleeding", "All of the above", "None"],
+                correct: 3,
+                explanation: "Epinephrine causes vasoconstriction → reduces absorption (lower toxicity), prolongs duration, decreases bleeding."
+            },
+            {
+                q: "Maximum dose of lidocaine with epinephrine is:",
+                options: ["3 mg/kg", "5 mg/kg", "7 mg/kg", "9 mg/kg", "12 mg/kg"],
+                correct: 2,
+                explanation: "Lidocaine with epinephrine max 7 mg/kg (plain 4.5 mg/kg)."
+            },
+            {
+                q: "Spinal anesthesia involves injection of local anesthetic into:",
+                options: ["Epidural space", "Subarachnoid space", "Cauda equina", "Nerve root", "Intrathecal space"],
+                correct: 1,
+                explanation: "Spinal anesthesia: LA injected into subarachnoid space (CSF), below L2 to avoid cord injury."
+            },
+            {
+                q: "Epidural anesthesia differs from spinal anesthesia in that:",
+                options: ["Lower dose required", "Faster onset", "Catheter can be placed for continuous infusion", "Always causes total spinal", "No motor block"],
+                correct: 2,
+                explanation: "Epidural: catheter can be placed for continuous infusion, slower onset, higher dose, segmental block."
+            },
+            {
+                q: "A complication of spinal anesthesia that causes severe postural headache is due to:",
+                options: ["Meningitis", "Epidural hematoma", "CSF leak through dural puncture", "Nerve injury", "Hypotension"],
+                correct: 2,
+                explanation: "Post-dural puncture headache: CSF leak causes traction on intracranial structures; worse upright, relieved lying down."
+            },
+            {
+                q: "Preoperative assessment of a patient for anesthesia includes all EXCEPT:",
+                options: ["Airway assessment", "Cardiac history", "Medication review", "Patient's preferred music during surgery", "Fasting status"],
+                correct: 3,
+                explanation: "Preoperative assessment: airway (Mallampati), medical history, medications, fasting status, allergies."
+            },
+
+            // ===== FAMILY MEDICINE (56-65) =====
+            {
+                q: "A patient bitten by a stray dog presents for rabies prophylaxis. What is the first step?",
+                options: ["Observe dog for 10 days", "Start rabies vaccine only", "Wound cleaning with soap and water", "Rabies immunoglobulin only", "Tetanus toxoid"],
+                correct: 2,
+                explanation: "Immediate wound cleaning (soap and water) is critical first step in rabies PEP."
+            },
+            {
+                q: "Rabies post-exposure prophylaxis includes all EXCEPT:",
+                options: ["Wound cleaning", "Rabies vaccine (days 0,3,7,14)", "Rabies immunoglobulin", "Tetanus vaccine", "Antibiotics for all bites"],
+                correct: 4,
+                explanation: "Rabies PEP: wound care, vaccine series, RIG. Antibiotics only if signs of infection."
+            },
+            {
+                q: "A patient with hypertension, diabetes, and obesity is being managed in primary care. This is an example of:",
+                options: ["Acute care", "Preventive care", "Comprehensive care", "Chronic disease management", "Palliative care"],
+                correct: 3,
+                explanation: "Family medicine provides comprehensive, continuous care for multiple chronic conditions."
+            },
+            {
+                q: "Which of the following is a primary prevention strategy?",
+                options: ["Mammography screening", "Colonoscopy", "Vaccination", "BP monitoring in hypertensive", "HbA1c testing"],
+                correct: 2,
+                explanation: "Primary prevention prevents disease before it occurs (vaccination, smoking cessation). Secondary prevention: screening."
+            },
+            {
+                q: "A 50-year-old with no risk factors should start colorectal cancer screening at age:",
+                options: ["40", "45", "50", "55", "60"],
+                correct: 2,
+                explanation: "Average-risk adults should start colorectal cancer screening at age 50 (colonoscopy, FIT, etc.)."
+            },
+            {
+                q: "The most common cause of fever of unknown origin in elderly is:",
+                options: ["Infection", "Malignancy", "Connective tissue disease", "Drug fever", "Factitious fever"],
+                correct: 0,
+                explanation: "Infection (TB, abscess) is most common cause of FUO in elderly; also malignancy, connective tissue diseases."
+            },
+            {
+                q: "A patient with recurrent headaches, normal neurological exam, and no red flags most likely has:",
+                options: ["Brain tumor", "Migraine or tension-type headache", "Subarachnoid hemorrhage", "Meningitis", "Giant cell arteritis"],
+                correct: 1,
+                explanation: "Primary headaches (migraine, tension) are common; red flags require investigation (thunderclap, focal signs, systemic symptoms)."
+            },
+            {
+                q: "Which of the following is a red flag for headache requiring further investigation?",
+                options: ["Thunderclap onset", "New headache after age 50", "Headache with fever/neck stiffness", "All of the above", "None"],
+                correct: 3,
+                explanation: "Red flags: thunderclap, new after 50, progressive, with systemic symptoms, focal signs, papilledema."
+            },
+            {
+                q: "A 65-year-old with new-onset headache, jaw claudication, and elevated ESR most likely has:",
+                options: ["Migraine", "Tension headache", "Giant cell arteritis", "Cluster headache", "Sinusitis"],
+                correct: 2,
+                explanation: "Giant cell arteritis: new headache in elderly, jaw claudication, scalp tenderness, visual symptoms, elevated ESR/CRP."
+            },
+            {
+                q: "First-line treatment for giant cell arteritis is:",
+                options: ["High-dose corticosteroids", "NSAIDs", "Aspirin", "Methotrexate", "Tocilizumab"],
+                correct: 0,
+                explanation: "High-dose prednisone urgently to prevent blindness; temporal artery biopsy within 2 weeks of starting steroids."
+            },
+
+            // ===== PRIME / MEDICAL EDUCATION / RESEARCH (66-80) =====
+            {
+                q: "Conflict resolution in a medical team involves all EXCEPT:",
+                options: ["Active listening", "Avoiding the issue", "Finding common ground", "Respectful communication", "Seeking compromise"],
+                correct: 1,
+                explanation: "Effective conflict resolution: address issues directly, listen, communicate respectfully, find solutions. Avoidance worsens conflict."
+            },
+            {
+                q: "The first step in resolving a conflict between team members is:",
+                options: ["Calling a meeting with all staff", "Ignoring the problem", "Speaking privately with each individual", "Documenting the conflict", "Asking them to resign"],
+                correct: 2,
+                explanation: "Address conflict privately with each party first, understand perspectives, then facilitate discussion."
+            },
+            {
+                q: "Data analysis in research involves all EXCEPT:",
+                options: ["Descriptive statistics", "Inferential statistics", "Hypothesis testing", "Data fabrication", "Interpretation of results"],
+                correct: 3,
+                explanation: "Data fabrication is unethical and scientific misconduct. Analysis includes statistics and interpretation."
+            },
+            {
+                q: "Which study design is best for establishing causality?",
+                options: ["Cross-sectional study", "Case-control study", "Cohort study", "Randomized controlled trial", "Case series"],
+                correct: 3,
+                explanation: "Randomized controlled trial (RCT) is gold standard for establishing causality."
+            },
+            {
+                q: "Informed consent in research requires all EXCEPT:",
+                options: ["Disclosure of risks/benefits", "Understanding of information", "Voluntary participation", "Financial compensation guaranteed", "Competence to decide"],
+                correct: 3,
+                explanation: "Informed consent: information, comprehension, voluntariness. Compensation not required."
+            },
+            {
+                q: "Confidentiality in medical research means:",
+                options: ["Patient names can be shared", "Data must be published", "Protecting patient identity", "Sharing with insurance companies", "No consent needed"],
+                correct: 2,
+                explanation: "Confidentiality: protecting patient information, de-identifying data, not sharing without permission."
+            },
+            {
+                q: "Evidence-based medicine integrates all EXCEPT:",
+                options: ["Clinical expertise", "Patient values", "Best research evidence", "Personal opinion without evidence", "Clinical circumstances"],
+                correct: 3,
+                explanation: "EBM: best evidence + clinical expertise + patient values + clinical circumstances."
+            },
+            {
+                q: "The highest level of evidence in the evidence pyramid is:",
+                options: ["Case series", "Cohort study", "Randomized controlled trial", "Systematic review/meta-analysis", "Expert opinion"],
+                correct: 3,
+                explanation: "Systematic reviews and meta-analyses of RCTs provide highest level of evidence."
+            },
+            {
+                q: "P-value < 0.05 indicates:",
+                options: ["Treatment is clinically significant", "Results are statistically significant", "Null hypothesis is true", "No effect", "Large sample size needed"],
+                correct: 1,
+                explanation: "P < 0.05 means results are statistically significant (unlikely due to chance)."
+            },
+            {
+                q: "Intention-to-treat analysis in RCT means:",
+                options: ["Analyzing patients as treated", "Analyzing patients as randomized regardless of adherence", "Excluding dropouts", "Per-protocol analysis", "Subgroup analysis"],
+                correct: 1,
+                explanation: "ITT: analyze all patients in the groups they were randomized to, regardless of whether they completed treatment."
+            },
+            {
+                q: "Bias in research refers to:",
+                options: ["Random error", "Systematic error in design or conduct", "Sample size calculation", "P-value", "Confidence interval"],
+                correct: 1,
+                explanation: "Bias: systematic error that distorts results; can be introduced at any stage (selection, measurement, confounding)."
+            },
+            {
+                q: "Selection bias occurs when:",
+                options: ["Measurement is inaccurate", "Participants differ from non-participants systematically", "Outcome assessment is biased", "Randomization fails", "Sample too small"],
+                correct: 1,
+                explanation: "Selection bias: systematic differences between groups being compared."
+            },
+            {
+                q: "A researcher falsifies data to get significant results. This is:",
+                options: ["P-hacking", "Scientific misconduct", "Publication bias", "Confirmation bias", "Reporting bias"],
+                correct: 1,
+                explanation: "Data falsification is scientific misconduct (fraud), unethical and unacceptable."
+            },
+            {
+                q: "The role of an institutional review board (IRB) is to:",
+                options: ["Analyze data", "Fund research", "Protect human subjects", "Publish results", "Recruit participants"],
+                correct: 2,
+                explanation: "IRB reviews research protocols to ensure ethical treatment and protection of human subjects."
+            },
+            {
+                q: "A researcher must obtain informed consent from participants. This is based on which ethical principle?",
+                options: ["Beneficence", "Non-maleficence", "Autonomy", "Justice", "Fidelity"],
+                correct: 2,
+                explanation: "Informed consent respects patient autonomy (right to make their own decisions)."
+            },
+
+            // ===== ORTHOPEDICS (81-100) =====
+            {
+                q: "A patient with traumatic paraplegia at T10 level has flaccid paralysis and areflexia initially. This is called:",
+                options: ["Spastic paralysis", "Spinal shock", "Decerebrate rigidity", "Decorticate rigidity", "Neurogenic shock"],
+                correct: 1,
+                explanation: "Spinal shock: temporary loss of all reflexes and tone below injury level immediately after spinal cord injury."
+            },
+            {
+                q: "Which cervical spine injury is associated with central cord syndrome?",
+                options: ["Hyperflexion", "Hyperextension in elderly", "Axial loading", "Rotation", "Distraction"],
+                correct: 1,
+                explanation: "Central cord syndrome from hyperextension in elderly with spinal stenosis; affects arms more than legs."
+            },
+            {
+                q: "A patient with central cord syndrome presents with:",
+                options: ["Leg weakness > arm weakness", "Arm weakness > leg weakness", "Ipsilateral weakness", "Contralateral pain loss", "Saddle anesthesia"],
+                correct: 1,
+                explanation: "Central cord syndrome: upper extremities more affected than lower (arm > leg weakness)."
+            },
+            {
+                q: "Brown-Séquard syndrome (hemisection) results in:",
+                options: ["Ipsilateral motor loss, contralateral pain/temp loss", "Contralateral motor loss, ipsilateral pain loss", "Bilateral motor loss", "Bilateral sensory loss", "Saddle anesthesia"],
+                correct: 0,
+                explanation: "Brown-Séquard: ipsilateral UMN weakness (corticospinal) and proprioception loss; contralateral pain/temp loss."
+            },
+            {
+                q: "Anterior cord syndrome (anterior spinal artery) causes:",
+                options: ["Loss of motor and pain/temperature, preserved proprioception", "Loss of proprioception, preserved motor", "Loss of all modalities", "Ipsilateral loss", "Saddle anesthesia"],
+                correct: 0,
+                explanation: "Anterior cord: loss of motor and spinothalamic (pain/temp), preserved dorsal columns (proprioception/vibration)."
+            },
+            {
+                q: "Sacral sparing in spinal cord injury indicates:",
+                options: ["Complete injury", "Incomplete injury with preserved sacral fibers", "Cauda equina syndrome", "Conus medullaris syndrome", "Central cord syndrome"],
+                correct: 1,
+                explanation: "Sacral sparing: preserved sensation in perianal area indicates incomplete spinal cord injury (sacral fibers peripherally located)."
+            },
+            {
+                q: "Neurogenic shock after spinal cord injury presents with:",
+                options: ["Hypertension, tachycardia", "Hypotension, bradycardia", "Hypotension, tachycardia", "Hypertension, bradycardia", "Normal vitals"],
+                correct: 1,
+                explanation: "Neurogenic shock: loss of sympathetic tone → hypotension, bradycardia, warm dry skin (above level of injury)."
+            },
+            {
+                q: "A patient with cauda equina syndrome presents with all EXCEPT:",
+                options: ["Saddle anesthesia", "Urinary retention", "Lower motor neuron weakness", "Upper motor neuron signs", "Bilateral sciatica"],
+                correct: 3,
+                explanation: "Cauda equina involves lumbosacral nerve roots → LMN signs (flaccid weakness, areflexia), not UMN signs."
+            },
+            {
+                q: "Cauda equina syndrome is a surgical emergency because:",
+                options: ["It can cause permanent paralysis and incontinence", "It is painful", "It causes UMN signs", "It is reversible spontaneously", "It leads to brain damage"],
+                correct: 0,
+                explanation: "Cauda equina requires emergent decompression to prevent permanent bowel/bladder dysfunction and paralysis."
+            },
+            {
+                q: "Which of the following is a sign of cauda equina syndrome?",
+                options: ["Urinary retention with overflow incontinence", "Increased DTRs", "Babinski sign", "Spastic paralysis", "Hyperreflexia"],
+                correct: 0,
+                explanation: "Cauda equina: urinary retention, saddle anesthesia, LMN weakness, areflexia, bowel incontinence."
+            },
+            {
+                q: "Peripheral nerve injury classification by Seddon includes all EXCEPT:",
+                options: ["Neuropraxia", "Axonotmesis", "Neurotmesis", "Wallerian degeneration", "Neurapraxia"],
+                correct: 3,
+                explanation: "Seddon: neuropraxia, axonotmesis, neurotmesis. Wallerian degeneration is process distal to injury."
+            },
+            {
+                q: "Which grade of nerve injury has best prognosis for complete recovery?",
+                options: ["Neuropraxia", "Axonotmesis", "Neurotmesis", "Complete transection", "Avulsion"],
+                correct: 0,
+                explanation: "Neuropraxia: conduction block without axon disruption; complete recovery in weeks-months."
+            },
+            {
+                q: "Nerve regeneration occurs at approximately what rate?",
+                options: ["0.1 mm/day", "1 mm/day", "1 cm/day", "1 cm/week", "1 mm/week"],
+                correct: 1,
+                explanation: "Nerve regeneration ~1 mm/day (1 inch/month) after axonotmesis with intact endoneurial tubes."
+            },
+            {
+                q: "Which peripheral nerve injury causes wrist drop?",
+                options: ["Median nerve", "Ulnar nerve", "Radial nerve", "Axillary nerve", "Musculocutaneous nerve"],
+                correct: 2,
+                explanation: "Radial nerve palsy: wrist drop, loss of finger extension; from compression (Saturday night palsy) or humeral fracture."
+            },
+            {
+                q: "Median nerve injury at the wrist causes:",
+                options: ["Claw hand", "Wrist drop", "Thenar weakness, loss of opposition, 'ape hand' deformity", "Ulnar deviation", "Finger drop"],
+                correct: 2,
+                explanation: "Median nerve: thenar weakness, loss of opposition and abduction, sensory loss in lateral 3.5 fingers."
+            },
+            {
+                q: "Ulnar nerve injury causes:",
+                options: ["Thenar weakness", "Claw hand (ring and little finger)", "Wrist drop", "Ape hand", "Saturday night palsy"],
+                correct: 1,
+                explanation: "Ulnar nerve: clawing of ring/little finger, loss of interossei (finger abduction/adduction), Froment sign."
+            },
+            {
+                q: "Common peroneal (fibular) nerve injury causes:",
+                options: ["Foot drop", "Loss of plantar flexion", "Loss of ankle reflex", "Inversion weakness", "Sensory loss on sole"],
+                correct: 0,
+                explanation: "Common peroneal nerve: foot drop (loss of dorsiflexion), foot eversion weakness, sensory loss over dorsum of foot."
+            },
+            {
+                q: "Erb's palsy (upper trunk C5-C6) presents with:",
+                options: ["Waiter's tip position (adduction, internal rotation)", "Claw hand", "Foot drop", "Wrist drop", "Ape hand"],
+                correct: 0,
+                explanation: "Erb's palsy: arm adducted, internally rotated, extended elbow (C5-C6 injury from birth trauma)."
+            },
+            {
+                q: "Klumpke's palsy (lower trunk C8-T1) presents with:",
+                options: ["Claw hand", "Waiter's tip", "Foot drop", "Wrist drop", "Shoulder weakness"],
+                correct: 0,
+                explanation: "Klumpke's palsy: C8-T1 injury → claw hand, loss of intrinsic hand muscles, Horner syndrome if T1 involved."
+            },
+            {
+                q: "A patient with foot drop and inability to evert the foot, but preserved inversion, has injury to:",
+                options: ["Sciatic nerve", "Common peroneal nerve", "Tibial nerve", "Femoral nerve", "Obturator nerve"],
+                correct: 1,
+                explanation: "Common peroneal: foot drop, loss of eversion, preserved inversion (tibial nerve)."
+            }
+        ];
+
+        // Ensure we have exactly 100 questions
+        const totalQ = 100;
+        
+        // State variables
+        let currentIndex = 0;
+        let userAnswers = new Array(totalQ).fill(null);
+        let quizSubmitted = false;
+
+        // DOM elements
+        const quizContainer = document.getElementById('quizContainer');
+        const prevBtn = document.getElementById('prevBtn');
+        const nextBtn = document.getElementById('nextBtn');
+        const submitBtn = document.getElementById('submitBtn');
+        const reviewContainer = document.getElementById('reviewContainer');
+        const scoreSpan = document.getElementById('scoreDisplay');
+        const progressSpan = document.getElementById('progressText');
+
+        function renderQuestion(index) {
+            if (quizSubmitted) return;
+            const q = questions[index];
+            const selected = userAnswers[index];
+            
+            let html = `<div class="question-box">
+                <span class="q-num">Q${index+1} / ${totalQ}</span>
+                <div class="q-text">${q.q}</div>
+                <div class="options-grid">`;
+
+            q.options.forEach((opt, optIdx) => {
+                const selectedClass = (selected === optIdx) ? 'selected' : '';
+                html += `<div class="option-item ${selectedClass}" data-qidx="${index}" data-oidx="${optIdx}">
+                    <span class="option-prefix">${String.fromCharCode(65+optIdx)}</span>
+                    <span class="option-text">${opt}</span>
+                </div>`;
+            });
+            
+            html += `</div></div>`;
+            quizContainer.innerHTML = html;
+
+            // Add click listeners
+            document.querySelectorAll('.option-item').forEach(el => {
+                el.addEventListener('click', function() {
+                    if (quizSubmitted) return;
+                    const qidx = parseInt(this.dataset.qidx);
+                    const oidx = parseInt(this.dataset.oidx);
+                    
+                    // Remove selected from siblings
+                    this.parentNode.querySelectorAll('.option-item').forEach(opt => {
+                        opt.classList.remove('selected');
+                    });
+                    
+                    this.classList.add('selected');
+                    userAnswers[qidx] = oidx;
+                    updateScore();
+                });
+            });
+
+            progressSpan.innerText = `Question ${index+1} / ${totalQ}`;
+            updateScore();
+            updateNavButtons();
+        }
+
+        function updateScore() {
+            const answered = userAnswers.filter(a => a !== null).length;
+            scoreSpan.innerText = `${answered}/${totalQ}`;
+        }
+
+        function updateNavButtons() {
+            prevBtn.disabled = currentIndex === 0;
+            nextBtn.disabled = currentIndex === totalQ - 1;
+        }
+
+        prevBtn.addEventListener('click', () => {
+            if (currentIndex > 0 && !quizSubmitted) {
+                currentIndex--;
+                renderQuestion(currentIndex);
+            }
+        });
+
+        nextBtn.addEventListener('click', () => {
+            if (currentIndex < totalQ - 1 && !quizSubmitted) {
+                currentIndex++;
+                renderQuestion(currentIndex);
+            }
+        });
+
+        submitBtn.addEventListener('click', () => {
+            if (quizSubmitted) return;
+            
+            // Calculate score
+            let correctCount = 0;
+            for (let i = 0; i < totalQ; i++) {
+                if (userAnswers[i] !== null && userAnswers[i] === questions[i].correct) {
+                    correctCount++;
+                }
+            }
+            
+            quizSubmitted = true;
+            
+            // Disable option clicks
+            document.querySelectorAll('.option-item').forEach(el => {
+                el.style.pointerEvents = 'none';
+            });
+            
+            // Build review HTML
+            let reviewHtml = `<div class="review-title">
+                <i class="fas fa-check-circle" style="color:#2A9D8F;"></i> 
+                Your Score: ${correctCount}/${totalQ}
+            </div>`;
+            
+            for (let i = 0; i < totalQ; i++) {
+                const q = questions[i];
+                const userChoice = userAnswers[i];
+                const isCorrect = (userChoice === q.correct);
+                const statusClass = isCorrect ? 'review-correct' : 'review-wrong';
+                const correctLetter = String.fromCharCode(65 + q.correct);
+                const correctText = q.options[q.correct];
+                const userLetter = userChoice !== null ? String.fromCharCode(65 + userChoice) : 'Not answered';
+                
+                reviewHtml += `<div class="review-item ${statusClass}">
+                    <div class="review-question">Q${i+1}: ${q.q.substring(0, 100)}...</div>
+                    <div class="review-meta">
+                        <span><strong>Your answer:</strong> ${userLetter}</span>
+                        <span><strong>Correct:</strong> ${correctLetter}</span>
+                    </div>
+                    <div class="review-exp">${q.explanation}</div>
+                </div>`;
+            }
+            
+            reviewHtml += `<div style="text-align:center; margin-top:30px;"><span class="score-final">${correctCount}/${totalQ}</span></div>`;
+            reviewContainer.innerHTML = reviewHtml;
+            reviewContainer.classList.remove('hide');
+            
+            submitBtn.disabled = true;
+            submitBtn.innerText = 'Quiz Submitted';
+            
+            // Scroll to review
+            reviewContainer.scrollIntoView({ behavior: 'smooth' });
+        });
+
+        // Initialize
+        renderQuestion(0);
+    </script>
+</body>
+</html>

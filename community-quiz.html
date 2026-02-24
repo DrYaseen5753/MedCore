@@ -1,0 +1,1067 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MedCore · Block J Community Medicine Quiz</title>
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Roboto, sans-serif;
+        }
+        body {
+            background: #f0f5f9;
+            padding: 20px;
+        }
+        .back-home {
+            background: #1A2B4C;
+            padding: 15px 30px;
+            margin-bottom: 20px;
+            border-radius: 50px;
+            max-width: 1200px;
+            margin: 0 auto 20px;
+        }
+        .back-home a {
+            color: white;
+            text-decoration: none;
+            font-size: 1.1rem;
+        }
+        .back-home i {
+            margin-right: 10px;
+        }
+        .quiz-wrapper {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 32px;
+            box-shadow: 0 20px 40px -10px rgba(26,43,76,0.2);
+            overflow: hidden;
+        }
+        .quiz-header {
+            background: #1A2B4C;
+            padding: 25px 30px;
+            color: white;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        .logo {
+            font-size: 1.9rem;
+            font-weight: 700;
+        }
+        .logo span {
+            color: #2A9D8F;
+        }
+        .badge {
+            background: #2A9D8F;
+            padding: 8px 20px;
+            border-radius: 40px;
+            font-weight: 600;
+        }
+        .score-panel {
+            background: #e9f0f9;
+            padding: 15px 30px;
+            display: flex;
+            justify-content: space-between;
+            border-bottom: 2px solid #cbd6e4;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+        .score-display {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: #1A2B4C;
+        }
+        .score-display i {
+            color: #2A9D8F;
+            margin-right: 10px;
+        }
+        .progress-text {
+            background: white;
+            padding: 8px 20px;
+            border-radius: 40px;
+            font-weight: 600;
+        }
+        .quiz-container {
+            padding: 30px;
+            max-height: 500px;
+            overflow-y: auto;
+        }
+        .question-box {
+            margin-bottom: 30px;
+            border-bottom: 1px dashed #cbd6e4;
+            padding-bottom: 25px;
+        }
+        .q-num {
+            background: #2A9D8F;
+            color: white;
+            padding: 5px 14px;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            display: inline-block;
+            margin-bottom: 15px;
+        }
+        .q-text {
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 20px;
+            color: #0a1a2f;
+            line-height: 1.5;
+        }
+        .options-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        .option-item {
+            display: flex;
+            align-items: center;
+            background: #f8fafd;
+            border: 2px solid #dee7f0;
+            border-radius: 16px;
+            padding: 12px 20px;
+            cursor: pointer;
+            transition: all 0.15s ease;
+        }
+        .option-item:hover {
+            background: #e2ecf9;
+            border-color: #2A9D8F;
+        }
+        .option-item.selected {
+            background: #d5f0ec;
+            border-color: #2A9D8F;
+        }
+        .option-prefix {
+            font-weight: 800;
+            background: white;
+            width: 30px;
+            height: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            margin-right: 18px;
+            border: 2px solid #1A2B4C;
+        }
+        .option-item.selected .option-prefix {
+            background: #1A2B4C;
+            color: white;
+        }
+        .option-text {
+            font-size: 1rem;
+            font-weight: 500;
+        }
+        .nav-buttons {
+            display: flex;
+            justify-content: space-between;
+            padding: 0 30px 30px;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+        .btn {
+            background: white;
+            border: 2px solid #1A2B4C;
+            color: #1A2B4C;
+            font-weight: 700;
+            padding: 12px 30px;
+            border-radius: 60px;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            transition: 0.2s;
+            text-decoration: none;
+        }
+        .btn-primary {
+            background: #2A9D8F;
+            border-color: #2A9D8F;
+            color: white;
+        }
+        .btn-primary:hover {
+            background: #1e7b6f;
+            transform: scale(1.02);
+        }
+        .btn:disabled {
+            opacity: 0.4;
+            pointer-events: none;
+        }
+        .review-section {
+            background: #f3f9ff;
+            border-radius: 32px;
+            padding: 30px;
+            margin: 0 30px 30px;
+            border: 2px solid #cbd6e4;
+            max-height: 500px;
+            overflow-y: auto;
+        }
+        .review-title {
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .review-item {
+            background: white;
+            border-radius: 20px;
+            padding: 18px;
+            margin-bottom: 18px;
+            border-left: 8px solid;
+        }
+        .review-correct {
+            border-left-color: #2A9D8F;
+        }
+        .review-wrong {
+            border-left-color: #e76f51;
+        }
+        .review-question {
+            font-weight: 700;
+            font-size: 1rem;
+            margin-bottom: 10px;
+        }
+        .review-meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px 30px;
+            margin: 10px 0;
+            font-size: 0.95rem;
+        }
+        .review-exp {
+            background: #f2f7fc;
+            padding: 12px;
+            border-radius: 14px;
+            margin-top: 12px;
+            font-style: italic;
+            border-left: 4px solid #2A9D8F;
+            font-size: 0.95rem;
+        }
+        .hide {
+            display: none;
+        }
+        .score-final {
+            background: #1A2B4C;
+            color: white;
+            padding: 15px 30px;
+            border-radius: 60px;
+            font-size: 1.5rem;
+            display: inline-block;
+        }
+        @media (max-width: 600px) {
+            .quiz-container, .nav-buttons { padding: 20px; }
+            .review-section { margin: 0 20px 20px; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Back to Home Link -->
+    <div class="back-home">
+        <a href="index.html"><i class="fas fa-arrow-left"></i> Back to MedCore Home</a>
+    </div>
+
+    <div class="quiz-wrapper">
+        <div class="quiz-header">
+            <div class="logo">Med<span>Core</span></div>
+            <div class="badge"><i class="fas fa-users"></i> Block J · Community Medicine (100 MCQs)</div>
+        </div>
+        <div class="score-panel">
+            <div class="score-display"><i class="fas fa-star"></i> <span id="scoreDisplay">0/100</span></div>
+            <div class="progress-text" id="progressText">Question 1 / 100</div>
+        </div>
+
+        <div class="quiz-container" id="quizContainer"></div>
+
+        <div class="nav-buttons">
+            <button class="btn" id="prevBtn"><i class="fas fa-arrow-left"></i> Previous</button>
+            <button class="btn btn-primary" id="submitBtn">Submit Quiz <i class="fas fa-clipboard-list"></i></button>
+            <button class="btn" id="nextBtn">Next <i class="fas fa-arrow-right"></i></button>
+        </div>
+        
+        <div id="reviewContainer" class="review-section hide"></div>
+    </div>
+
+    <script>
+        // ==================== 100 COMMUNITY MEDICINE MCQs ====================
+        const questions = [
+            // ===== EPIDEMIOLOGY AND STUDY DESIGNS (1-15) =====
+            {
+                q: "A study follows a group of smokers and non-smokers over 20 years to compare lung cancer incidence. This is which type of study?",
+                options: ["Cross-sectional study", "Case-control study", "Cohort study", "Randomized controlled trial", "Ecological study"],
+                correct: 2,
+                explanation: "Cohort study: follows groups (cohorts) forward in time to compare outcomes based on exposure status."
+            },
+            {
+                q: "A study compares patients with lung cancer (cases) to patients without lung cancer (controls) to assess past smoking history. This is which study design?",
+                options: ["Cohort study", "Case-control study", "Cross-sectional study", "Randomized trial", "Meta-analysis"],
+                correct: 1,
+                explanation: "Case-control study: selects cases with disease and controls without, looks back to compare exposure history."
+            },
+            {
+                q: "Which study design is best for establishing causality and testing interventions?",
+                options: ["Cohort study", "Case-control study", "Cross-sectional study", "Randomized controlled trial", "Ecological study"],
+                correct: 3,
+                explanation: "Randomized controlled trial (RCT) is the gold standard for establishing causality and testing interventions."
+            },
+            {
+                q: "A survey measures prevalence of hypertension in a population at a single point in time. This is which study design?",
+                options: ["Cohort study", "Case-control study", "Cross-sectional study", "Longitudinal study", "Experimental study"],
+                correct: 2,
+                explanation: "Cross-sectional study measures exposure and outcome at the same time, providing prevalence data."
+            },
+            {
+                q: "A study comparing disease rates across different countries is which type?",
+                options: ["Cross-sectional", "Ecological study", "Cohort study", "Case-control", "Clinical trial"],
+                correct: 1,
+                explanation: "Ecological study uses groups/populations as unit of analysis, not individuals."
+            },
+            {
+                q: "The key feature of a randomized controlled trial is:",
+                options: ["Random allocation to intervention/control", "Blinding only", "Long follow-up", "Large sample size", "Use of placebo"],
+                correct: 0,
+                explanation: "Random allocation minimizes confounding and selection bias, ensuring groups are comparable."
+            },
+            {
+                q: "Which study design is most susceptible to recall bias?",
+                options: ["Cohort study", "Case-control study", "RCT", "Cross-sectional study", "Ecological study"],
+                correct: 1,
+                explanation: "Case-control studies rely on recall of past exposures, which may be differential between cases and controls."
+            },
+            {
+                q: "Loss to follow-up is a major concern in which study design?",
+                options: ["Case-control", "Cross-sectional", "Cohort study", "RCT", "Both cohort and RCT"],
+                correct: 4,
+                explanation: "Longitudinal studies (cohort, RCT) are affected by loss to follow-up, which can introduce bias."
+            },
+            {
+                q: "A study where neither participants nor investigators know treatment assignment is called:",
+                options: ["Single-blind", "Double-blind", "Triple-blind", "Open-label", "Unblinded"],
+                correct: 1,
+                explanation: "Double-blind: both participants and investigators are unaware of allocation, reducing bias."
+            },
+            {
+                q: "The purpose of blinding in a clinical trial is to reduce:",
+                options: ["Confounding", "Effect modification", "Information bias", "Selection bias", "Sampling error"],
+                correct: 2,
+                explanation: "Blinding reduces information/detection bias by ensuring outcomes are assessed objectively."
+            },
+            {
+                q: "A study that starts with a population, measures exposure, and follows forward to measure outcome is:",
+                options: ["Retrospective cohort", "Prospective cohort", "Case-control", "Cross-sectional", "Ecological"],
+                correct: 1,
+                explanation: "Prospective cohort: exposure measured now, follow into future for outcomes."
+            },
+            {
+                q: "A study that uses existing records to identify a cohort in the past and follows to present is:",
+                options: ["Prospective cohort", "Retrospective cohort", "Case-control", "Cross-sectional", "RCT"],
+                correct: 1,
+                explanation: "Retrospective (historical) cohort uses existing data to assemble cohort and determine outcomes."
+            },
+            {
+                q: "The strongest observational study design for causality is:",
+                options: ["Cross-sectional", "Case-control", "Cohort study", "Ecological", "Case series"],
+                correct: 2,
+                explanation: "Cohort studies are strongest observational design as they establish temporal sequence."
+            },
+            {
+                q: "A study that measures both exposure and outcome at the same time cannot determine:",
+                options: ["Prevalence", "Association", "Temporal relationship", "Odds ratio", "Risk ratio"],
+                correct: 2,
+                explanation: "Cross-sectional studies cannot determine temporal sequence (which came first, exposure or outcome)."
+            },
+            {
+                q: "In a case-control study, the odds ratio approximates the relative risk when:",
+                options: ["Disease is rare", "Disease is common", "Sample size is large", "Exposure is rare", "Always"],
+                correct: 0,
+                explanation: "Odds ratio approximates relative risk when disease prevalence is low (<10%)."
+            },
+            
+            // ===== MEASURES OF MORTALITY AND MORBIDITY (16-25) =====
+            {
+                q: "The number of new cases of a disease in a population over a specific time period is:",
+                options: ["Prevalence", "Incidence", "Mortality rate", "Case fatality rate", "Attack rate"],
+                correct: 1,
+                explanation: "Incidence = number of NEW cases in a given time period. Prevalence = total EXISTING cases."
+            },
+            {
+                q: "The total number of existing cases of a disease in a population at a specific time is:",
+                options: ["Incidence", "Prevalence", "Mortality", "Morbidity rate", "Attack rate"],
+                correct: 1,
+                explanation: "Prevalence = all cases (old + new) at a point in time; affected by incidence and duration."
+            },
+            {
+                q: "A disease has high incidence but short duration. What will be the prevalence?",
+                options: ["High", "Low", "Equal to incidence", "Unaffected", "Cannot determine"],
+                correct: 1,
+                explanation: "Prevalence = incidence × duration. Short duration → low prevalence despite high incidence."
+            },
+            {
+                q: "The number of deaths due to a specific disease per 100,000 population per year is:",
+                options: ["Case fatality rate", "Proportional mortality rate", "Specific mortality rate", "Crude death rate", "Standardized mortality rate"],
+                correct: 2,
+                explanation: "Specific mortality rate = deaths from specific cause / population. Case fatality = deaths / cases."
+            },
+            {
+                q: "Attack rate is a special form of:",
+                options: ["Prevalence", "Incidence", "Mortality rate", "Case fatality", "Odds ratio"],
+                correct: 1,
+                explanation: "Attack rate is incidence proportion for a specific population during a limited period (e.g., outbreak)."
+            },
+            {
+                q: "The proportion of people with a disease who die from it is:",
+                options: ["Mortality rate", "Case fatality rate", "Proportional mortality", "Standardized mortality ratio", "Survival rate"],
+                correct: 1,
+                explanation: "Case fatality rate = deaths from disease / total cases × 100."
+            },
+            {
+                q: "Maternal mortality ratio is defined as:",
+                options: ["Maternal deaths per 1000 live births", "Maternal deaths per 100,000 live births", "Maternal deaths per 1000 women", "Maternal deaths per 100,000 women", "Maternal deaths per 1000 pregnancies"],
+                correct: 1,
+                explanation: "Maternal mortality ratio = maternal deaths / 100,000 live births."
+            },
+            {
+                q: "Infant mortality rate is defined as:",
+                options: ["Deaths under 1 year per 1000 live births", "Deaths under 1 year per 1000 population", "Deaths under 5 years per 1000 live births", "Neonatal deaths per 1000 live births", "Perinatal deaths per 1000 births"],
+                correct: 0,
+                explanation: "Infant mortality rate = deaths in first year of life per 1000 live births."
+            },
+            {
+                q: "The difference between crude and standardized rates is:",
+                options: ["Standardized rates adjust for age distribution", "Crude rates are more accurate", "Standardized rates are actual rates", "Crude rates adjust for confounders", "No difference"],
+                correct: 0,
+                explanation: "Standardized rates remove the effect of age differences when comparing populations."
+            },
+            {
+                q: "Years of potential life lost (YPLL) measures:",
+                options: ["Quality of life", "Premature mortality", "Disability", "Morbidity burden", "Healthcare costs"],
+                correct: 1,
+                explanation: "YPLL quantifies premature mortality by weighting deaths at younger ages more heavily."
+            },
+            
+            // ===== SCREENING (26-35) =====
+            {
+                q: "Sensitivity of a screening test is defined as:",
+                options: ["True positives / (True positives + False negatives)", "True negatives / (True negatives + False positives)", "True positives / (True positives + False positives)", "True negatives / (True negatives + False negatives)", "Total correct / Total tests"],
+                correct: 0,
+                explanation: "Sensitivity = ability to detect disease when present = TP / (TP + FN)."
+            },
+            {
+                q: "Specificity of a screening test is defined as:",
+                options: ["TP / (TP + FN)", "TN / (TN + FP)", "TP / (TP + FP)", "TN / (TN + FN)", "(TP + TN) / Total"],
+                correct: 1,
+                explanation: "Specificity = ability to rule out disease when absent = TN / (TN + FP)."
+            },
+            {
+                q: "Positive predictive value (PPV) depends on:",
+                options: ["Sensitivity only", "Specificity only", "Disease prevalence", "Sensitivity and specificity", "Sensitivity, specificity, and prevalence"],
+                correct: 4,
+                explanation: "PPV = TP/(TP+FP). It increases with higher specificity and higher prevalence."
+            },
+            {
+                q: "A screening test with 99% sensitivity and 95% specificity is used in a population with 1% disease prevalence. The PPV will be approximately:",
+                options: ["99%", "95%", "50%", "17%", "80%"],
+                correct: 3,
+                explanation: "With low prevalence, PPV is low despite good sensitivity/specificity. Calculate: TP=99, FN=1, FP=49.5, TN=940.5 → PPV=99/(99+49.5)=67%."
+            },
+            {
+                q: "Which of the following is a criterion for effective screening?",
+                options: ["Disease should be common", "Treatment should be available", "Screening should be expensive", "Disease should have long latent period", "Both B and D"],
+                correct: 4,
+                explanation: "Wilson-Jungner criteria: important health problem, accepted treatment, recognizable latent/early stage, suitable test, acceptable to population."
+            },
+            {
+                q: "Lead time bias in screening refers to:",
+                options: ["Overdiagnosis of indolent disease", "Apparent increase in survival due to earlier diagnosis", "Selection of healthier volunteers", "Delay in treatment", "False positive results"],
+                correct: 1,
+                explanation: "Lead time bias: screening detects disease earlier, making survival appear longer even if death not delayed."
+            },
+            {
+                q: "Length time bias in screening refers to:",
+                options: ["Screening detects slower-growing, less aggressive tumors preferentially", "Earlier diagnosis bias", "Healthy volunteer bias", "Overdiagnosis", "False reassurance"],
+                correct: 0,
+                explanation: "Length bias: screening more likely to detect indolent (slow-growing) diseases with longer preclinical phase."
+            },
+            {
+                q: "The gold standard against which screening tests are compared is called:",
+                options: ["Reference standard", "Index test", "Screening test", "Confirmatory test", "Diagnostic test"],
+                correct: 0,
+                explanation: "Reference (gold) standard is the best available method to determine true disease status."
+            },
+            {
+                q: "A test with high sensitivity is useful for:",
+                options: ["Confirming disease (SpIn)", "Ruling out disease (SnNout)", "Screening when disease is rare", "Reducing false positives", "Increasing PPV"],
+                correct: 1,
+                explanation: "High sensitivity: SnNout (sensitive test, when Negative rules OUT disease)."
+            },
+            {
+                q: "A test with high specificity is useful for:",
+                options: ["Ruling out disease (SnNout)", "Confirming disease (SpIn)", "Screening", "Detecting all cases", "Increasing NPV"],
+                correct: 1,
+                explanation: "High specificity: SpIn (specific test, when Positive rules IN disease)."
+            },
+            
+            // ===== MENTAL HEALTH (36-40) =====
+            {
+                q: "According to WHO, mental health is defined as:",
+                options: ["Absence of mental illness", "State of well-being realizing abilities, coping with stress, working productively", "Normal behavior", "Absence of stress", "Happiness"],
+                correct: 1,
+                explanation: "WHO: mental health is state of well-being where individual realizes abilities, copes with normal stress, works productively."
+            },
+            {
+                q: "The most common mental disorder globally is:",
+                options: ["Schizophrenia", "Bipolar disorder", "Depression", "Anxiety disorders", "Substance abuse"],
+                correct: 2,
+                explanation: "Depression is leading cause of disability worldwide and most common mental disorder."
+            },
+            {
+                q: "Stigma associated with mental illness leads to:",
+                options: ["Delayed treatment seeking", "Social isolation", "Discrimination", "All of the above", "None"],
+                correct: 3,
+                explanation: "Stigma causes delayed help-seeking, social exclusion, discrimination, and poor outcomes."
+            },
+            {
+                q: "Community mental health services should include all EXCEPT:",
+                options: ["Outpatient clinics", "Day care centers", "Long-term institutionalization", "Crisis intervention", "Rehabilitation services"],
+                correct: 2,
+                explanation: "Community-based care emphasizes deinstitutionalization, with services in the community, not long-term institutions."
+            },
+            {
+                q: "The suicide prevention strategy includes:",
+                options: ["Restricting access to means", "Media guidelines", "School-based programs", "All of the above", "None"],
+                correct: 3,
+                explanation: "Multi-component strategies: restrict means, responsible media reporting, school programs, crisis helplines."
+            },
+            
+            // ===== BIOSTATISTICS: DATA TYPES AND VARIABLES (41-45) =====
+            {
+                q: "Blood pressure (mmHg) is which type of variable?",
+                options: ["Nominal", "Ordinal", "Continuous (interval/ratio)", "Discrete", "Categorical"],
+                correct: 2,
+                explanation: "Blood pressure is continuous (ratio) data with meaningful zero and equal intervals."
+            },
+            {
+                q: "Stages of cancer (I, II, III, IV) are which type of variable?",
+                options: ["Nominal", "Ordinal", "Continuous", "Discrete", "Interval"],
+                correct: 1,
+                explanation: "Ordinal data: categories with meaningful order but unequal intervals."
+            },
+            {
+                q: "Gender (male/female) is which type of variable?",
+                options: ["Nominal", "Ordinal", "Continuous", "Discrete", "Ratio"],
+                correct: 0,
+                explanation: "Nominal data: categories without order (qualitative)."
+            },
+            {
+                q: "Number of children in a family is which type of variable?",
+                options: ["Continuous", "Discrete", "Nominal", "Ordinal", "Interval"],
+                correct: 1,
+                explanation: "Discrete variable: takes integer values only (counts)."
+            },
+            {
+                q: "Temperature in Celsius is which type of variable?",
+                options: ["Nominal", "Ordinal", "Interval", "Ratio", "Discrete"],
+                correct: 2,
+                explanation: "Interval data: equal intervals but no true zero (0°C does not mean absence of temperature)."
+            },
+            
+            // ===== SAMPLING (46-50) =====
+            {
+                q: "In simple random sampling, each individual has:",
+                options: ["Equal probability of selection", "Different probabilities", "Unknown probability", "Probability based on cluster", "No probability"],
+                correct: 0,
+                explanation: "Simple random sampling: every member has equal and independent chance of selection."
+            },
+            {
+                q: "Dividing population into strata and then randomly sampling from each stratum is:",
+                options: ["Cluster sampling", "Stratified random sampling", "Systematic sampling", "Convenience sampling", "Snowball sampling"],
+                correct: 1,
+                explanation: "Stratified sampling ensures representation from all subgroups by sampling within each stratum."
+            },
+            {
+                q: "Selecting every 10th person from a list is which sampling method?",
+                options: ["Simple random", "Stratified", "Systematic", "Cluster", "Convenience"],
+                correct: 2,
+                explanation: "Systematic sampling: selects every kth element from sampling frame."
+            },
+            {
+                q: "Sampling where groups (clusters) are randomly selected and all individuals in selected clusters are studied is:",
+                options: ["Stratified sampling", "Cluster sampling", "Systematic sampling", "Multistage sampling", "Snowball sampling"],
+                correct: 1,
+                explanation: "Cluster sampling: randomly select clusters (e.g., villages), then study all or sample within clusters."
+            },
+            {
+                q: "The main advantage of stratified sampling over simple random sampling is:",
+                options: ["Simpler to conduct", "Requires smaller sample size", "Ensures representation of subgroups", "Less expensive", "No sampling frame needed"],
+                correct: 2,
+                explanation: "Stratified sampling ensures all important subgroups are represented, increasing precision."
+            },
+            
+            // ===== BIASES IN EPIDEMIOLOGICAL STUDIES (51-55) =====
+            {
+                q: "Selection bias occurs when:",
+                options: ["Measurement is inaccurate", "Participants differ from non-participants systematically", "Confounding is present", "Random error", "Sample size too small"],
+                correct: 1,
+                explanation: "Selection bias: systematic error in selecting participants, leading to non-representative sample."
+            },
+            {
+                q: "Recall bias is a type of:",
+                options: ["Selection bias", "Information bias", "Confounding", "Measurement bias", "Sampling bias"],
+                correct: 1,
+                explanation: "Recall bias (differential recall of exposures) is information bias common in case-control studies."
+            },
+            {
+                q: "Hawthorne effect refers to:",
+                options: ["Subjects change behavior because they know they're observed", "Observer bias", "Recall bias", "Loss to follow-up", "Non-response bias"],
+                correct: 0,
+                explanation: "Hawthorne effect: awareness of being studied alters behavior, potentially biasing results."
+            },
+            {
+                q: "Confounding occurs when:",
+                options: ["Study groups differ in other factors that affect outcome", "Measurement is inaccurate", "Sample is non-representative", "Blinding is inadequate", "Random error"],
+                correct: 0,
+                explanation: "Confounding: a third factor associated with both exposure and outcome distorts the association."
+            },
+            {
+                q: "Which method can control for confounding in analysis?",
+                options: ["Randomization", "Restriction", "Matching", "Multivariable regression", "All of the above"],
+                correct: 4,
+                explanation: "Confounding can be addressed at design (randomization, restriction, matching) or analysis (stratification, regression)."
+            },
+            
+            // ===== MEASURES OF CENTRAL TENDENCY (56-60) =====
+            {
+                q: "The arithmetic average of a set of values is the:",
+                options: ["Mean", "Median", "Mode", "Range", "Variance"],
+                correct: 0,
+                explanation: "Mean = sum of all values / number of values."
+            },
+            {
+                q: "The middle value when data are arranged in order is the:",
+                options: ["Mean", "Median", "Mode", "Percentile", "Quartile"],
+                correct: 1,
+                explanation: "Median = 50th percentile; not affected by outliers."
+            },
+            {
+                q: "For a skewed distribution, which measure of central tendency is most appropriate?",
+                options: ["Mean", "Median", "Mode", "Standard deviation", "Variance"],
+                correct: 1,
+                explanation: "Median is robust to outliers and better represents center for skewed data."
+            },
+            {
+                q: "The most frequently occurring value in a dataset is the:",
+                options: ["Mean", "Median", "Mode", "Average", "Midrange"],
+                correct: 2,
+                explanation: "Mode = most common value; useful for categorical data."
+            },
+            {
+                q: "In a symmetric distribution, mean and median are:",
+                options: ["Equal", "Mean > median", "Median > mean", "Unrelated", "Cannot determine"],
+                correct: 0,
+                explanation: "In symmetric distributions, mean = median = mode."
+            },
+            
+            // ===== MEASURES OF DISPERSION (61-65) =====
+            {
+                q: "The range is defined as:",
+                options: ["Maximum - Minimum", "(Maximum + Minimum)/2", "Variance squared", "Standard deviation squared", "Mean absolute deviation"],
+                correct: 0,
+                explanation: "Range = largest value - smallest value; simple but affected by outliers."
+            },
+            {
+                q: "Variance is:",
+                options: ["Average of squared deviations from mean", "Square root of standard deviation", "Average deviation", "Mean absolute deviation", "Range squared"],
+                correct: 0,
+                explanation: "Variance = average of squared differences from the mean."
+            },
+            {
+                q: "Standard deviation is:",
+                options: ["Square root of variance", "Variance squared", "Mean absolute deviation", "Range/4", "Coefficient of variation"],
+                correct: 0,
+                explanation: "Standard deviation = √variance, in same units as original data."
+            },
+            {
+                q: "The coefficient of variation is:",
+                options: ["SD/Mean × 100", "Mean/SD × 100", "Variance/Mean", "Range/Mean", "SD/Range"],
+                correct: 0,
+                explanation: "Coefficient of variation = (SD/mean)×100%; relative measure of dispersion, useful for comparing variability across different scales."
+            },
+            {
+                q: "Interquartile range (IQR) is:",
+                options: ["Q3 - Q1", "Q1 - Q3", "Mean ± SD", "Median ± IQR", "Range/2"],
+                correct: 0,
+                explanation: "IQR = 75th percentile (Q3) - 25th percentile (Q1); robust measure of spread."
+            },
+            
+            // ===== NORMAL DISTRIBUTION (66-70) =====
+            {
+                q: "In a normal distribution, what percentage of values lie within ±1 standard deviation of the mean?",
+                options: ["68%", "95%", "99.7%", "50%", "75%"],
+                correct: 0,
+                explanation: "Normal distribution: 68% within ±1 SD, 95% within ±2 SD, 99.7% within ±3 SD."
+            },
+            {
+                q: "In a normal distribution, mean = 100, SD = 15. The 95% range is approximately:",
+                options: ["85-115", "70-130", "55-145", "100-130", "85-145"],
+                correct: 1,
+                explanation: "95% range = mean ± 2SD = 100 ± 30 = 70-130."
+            },
+            {
+                q: "A z-score of +1.96 corresponds to which percentile in a normal distribution?",
+                options: ["50th", "75th", "95th", "97.5th", "99th"],
+                correct: 3,
+                explanation: "z = 1.96 corresponds to 97.5th percentile (two-tailed 95% confidence)."
+            },
+            {
+                q: "The central limit theorem states that:",
+                options: ["Sample means are normally distributed if sample size large", "Population is normal", "Data are always normal", "Median equals mean", "Variance is constant"],
+                correct: 0,
+                explanation: "Central limit theorem: distribution of sample means approaches normal as sample size increases, regardless of population distribution."
+            },
+            {
+                q: "Percentile and interquartile range are used when data are:",
+                options: ["Normally distributed", "Skewed or non-normal", "Categorical", "Binary", "Poisson distributed"],
+                correct: 1,
+                explanation: "For non-normal data, use median and IQR (percentiles) rather than mean and SD."
+            },
+            
+            // ===== CONFIDENCE INTERVAL, CONFIDENCE LEVEL, STANDARD ERROR (71-75) =====
+            {
+                q: "A 95% confidence interval means that:",
+                options: ["95% of sample means fall in this interval", "There is 95% probability that population parameter lies in interval", "If repeated samples taken, 95% of intervals contain population parameter", "The interval contains 95% of data", "The estimate is 95% accurate"],
+                correct: 2,
+                explanation: "Correct interpretation: 95% of confidence intervals from repeated samples would contain the true population parameter."
+            },
+            {
+                q: "Standard error of the mean is:",
+                options: ["SD / √n", "SD × √n", "√(SD/n)", "Variance / n", "Range / √n"],
+                correct: 0,
+                explanation: "Standard error = standard deviation / square root of sample size; measures precision of sample mean."
+            },
+            {
+                q: "As sample size increases, the confidence interval becomes:",
+                options: ["Wider", "Narrower", "Unchanged", "More variable", "Less precise"],
+                correct: 1,
+                explanation: "Larger sample size → smaller standard error → narrower confidence interval (more precise estimate)."
+            },
+            {
+                q: "The width of a confidence interval depends on:",
+                options: ["Sample size", "Variability (SD)", "Confidence level", "All of the above", "None"],
+                correct: 3,
+                explanation: "CI width increases with higher variability, higher confidence level, and decreases with larger sample size."
+            },
+            {
+                q: "A 99% confidence interval compared to 95% CI for same data will be:",
+                options: ["Narrower", "Wider", "Same width", "Cannot determine", "Unrelated"],
+                correct: 1,
+                explanation: "Higher confidence level requires wider interval to be more certain of capturing the parameter."
+            },
+            
+            // ===== P-VALUE, CRITICAL REGION, ALPHA BETA ERRORS (76-80) =====
+            {
+                q: "The p-value is defined as:",
+                options: ["Probability that null hypothesis is true", "Probability of observing data if null hypothesis is true", "Probability of type I error", "Probability of type II error", "1 - power"],
+                correct: 1,
+                explanation: "P-value: probability of obtaining results as extreme as observed, assuming null hypothesis is true."
+            },
+            {
+                q: "Type I error (alpha) is:",
+                options: ["Rejecting true null hypothesis", "Accepting false null hypothesis", "Incorrectly accepting alternative", "Sample error", "Measurement error"],
+                correct: 0,
+                explanation: "Type I error = false positive; rejecting null when it is actually true."
+            },
+            {
+                q: "Type II error (beta) is:",
+                options: ["Rejecting true null", "Accepting false null (failing to reject false null)", "Incorrectly rejecting alternative", "Sample size error", "None"],
+                correct: 1,
+                explanation: "Type II error = false negative; failing to reject null when it is false."
+            },
+            {
+                q: "Power of a study is:",
+                options: ["1 - alpha", "1 - beta", "alpha", "beta", "p-value"],
+                correct: 1,
+                explanation: "Power = probability of correctly rejecting false null = 1 - β (detecting a true effect)."
+            },
+            {
+                q: "If p-value < 0.05, we typically:",
+                options: ["Accept null hypothesis", "Reject null hypothesis", "Accept alternative", "Conclude no effect", "Increase sample size"],
+                correct: 1,
+                explanation: "If p < α (0.05), reject null hypothesis; result is statistically significant."
+            },
+            
+            // ===== Z-TEST AND ITS APPLICATION (81-85) =====
+            {
+                q: "Z-test is used when:",
+                options: ["Sample size is small (<30)", "Population variance is unknown", "Sample size large and population variance known", "Data are ordinal", "Comparing more than two groups"],
+                correct: 2,
+                explanation: "Z-test appropriate for large samples (n>30) with known population variance or large sample approximation."
+            },
+            {
+                q: "The formula for z-statistic for one sample mean is:",
+                options: ["(x̄ - μ) / (σ/√n)", "(x̄ - μ) / (s/√n)", "(x̄ - μ) / σ", "(p̂ - p) / √(pq/n)", "None"],
+                correct: 0,
+                explanation: "z = (sample mean - population mean) / (population SD / √n)."
+            },
+            {
+                q: "For a two-tailed z-test with α = 0.05, the critical value is approximately:",
+                options: ["1.28", "1.645", "1.96", "2.33", "2.58"],
+                correct: 2,
+                explanation: "For two-tailed α=0.05, critical z = ±1.96."
+            },
+            {
+                q: "A z-test comparing two proportions uses which formula for standard error?",
+                options: ["√(p1q1/n1 + p2q2/n2)", "√(p(1-p)(1/n1+1/n2))", "Both are used (pooled and unpooled)", "√(p1-p2)", "None"],
+                correct: 2,
+                explanation: "Two-proportion z-test can use pooled (under null) or unpooled standard error."
+            },
+            {
+                q: "One-tailed z-test with α = 0.05 has critical value:",
+                options: ["1.28", "1.645", "1.96", "2.33", "0.84"],
+                correct: 1,
+                explanation: "One-tailed α=0.05: critical z = 1.645 (or -1.645 depending on direction)."
+            },
+            
+            // ===== T-TEST AND ITS APPLICATION (86-90) =====
+            {
+                q: "Independent samples t-test is used to compare:",
+                options: ["Means of two independent groups", "Means of paired observations", "Proportions of two groups", "Variances of two groups", "More than two means"],
+                correct: 0,
+                explanation: "Independent t-test compares means of two separate/unrelated groups."
+            },
+            {
+                q: "Paired t-test is appropriate when:",
+                options: ["Two independent groups", "Before-after measurements on same subjects", "Two different populations", "More than two groups", "Categorical data"],
+                correct: 1,
+                explanation: "Paired t-test for matched pairs (e.g., pre-post, twin studies, matched cases)."
+            },
+            {
+                q: "The t-test assumes:",
+                options: ["Normal distribution of data", "Homogeneity of variances", "Independence of observations", "All of the above", "None"],
+                correct: 3,
+                explanation: "t-test assumptions: normality (or large n), equal variances (for independent), independence."
+            },
+            {
+                q: "If variances are unequal in independent t-test, we use:",
+                options: ["Pooled t-test", "Welch's t-test (unequal variance)", "Paired t-test", "ANOVA", "Mann-Whitney"],
+                correct: 1,
+                explanation: "Welch's t-test does not assume equal variances; adjusts degrees of freedom."
+            },
+            {
+                q: "Degrees of freedom for independent samples t-test with equal variances (n1 and n2) is:",
+                options: ["n1 + n2", "n1 + n2 - 1", "n1 + n2 - 2", "n1 + n2/2", "min(n1,n2) - 1"],
+                correct: 2,
+                explanation: "df = n1 + n2 - 2 for independent t-test with equal variances."
+            },
+            
+            // ===== CHI-SQUARE TEST AND ITS APPLICATION (91-95) =====
+            {
+                q: "Chi-square test is used for:",
+                options: ["Comparing means", "Comparing proportions/categorical data", "Correlation", "Survival analysis", "Repeated measures"],
+                correct: 1,
+                explanation: "Chi-square tests association between categorical variables (e.g., contingency tables)."
+            },
+            {
+                q: "The expected frequency in a chi-square test should be at least:",
+                options: ["1", "3", "5", "10", "20"],
+                correct: 2,
+                explanation: "Chi-square validity requires expected frequencies ≥5 in at least 80% of cells."
+            },
+            {
+                q: "Yates' correction for continuity is applied in chi-square for:",
+                options: ["Large samples", "2×2 tables with small expected frequencies", "Tables > 2×2", "Paired data", "All chi-square tests"],
+                correct: 1,
+                explanation: "Yates' correction used in 2×2 tables to adjust for overestimation with small samples."
+            },
+            {
+                q: "Fisher's exact test is used instead of chi-square when:",
+                options: ["Sample size large", "Expected frequencies <5", "Data are continuous", "More than 2 groups", "Paired data"],
+                correct: 1,
+                explanation: "Fisher's exact test used for 2×2 tables with small expected frequencies."
+            },
+            {
+                q: "The degrees of freedom for a chi-square test in an r × c table is:",
+                options: ["r + c", "r × c", "(r-1) × (c-1)", "r × c - 1", "(r+1) × (c+1)"],
+                correct: 2,
+                explanation: "df = (number of rows - 1) × (number of columns - 1)."
+            },
+            
+            // ===== CORRELATION AND REGRESSION (96-100) =====
+            {
+                q: "Pearson correlation coefficient (r) measures:",
+                options: ["Strength of linear relationship between two continuous variables", "Causal relationship", "Difference between means", "Agreement", "Proportion of variance explained"],
+                correct: 0,
+                explanation: "Pearson r ranges from -1 to +1, indicating strength and direction of linear association."
+            },
+            {
+                q: "Spearman rank correlation is used when:",
+                options: ["Data are normally distributed", "Data are ordinal or non-normal", "Variables are continuous only", "Sample size large", "Relationship is linear"],
+                correct: 1,
+                explanation: "Spearman is non-parametric correlation for ordinal data or when assumptions of Pearson violated."
+            },
+            {
+                q: "The coefficient of determination (R²) is:",
+                options: ["Correlation coefficient squared", "Square root of correlation", "1 - correlation", "Correlation/2", "Standard error of estimate"],
+                correct: 0,
+                explanation: "R² = proportion of variance in outcome explained by predictor(s)."
+            },
+            {
+                q: "In simple linear regression, the slope represents:",
+                options: ["Change in Y per unit change in X", "Intercept when X=0", "Correlation strength", "Standard error", "Predicted Y at mean X"],
+                correct: 0,
+                explanation: "Slope (β) = change in dependent variable for 1-unit change in independent variable."
+            },
+            {
+                q: "Residuals in regression are:",
+                options: ["Observed Y - Predicted Y", "Predicted Y - Observed Y", "Mean Y - Observed Y", "Observed Y - Mean Y", "Standardized differences"],
+                correct: 0,
+                explanation: "Residuals = actual values minus predicted values; assess model fit."
+            }
+        ];
+
+        // Ensure we have exactly 100 questions
+        const totalQ = 100;
+        
+        // State variables
+        let currentIndex = 0;
+        let userAnswers = new Array(totalQ).fill(null);
+        let quizSubmitted = false;
+
+        // DOM elements
+        const quizContainer = document.getElementById('quizContainer');
+        const prevBtn = document.getElementById('prevBtn');
+        const nextBtn = document.getElementById('nextBtn');
+        const submitBtn = document.getElementById('submitBtn');
+        const reviewContainer = document.getElementById('reviewContainer');
+        const scoreSpan = document.getElementById('scoreDisplay');
+        const progressSpan = document.getElementById('progressText');
+
+        function renderQuestion(index) {
+            if (quizSubmitted) return;
+            const q = questions[index];
+            const selected = userAnswers[index];
+            
+            let html = `<div class="question-box">
+                <span class="q-num">Q${index+1} / ${totalQ}</span>
+                <div class="q-text">${q.q}</div>
+                <div class="options-grid">`;
+
+            q.options.forEach((opt, optIdx) => {
+                const selectedClass = (selected === optIdx) ? 'selected' : '';
+                html += `<div class="option-item ${selectedClass}" data-qidx="${index}" data-oidx="${optIdx}">
+                    <span class="option-prefix">${String.fromCharCode(65+optIdx)}</span>
+                    <span class="option-text">${opt}</span>
+                </div>`;
+            });
+            
+            html += `</div></div>`;
+            quizContainer.innerHTML = html;
+
+            // Add click listeners
+            document.querySelectorAll('.option-item').forEach(el => {
+                el.addEventListener('click', function() {
+                    if (quizSubmitted) return;
+                    const qidx = parseInt(this.dataset.qidx);
+                    const oidx = parseInt(this.dataset.oidx);
+                    
+                    // Remove selected from siblings
+                    this.parentNode.querySelectorAll('.option-item').forEach(opt => {
+                        opt.classList.remove('selected');
+                    });
+                    
+                    this.classList.add('selected');
+                    userAnswers[qidx] = oidx;
+                    updateScore();
+                });
+            });
+
+            progressSpan.innerText = `Question ${index+1} / ${totalQ}`;
+            updateScore();
+            updateNavButtons();
+        }
+
+        function updateScore() {
+            const answered = userAnswers.filter(a => a !== null).length;
+            scoreSpan.innerText = `${answered}/${totalQ}`;
+        }
+
+        function updateNavButtons() {
+            prevBtn.disabled = currentIndex === 0;
+            nextBtn.disabled = currentIndex === totalQ - 1;
+        }
+
+        prevBtn.addEventListener('click', () => {
+            if (currentIndex > 0 && !quizSubmitted) {
+                currentIndex--;
+                renderQuestion(currentIndex);
+            }
+        });
+
+        nextBtn.addEventListener('click', () => {
+            if (currentIndex < totalQ - 1 && !quizSubmitted) {
+                currentIndex++;
+                renderQuestion(currentIndex);
+            }
+        });
+
+        submitBtn.addEventListener('click', () => {
+            if (quizSubmitted) return;
+            
+            // Calculate score
+            let correctCount = 0;
+            for (let i = 0; i < totalQ; i++) {
+                if (userAnswers[i] !== null && userAnswers[i] === questions[i].correct) {
+                    correctCount++;
+                }
+            }
+            
+            quizSubmitted = true;
+            
+            // Disable option clicks
+            document.querySelectorAll('.option-item').forEach(el => {
+                el.style.pointerEvents = 'none';
+            });
+            
+            // Build review HTML
+            let reviewHtml = `<div class="review-title">
+                <i class="fas fa-check-circle" style="color:#2A9D8F;"></i> 
+                Your Score: ${correctCount}/${totalQ}
+            </div>`;
+            
+            for (let i = 0; i < totalQ; i++) {
+                const q = questions[i];
+                const userChoice = userAnswers[i];
+                const isCorrect = (userChoice === q.correct);
+                const statusClass = isCorrect ? 'review-correct' : 'review-wrong';
+                const correctLetter = String.fromCharCode(65 + q.correct);
+                const correctText = q.options[q.correct];
+                const userLetter = userChoice !== null ? String.fromCharCode(65 + userChoice) : 'Not answered';
+                
+                reviewHtml += `<div class="review-item ${statusClass}">
+                    <div class="review-question">Q${i+1}: ${q.q.substring(0, 100)}...</div>
+                    <div class="review-meta">
+                        <span><strong>Your answer:</strong> ${userLetter}</span>
+                        <span><strong>Correct:</strong> ${correctLetter}</span>
+                    </div>
+                    <div class="review-exp">${q.explanation}</div>
+                </div>`;
+            }
+            
+            reviewHtml += `<div style="text-align:center; margin-top:30px;"><span class="score-final">${correctCount}/${totalQ}</span></div>`;
+            reviewContainer.innerHTML = reviewHtml;
+            reviewContainer.classList.remove('hide');
+            
+            submitBtn.disabled = true;
+            submitBtn.innerText = 'Quiz Submitted';
+            
+            // Scroll to review
+            reviewContainer.scrollIntoView({ behavior: 'smooth' });
+        });
+
+        // Initialize
+        renderQuestion(0);
+    </script>
+</body>
+</html>

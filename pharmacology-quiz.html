@@ -1,0 +1,1152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MedCore · Block J Pharmacology Quiz (100 MCQs)</title>
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <!-- Google Fonts: Montserrat + Open Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        /* ---------- COLOR PALETTE ---------- 
+        Oxford Blue / Midnight Blue: #002147
+        Royal Blue: #1E5F8E
+        Bondi Blue / Robin Egg Blue: #0095B7
+        Slate Blue: #2C3E4F
+        Cloud Grey: #F5F7FA
+        Border Grey: #E5E9F0
+        */
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Open Sans', sans-serif;
+            color: #2C3E4F;
+            line-height: 1.6;
+            background-color: #F5F7FA;
+            padding: 20px;
+        }
+
+        .back-home {
+            background: #002147;
+            padding: 15px 30px;
+            margin-bottom: 20px;
+            border-radius: 50px;
+            max-width: 1200px;
+            margin: 0 auto 20px;
+        }
+
+        .back-home a {
+            color: white;
+            text-decoration: none;
+            font-size: 1.1rem;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 500;
+        }
+
+        .back-home i {
+            margin-right: 10px;
+            color: #0095B7;
+        }
+
+        .quiz-wrapper {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 32px;
+            box-shadow: 0 20px 40px -10px rgba(0, 33, 71, 0.15);
+            overflow: hidden;
+            border: 1px solid #E5E9F0;
+        }
+
+        .quiz-header {
+            background: #002147;
+            padding: 25px 30px;
+            color: white;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .logo {
+            font-size: 1.9rem;
+            font-weight: 700;
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        .logo .med {
+            color: white;
+        }
+
+        .logo .core {
+            color: #0095B7;
+        }
+
+        .badge {
+            background: #0095B7;
+            padding: 8px 20px;
+            border-radius: 40px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            font-family: 'Montserrat', sans-serif;
+            color: white;
+        }
+
+        .badge i {
+            margin-right: 6px;
+        }
+
+        .score-panel {
+            background: #F5F7FA;
+            padding: 15px 30px;
+            display: flex;
+            justify-content: space-between;
+            border-bottom: 2px solid #E5E9F0;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .score-display {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: #002147;
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        .score-display i {
+            color: #0095B7;
+            margin-right: 10px;
+        }
+
+        .progress-text {
+            background: white;
+            padding: 8px 20px;
+            border-radius: 40px;
+            font-weight: 600;
+            color: #2C3E4F;
+            border: 1px solid #E5E9F0;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.9rem;
+        }
+
+        .quiz-container {
+            padding: 30px;
+            max-height: 500px;
+            overflow-y: auto;
+        }
+
+        .question-box {
+            margin-bottom: 30px;
+            border-bottom: 1px dashed #E5E9F0;
+            padding-bottom: 25px;
+        }
+
+        .q-num {
+            background: #0095B7;
+            color: white;
+            padding: 5px 14px;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            display: inline-block;
+            margin-bottom: 15px;
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        .q-text {
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 20px;
+            color: #002147;
+            line-height: 1.5;
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        .options-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .option-item {
+            display: flex;
+            align-items: center;
+            background: #F5F7FA;
+            border: 2px solid #E5E9F0;
+            border-radius: 12px;
+            padding: 12px 20px;
+            cursor: pointer;
+            transition: all 0.15s ease;
+        }
+
+        .option-item:hover {
+            background: white;
+            border-color: #1E5F8E;
+        }
+
+        .option-item.selected {
+            background: white;
+            border-color: #0095B7;
+            box-shadow: 0 0 0 1px rgba(0, 149, 183, 0.2);
+        }
+
+        .option-prefix {
+            font-weight: 800;
+            background: white;
+            width: 32px;
+            height: 32px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            margin-right: 18px;
+            border: 2px solid #002147;
+            color: #002147;
+            font-size: 0.9rem;
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        .option-item.selected .option-prefix {
+            background: #002147;
+            color: white;
+            border-color: #002147;
+        }
+
+        .option-text {
+            font-size: 1rem;
+            font-weight: 500;
+            color: #2C3E4F;
+            font-family: 'Open Sans', sans-serif;
+        }
+
+        .nav-buttons {
+            display: flex;
+            justify-content: space-between;
+            padding: 0 30px 30px;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            background: white;
+            border: 2px solid #002147;
+            color: #002147;
+            font-weight: 600;
+            padding: 12px 30px;
+            border-radius: 8px;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            font-size: 0.95rem;
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        .btn:hover {
+            background: #002147;
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        .btn-primary {
+            background: #1E5F8E;
+            border-color: #1E5F8E;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #134674;
+            border-color: #134674;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(30, 95, 142, 0.2);
+        }
+
+        .btn:disabled {
+            opacity: 0.4;
+            pointer-events: none;
+        }
+
+        .review-section {
+            background: #F5F7FA;
+            border-radius: 20px;
+            padding: 30px;
+            margin: 0 30px 30px;
+            border: 2px solid #E5E9F0;
+            max-height: 500px;
+            overflow-y: auto;
+        }
+
+        .review-title {
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: #002147;
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        .review-title i {
+            color: #0095B7;
+        }
+
+        .review-item {
+            background: white;
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-left: 8px solid;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.02);
+            border: 1px solid #E5E9F0;
+            border-left-width: 8px;
+        }
+
+        .review-correct {
+            border-left-color: #1E5F8E;
+        }
+
+        .review-wrong {
+            border-left-color: #B0C4DE;
+        }
+
+        .review-question {
+            font-weight: 700;
+            font-size: 1rem;
+            margin-bottom: 10px;
+            color: #002147;
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        .review-meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px 30px;
+            margin: 10px 0;
+            font-size: 0.95rem;
+            color: #2C3E4F;
+        }
+
+        .review-answer {
+            font-weight: 600;
+            color: #002147;
+        }
+
+        .review-exp {
+            background: #F5F7FA;
+            padding: 15px;
+            border-radius: 10px;
+            margin-top: 12px;
+            font-style: italic;
+            border-left: 4px solid #0095B7;
+            font-size: 0.95rem;
+            color: #2C3E4F;
+        }
+
+        .hide {
+            display: none;
+        }
+
+        .score-final {
+            background: #002147;
+            color: white;
+            padding: 15px 30px;
+            border-radius: 8px;
+            font-size: 1.5rem;
+            display: inline-block;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+            margin-top: 20px;
+        }
+
+        @media (max-width: 600px) {
+            .quiz-container, .nav-buttons { padding: 20px; }
+            .review-section { margin: 0 20px 20px; }
+            .quiz-header { padding: 20px; }
+            .logo { font-size: 1.5rem; }
+        }
+    </style>
+</head>
+<body>
+    <div class="back-home">
+        <a href="index.html"><i class="fas fa-arrow-left"></i> Back to MedCore Home</a>
+    </div>
+
+    <div class="quiz-wrapper">
+        <div class="quiz-header">
+            <div class="logo"><span class="med">Med</span><span class="core">Core</span></div>
+            <div class="badge"><i class="fas fa-capsules"></i> Block J · Pharmacology (100 MCQs)</div>
+        </div>
+        <div class="score-panel">
+            <div class="score-display"><i class="fas fa-star"></i> <span id="scoreDisplay">0/100</span></div>
+            <div class="progress-text" id="progressText">Question 1 / 100</div>
+        </div>
+
+        <div class="quiz-container" id="quizContainer"></div>
+
+        <div class="nav-buttons">
+            <button class="btn" id="prevBtn"><i class="fas fa-arrow-left"></i> Previous</button>
+            <button class="btn btn-primary" id="submitBtn">Submit Quiz <i class="fas fa-clipboard-list"></i></button>
+            <button class="btn" id="nextBtn">Next <i class="fas fa-arrow-right"></i></button>
+        </div>
+        
+        <div id="reviewContainer" class="review-section hide"></div>
+    </div>
+
+    <script>
+        // ==================== 100 PHARMACOLOGY MCQs ====================
+        const questions = [
+            {
+                q: "A 55-year-old man with chronic insomnia and a history of substance abuse is prescribed a non-benzodiazepine hypnotic. Which of the following drugs acts as a melatonin receptor agonist to regulate the sleep-wake cycle?",
+                options: ["Zolpidem", "Eszopiclone", "Ramelteon", "Suvorexant", "Buspirone"],
+                correct: 2,
+                explanation: "Ramelteon is a melatonin receptor agonist (MT1/MT2) used for sleep onset insomnia. It has no abuse potential and does not cause sedation or tolerance."
+            },
+            {
+                q: "A patient with generalized anxiety disorder is started on a medication that is a partial agonist at the 5-HT1A receptor. Unlike benzodiazepines, this drug has no significant affinity for GABA-A receptors and does not cause sedation or dependence. Which drug is it?",
+                options: ["Alprazolam", "Buspirone", "Hydroxyzine", "Propranolol", "Duloxetine"],
+                correct: 1,
+                explanation: "Buspirone is a 5-HT1A partial agonist used for generalized anxiety disorder. It has no sedation, no abuse potential, and takes 2-4 weeks for therapeutic effect."
+            },
+            {
+                q: "A 45-year-old woman is brought to the emergency department after a suspected overdose. She is stuporous, hypoventilating, and has pinpoint pupils. Her friend says she takes medication for 'bad nerves.' Which drug is the most likely cause?",
+                options: ["Phenobarbital", "Alprazolam", "Morphine", "Trazodone", "Chloral hydrate"],
+                correct: 2,
+                explanation: "Morphine (opioid) overdose presents with the triad of coma, respiratory depression, and pinpoint pupils (miosis)."
+            },
+            {
+                q: "A 2-year-old child accidentally ingested several of his grandmother's 'nerve pills.' He is comatose with absent reflexes and severe respiratory depression. Which of the following pharmacological actions best explains the life-threatening toxicity of this drug class?",
+                options: ["Antagonism of NMDA receptors", "Activation of peripheral mu-opioid receptors", "Potentiation of GABA-A receptor-mediated chloride influx", "Irreversible inhibition of monoamine oxidase", "Blockade of voltage-gated sodium channels"],
+                correct: 2,
+                explanation: "Barbiturates potentiate GABA-A receptor-mediated chloride influx, causing profound CNS and respiratory depression, especially in overdose."
+            },
+            {
+                q: "A patient with narcolepsy is prescribed a medication to promote wakefulness. This drug is a CNS stimulant that acts as a weak inhibitor of dopamine reuptake. Which of the following is it?",
+                options: ["Caffeine", "Modafinil", "Amphetamine", "Methylphenidate", "Doxapram"],
+                correct: 1,
+                explanation: "Modafinil promotes wakefulness via unclear mechanisms (possibly dopamine reuptake inhibition) and has low abuse potential, used for narcolepsy and shift work sleep disorder."
+            },
+            {
+                q: "A preterm neonate with apnea of prematurity is prescribed a methylxanthine derivative to stimulate breathing. This drug also acts as a non-selective adenosine receptor antagonist and a non-selective phosphodiesterase inhibitor. Which drug is it?",
+                options: ["Theophylline", "Caffeine", "Doxapram", "Nikethamide", "Theobromine"],
+                correct: 1,
+                explanation: "Caffeine citrate is first-line for apnea of prematurity. It stimulates the respiratory center, increases CO2 sensitivity, and blocks adenosine receptors."
+            },
+            {
+                q: "A 30-year-old man with major depressive disorder is started on an SSRI. Two weeks later, he reports feeling better but complains of sexual dysfunction and mild insomnia. The mechanism of action of his medication is:",
+                options: ["Inhibition of serotonin reuptake into the presynaptic neuron", "Antagonism of postsynaptic 5-HT2 receptors", "Irreversible inhibition of monoamine oxidase A and B", "Antagonism of alpha-2 adrenergic autoreceptors", "Inhibition of norepinephrine reuptake only"],
+                correct: 0,
+                explanation: "SSRIs selectively inhibit the serotonin transporter (SERT), blocking reuptake of serotonin into the presynaptic neuron, increasing synaptic serotonin levels."
+            },
+            {
+                q: "A patient on a monoamine oxidase inhibitor (MAOI) for atypical depression presents to the emergency department with a severe, throbbing headache, palpitations, and nausea after eating at a party. His blood pressure is 210/110 mmHg. This 'hypertensive crisis' is most likely due to the ingestion of food containing:",
+                options: ["Tyramine", "Tryptophan", "Phenylalanine", "Caffeine", "Alcohol"],
+                correct: 0,
+                explanation: "MAOIs inhibit tyramine metabolism; tyramine in aged cheese, cured meats, and red wine enters the bloodstream and displaces norepinephrine from nerve terminals, causing hypertensive crisis."
+            },
+            {
+                q: "A patient with treatment-resistant depression is being switched from fluoxetine to a MAOI. Why must a washout period of at least 5 weeks be observed?",
+                options: ["To allow downregulation of beta-adrenergic receptors to reverse", "To prevent serotonin syndrome from excessive serotonergic activity", "To allow dopamine levels to return to baseline", "To prevent a hypertensive crisis from tyramine interaction", "To allow for the regeneration of new monoamine oxidase enzymes"],
+                correct: 1,
+                explanation: "Fluoxetine has a long half-life (2-4 days) and its active metabolite norfluoxetine has a half-life of 7-15 days. A 5-week washout is required before starting an MAOI to avoid serotonin syndrome."
+            },
+            {
+                q: "A 28-year-old woman on an SSRI develops sudden onset of agitation, confusion, diaphoresis, muscle rigidity, and hyperreflexia after her physician adds another medication to her regimen. Which of the following newly added drugs is most likely to precipitate this 'serotonin syndrome'?",
+                options: ["Buspirone", "Lithium", "Trazodone", "Phenelzine", "Lamotrigine"],
+                correct: 3,
+                explanation: "Phenelzine is an MAOI. Combining an MAOI with an SSRI can cause serotonin syndrome, characterized by agitation, confusion, hyperthermia, hyperreflexia, and clonus."
+            },
+            {
+                q: "A 22-year-old man with schizophrenia is started on an antipsychotic medication. He develops a high fever, muscle rigidity, autonomic instability, and an elevated creatine kinase (CK) level. This life-threatening condition, neuroleptic malignant syndrome (NMS), is most associated with which mechanism of action?",
+                options: ["Strong antagonism of D2 dopamine receptors in the striatum", "Antagonism of 5-HT2A receptors", "Partial agonism of D2 receptors", "Antagonism of muscarinic acetylcholine receptors", "Inhibition of dopamine reuptake"],
+                correct: 0,
+                explanation: "NMS is a life-threatening reaction to antipsychotics, especially high-potency D2 antagonists like haloperidol, characterized by fever, rigidity, autonomic instability, and elevated CK."
+            },
+            {
+                q: "A patient with bipolar disorder is started on a mood stabilizer. He is educated about the need for regular blood tests to monitor drug levels due to its narrow therapeutic index. Toxicity of this drug, which includes polyuria, tremor, and potential for renal failure, is worsened by which condition?",
+                options: ["Hypernatremia", "Hyponatremia", "Hypercalcemia", "Hypokalemia", "Metabolic alkalosis"],
+                correct: 1,
+                explanation: "Lithium toxicity is worsened by hyponatremia (sodium depletion), which increases proximal tubule reabsorption of lithium. Dehydration, diuretics, and ACE inhibitors can also precipitate toxicity."
+            },
+            {
+                q: "A patient presents to the emergency department with ataxia, nystagmus, slurred speech, and lethargy. His family reports he has been taking a medication for 'nerve pain' and his dose was recently increased. A serum level of 35 mcg/mL is reported. Which drug is most likely responsible?",
+                options: ["Carbamazepine", "Gabapentin", "Phenytoin", "Valproic acid", "Lamotrigine"],
+                correct: 2,
+                explanation: "Phenytoin toxicity (therapeutic range 10-20 mcg/mL) causes nystagmus, ataxia, slurred speech, and lethargy. Phenytoin follows zero-order kinetics; small dose increases can lead to toxicity."
+            },
+            {
+                q: "A 35-year-old man with a history of alcohol abuse is brought to the ED after a seizure. He is started on a loading dose of an anti-epileptic drug (AED) intravenously. The infusion must be given slowly and with careful cardiac monitoring due to the risk of arrhythmias from its vehicle, propylene glycol. Which AED is this?",
+                options: ["Phenobarbital", "Fosphenytoin", "Diazepam", "Phenytoin", "Levetiracetam"],
+                correct: 3,
+                explanation: "IV phenytoin contains propylene glycol as a vehicle, which can cause hypotension, arrhythmias, and cardiovascular collapse if infused too rapidly. Fosphenytoin is a prodrug without propylene glycol."
+            },
+            {
+                q: "A patient with complex partial seizures is prescribed an AED that is a potent enzyme inducer. Over the next few weeks, her concurrently administered oral contraceptive pills fail, and she becomes pregnant. Which AED is the most likely culprit?",
+                options: ["Lamotrigine", "Levetiracetam", "Valproate", "Carbamazepine", "Gabapentin"],
+                correct: 3,
+                explanation: "Carbamazepine is a potent CYP450 inducer that increases metabolism of oral contraceptives, reducing their efficacy and risking pregnancy."
+            },
+            {
+                q: "A 26-year-old woman of childbearing age is newly diagnosed with juvenile myoclonic epilepsy. Her physician wants to avoid a particular AED due to its high teratogenic risk, especially for neural tube defects. Which drug poses the greatest risk?",
+                options: ["Phenytoin", "Carbamazepine", "Lamotrigine", "Valproate", "Topiramate"],
+                correct: 3,
+                explanation: "Valproate has the highest risk of neural tube defects (3-5%) and should be avoided in pregnancy if possible. It is also associated with developmental delay and cognitive impairment."
+            },
+            {
+                q: "A patient with absence seizures is prescribed a first-line medication. This drug is specifically effective against absence seizures by blocking T-type calcium channels in thalamic neurons. Which drug is it?",
+                options: ["Ethosuximide", "Phenytoin", "Carbamazepine", "Gabapentin", "Tiagabine"],
+                correct: 0,
+                explanation: "Ethosuximide blocks T-type calcium channels in thalamic neurons, which is the mechanism for its efficacy in absence seizures."
+            },
+            {
+                q: "A 7-year-old child is in the emergency department in status epilepticus. Which drug is the first-line agent for initial management?",
+                options: ["Phenytoin (IV)", "Phenobarbital (IV)", "Diazepam (IV)", "Levetiracetam (IV)", "Valproic acid (IV)"],
+                correct: 2,
+                explanation: "Benzodiazepines (lorazepam IV, diazepam IV, or midazolam IM) are first-line for status epilepticus due to rapid onset of action."
+            },
+            {
+                q: "A 60-year-old man with trigeminal neuralgia is started on carbamazepine. Which statement best describes its primary mechanism of action in neuropathic pain?",
+                options: ["Potentiation of GABA-A receptor activity", "Blockade of voltage-gated sodium channels", "Antagonism of NMDA receptors", "Binding to the alpha-2-delta subunit of calcium channels", "Inhibition of GABA transaminase"],
+                correct: 1,
+                explanation: "Carbamazepine stabilizes neuronal membranes by blocking voltage-gated sodium channels, reducing repetitive firing in neurons. This makes it effective for trigeminal neuralgia and seizures."
+            },
+            {
+                q: "A patient on valproic acid for a seizure disorder develops nausea, vomiting, and lethargy. Her ammonia level is found to be markedly elevated. Valproic acid can cause hyperammonemia by which mechanism?",
+                options: ["Inhibiting the enzyme carbamoyl phosphate synthetase I", "Increasing the renal reabsorption of ammonia", "Decreasing the hepatic metabolism of ammonia to urea", "Causing a metabolic alkalosis that favors NH3 formation", "Competing with ammonia for renal excretion"],
+                correct: 2,
+                explanation: "Valproate can cause hyperammonemia by inhibiting urea cycle enzymes and depleting carnitine, which is needed for ammonia metabolism. This can occur even without hepatotoxicity."
+            },
+            {
+                q: "A 40-year-old woman with bipolar disorder is maintained on lithium. She is also started on an ACE inhibitor for hypertension. Why is this combination potentially dangerous?",
+                options: ["ACE inhibitors increase the risk of serotonin syndrome with lithium", "ACE inhibitors can increase lithium reabsorption, leading to toxicity", "ACE inhibitors decrease the therapeutic efficacy of lithium", "Lithium increases the risk of ACE inhibitor-induced angioedema", "The combination is safe and requires no monitoring"],
+                correct: 1,
+                explanation: "ACE inhibitors can decrease glomerular filtration rate and increase proximal tubule sodium reabsorption, leading to increased lithium reabsorption and risk of toxicity."
+            },
+            {
+                q: "A patient is brought to the operating room for an emergency appendectomy. For induction of anesthesia, the anesthesiologist administers a drug that causes a burning sensation, involuntary muscle movements, and is contraindicated in porphyria. This drug is a structural analog of barbiturates. Which drug is it?",
+                options: ["Propofol", "Ketamine", "Etomidate", "Thiopental", "Midazolam"],
+                correct: 3,
+                explanation: "Thiopental is an ultra-short acting barbiturate used for induction. It can cause pain on injection, involuntary movements, and is contraindicated in porphyria."
+            },
+            {
+                q: "A child requires induction of anesthesia for a minor procedure but has a known history of malignant hyperthermia in the family. Which intravenous anesthetic agent is safest to use in a patient at risk for malignant hyperthermia?",
+                options: ["Halothane", "Succinylcholine", "Ketamine", "Sevoflurane", "Propofol"],
+                correct: 4,
+                explanation: "Propofol does not trigger malignant hyperthermia and is safe in susceptible patients. Volatile anesthetics (halothane, sevoflurane) and succinylcholine are triggers."
+            },
+            {
+                q: "A patient emerges from general anesthesia with vivid, unpleasant dreams and a feeling of dissociation. Which intravenous anesthetic agent was most likely used?",
+                options: ["Thiopental", "Propofol", "Ketamine", "Etomidate", "Midazolam"],
+                correct: 2,
+                explanation: "Ketamine produces dissociative anesthesia via NMDA receptor antagonism, and emergence reactions (vivid dreams, hallucinations, delirium) are common, especially in adults."
+            },
+            {
+                q: "A dental patient with a severe allergy to lidocaine with epinephrine requires a local anesthetic for a tooth extraction. Which of the following alternative agents is an amide local anesthetic with a slightly longer duration of action than lidocaine?",
+                options: ["Procaine", "Benzocaine", "Bupivacaine", "Tetracaine", "Cocaine"],
+                correct: 2,
+                explanation: "Bupivacaine is an amide local anesthetic with a longer duration of action than lidocaine. It is more cardiotoxic than lidocaine. Procaine is an ester."
+            },
+            {
+                q: "During a surgical procedure, the anesthesiologist administers succinylcholine for muscle relaxation. The patient is later noted to have prolonged paralysis. A pseudocholinesterase deficiency is suspected. This enzyme is responsible for metabolizing:",
+                options: ["Atracurium", "Rocuronium", "Vecuronium", "Succinylcholine", "Neostigmine"],
+                correct: 3,
+                explanation: "Pseudocholinesterase (plasma cholinesterase) deficiency prolongs the action of succinylcholine from minutes to hours, causing prolonged paralysis and apnea."
+            },
+            {
+                q: "A patient with Parkinson's disease is started on levodopa/carbidopa. Why is carbidopa included in the formulation?",
+                options: ["It is a dopamine agonist that potentiates the effect of levodopa.", "It inhibits the metabolism of levodopa in the periphery, increasing its availability to the brain.", "It prevents the breakdown of dopamine in the CNS.", "It slows the progression of Parkinson's disease.", "It reduces the 'on-off' phenomenon by providing continuous dopaminergic stimulation."],
+                correct: 1,
+                explanation: "Carbidopa inhibits peripheral dopa decarboxylase, preventing the conversion of levodopa to dopamine in the periphery. This increases levodopa availability to the brain and reduces peripheral side effects."
+            },
+            {
+                q: "After several years of levodopa therapy, a patient develops involuntary, writhing movements (dyskinesias). This complication is most directly related to:",
+                options: ["The natural progression of the disease itself.", "The accumulation of a toxic metabolite of levodopa.", "Fluctuating levels of dopamine and pulsatile stimulation of dopamine receptors.", "The development of tolerance to levodopa's therapeutic effects.", "The loss of dopaminergic neurons in the substantia nigra."],
+                correct: 2,
+                explanation: "Levodopa-induced dyskinesias are related to fluctuating dopamine levels and pulsatile stimulation of dopamine receptors, which occurs with disease progression and long-term therapy."
+            },
+            {
+                q: "A patient with early Parkinson's disease is started on a medication that is a selective MAO-B inhibitor. This drug provides mild symptomatic benefit and may have neuroprotective effects by inhibiting the formation of free radicals. Which drug is it?",
+                options: ["Entacapone", "Pramipexole", "Selegiline", "Amantadine", "Trihexyphenidyl"],
+                correct: 2,
+                explanation: "Selegiline is an irreversible MAO-B inhibitor that selectively inhibits dopamine breakdown in the brain. At standard doses (≤10mg/day), it does not require tyramine restriction."
+            },
+            {
+                q: "A 52-year-old woman presents with a severe, unilateral throbbing headache, nausea, and photophobia. She is diagnosed with an acute migraine attack. Which class of drugs are first-line agents for aborting a moderate to severe migraine?",
+                options: ["Ergot alkaloids", "NSAIDs", "Triptans", "Beta-blockers", "Anticonvulsants"],
+                correct: 2,
+                explanation: "Triptans are 5-HT1B/1D agonists that cause vasoconstriction of intracranial vessels and inhibit neuropeptide release, used for acute migraine treatment."
+            },
+            {
+                q: "A patient with a history of migraine with aura is prescribed sumatriptan. By what primary mechanism does sumatriptan provide relief?",
+                options: ["Blockade of neurogenic inflammation by antagonizing substance P", "Vasodilation of cerebral arteries to improve blood flow", "Agonism at 5-HT1B/1D receptors, leading to cranial vasoconstriction and inhibition of neurotransmitter release", "Antagonism of dopamine D2 receptors in the chemoreceptor trigger zone", "Stabilization of neuronal membranes by blocking sodium channels"],
+                correct: 2,
+                explanation: "Sumatriptan is a 5-HT1B/1D agonist that causes vasoconstriction of dilated cranial vessels and inhibits the release of inflammatory neuropeptides (CGRP)."
+            },
+            {
+                q: "A patient accidentally receives a high dose of a local anesthetic containing epinephrine intravenously instead of subcutaneously. He immediately experiences seizures and cardiovascular collapse. The seizures are primarily due to the local anesthetic's ability to:",
+                options: ["Potentiate GABA-A receptors in the CNS", "Block inhibitory pathways in the CNS before excitatory ones", "Directly stimulate NMDA receptors in the hippocampus", "Cause severe hypoxia from respiratory muscle paralysis", "Increase intracranial pressure from cerebral vasodilation"],
+                correct: 1,
+                explanation: "Local anesthetics block voltage-gated sodium channels. In the CNS, they block inhibitory pathways first, leading to unopposed excitatory activity and seizures. Cardiovascular toxicity occurs at higher levels."
+            },
+            {
+                q: "A patient is given spinal anesthesia (subarachnoid block) for a hernia repair. The level of the block is at T10. Which of the following functions will most likely be lost?",
+                options: ["Sensation in the lower abdomen and legs, and motor function in the legs", "Sensation in the arms and hands", "Sensation in the face and neck", "The ability to breathe spontaneously", "Consciousness and awareness"],
+                correct: 0,
+                explanation: "Spinal anesthesia at T10 will block sensation and motor function below that level, including the lower abdomen, pelvis, and legs. The patient remains awake and breathes spontaneously."
+            },
+            {
+                q: "A patient is pre-medicated with atropine before a surgical procedure. What is the primary purpose of administering this anticholinergic drug as a pre-anesthetic medication?",
+                options: ["To reduce anxiety and provide sedation", "To prevent bradycardia and reduce secretions", "To prevent postoperative nausea and vomiting", "To decrease the amount of general anesthetic needed", "To prevent allergic reactions to the anesthetic agents"],
+                correct: 1,
+                explanation: "Atropine (anticholinergic) is given preoperatively to reduce oral and respiratory secretions and prevent vagal bradycardia during intubation."
+            },
+            {
+                q: "A 45-year-old man is started on methadone for opioid use disorder. Why is methadone an effective choice for maintenance therapy?",
+                options: ["It is a potent, short-acting opioid agonist that blocks the euphoric effects of other opioids.", "It is a long-acting oral opioid agonist that prevents withdrawal symptoms without producing intense euphoria.", "It is a partial agonist at the mu receptor, producing a ceiling effect for euphoria and respiratory depression.", "It is an opioid antagonist that blocks the effects of any abused opioid.", "It is a non-opioid medication that reduces cravings for opioids."],
+                correct: 1,
+                explanation: "Methadone is a long-acting full mu-opioid agonist with oral efficacy, used for maintenance therapy to prevent withdrawal and reduce cravings without producing intense euphoria."
+            },
+            {
+                q: "A patient is admitted with a heroin overdose. He is apneic and unresponsive. Naloxone is administered. Which statement best describes the pharmacologic action of naloxone?",
+                options: ["It is a competitive agonist at the mu-opioid receptor.", "It is a non-competitive antagonist at the mu-opioid receptor.", "It is a competitive antagonist at the mu-opioid receptor.", "It is a partial agonist at the mu-opioid receptor.", "It acts by increasing the metabolism of heroin."],
+                correct: 2,
+                explanation: "Naloxone is a competitive antagonist at mu-opioid receptors, rapidly reversing opioid-induced respiratory depression and coma."
+            },
+            {
+                q: "A 35-year-old woman with chronic, non-cancer pain has been taking high doses of an over-the-counter combination medication for years. She now presents with a metabolic acidosis, an elevated anion gap, and a history of hearing loss and tinnitus. Which analgesic is responsible?",
+                options: ["Ibuprofen", "Acetaminophen", "Aspirin", "Naproxen", "Tramadol"],
+                correct: 2,
+                explanation: "Aspirin (salicylate) toxicity causes metabolic acidosis, elevated anion gap, tinnitus, and hearing loss. Chronic toxicity can occur with high-dose therapy."
+            },
+            {
+                q: "A patient with cirrhosis and hepatic encephalopathy is given lactulose. The therapeutic effect of lactulose is due to:",
+                options: ["Direct stimulation of the CNS to increase consciousness", "Acidification of the colon, trapping NH4+ and promoting its excretion", "Increasing the renal clearance of ammonia", "Enhancing the hepatic metabolism of ammonia to urea", "Neutralizing gastric acid to prevent ammonia absorption"],
+                correct: 1,
+                explanation: "Lactulose acidifies the colon, converting ammonia (NH3) to ammonium (NH4+), which is trapped in the colon and excreted, reducing serum ammonia levels in hepatic encephalopathy."
+            },
+            {
+                q: "A patient presents with acute methyl alcohol (methanol) poisoning. Fomepizole is administered. What is the mechanism of action of fomepizole?",
+                options: ["It directly binds to and neutralizes methanol in the blood.", "It inhibits alcohol dehydrogenase, preventing the formation of toxic metabolites.", "It enhances the renal excretion of methanol.", "It acts as a competitive antagonist at the methanol receptor.", "It provides a substrate for alcohol dehydrogenase, competing with methanol."],
+                correct: 1,
+                explanation: "Fomepizole competitively inhibits alcohol dehydrogenase, preventing the metabolism of methanol to toxic formic acid. Ethanol is an alternative treatment."
+            },
+            {
+                q: "A patient with chronic alcoholism is given disulfiram as part of a comprehensive treatment plan. If this patient consumes even a small amount of ethanol, he will experience a severe reaction including flushing, nausea, and hypotension. This is due to disulfiram's inhibition of which enzyme?",
+                options: ["Alcohol dehydrogenase", "Aldehyde dehydrogenase", "CYP2E1", "Monoamine oxidase", "Catalase"],
+                correct: 1,
+                explanation: "Disulfiram inhibits aldehyde dehydrogenase, causing acetaldehyde accumulation with alcohol intake, leading to flushing, nausea, vomiting, and hypotension."
+            },
+            {
+                q: "A 3-year-old child is brought to the ER after ingesting an unknown number of his grandmother's 'heart pills.' He is bradycardic and hypotensive. An ECG shows hyperkalemia. Which medication was most likely ingested?",
+                options: ["Digoxin", "Propranolol", "Amlodipine", "Lisinopril", "Nitroglycerin"],
+                correct: 0,
+                explanation: "Digoxin toxicity causes bradycardia, hyperkalemia (by inhibiting Na+/K+ ATPase), and arrhythmias. ECG may show increased PR interval, QT shortening, and characteristic ST changes."
+            },
+            {
+                q: "A patient on long-term phenytoin therapy develops gingival hyperplasia, coarsening of facial features, and peripheral neuropathy. These chronic adverse effects are most directly related to:",
+                options: ["The drug's primary mechanism of sodium channel blockade.", "A folate-deficient state induced by the drug.", "Drug accumulation in peripheral tissues and interference with collagen metabolism.", "A hypersensitivity reaction to the drug or its vehicle.", "The drug's potent enzyme-inducing properties."],
+                correct: 1,
+                explanation: "Chronic phenytoin use causes folate deficiency by inhibiting folate absorption and metabolism, leading to gingival hyperplasia, hirsutism, coarsening of features, and peripheral neuropathy."
+            },
+            {
+                q: "A patient is given succinylcholine for intubation. Shortly after, he develops profound bradycardia and hypotension. This adverse effect is most likely due to succinylcholine's action as an agonist at:",
+                options: ["Nicotinic N receptors at autonomic ganglia.", "Nicotinic M receptors at the neuromuscular junction.", "Muscarinic receptors in the sinoatrial node.", "Beta-1 adrenergic receptors in the heart.", "Histamine receptors causing vasodilation."],
+                correct: 2,
+                explanation: "Succinylcholine can stimulate muscarinic receptors in the sinoatrial node, causing bradycardia, especially with repeated doses. Atropine is often given prophylactically."
+            },
+            {
+                q: "A 28-year-old woman with bipolar disorder is being treated with lithium. She reports to the clinic with symptoms of lithium toxicity. Which of the following would be the most likely initial presenting sign?",
+                options: ["Seizures and coma", "Polyuria and polydipsia", "Fine tremor and mild ataxia", "Hyperreflexia and clonus", "Metallic taste and GI upset"],
+                correct: 2,
+                explanation: "Early signs of lithium toxicity include fine tremor, mild ataxia, lethargy, and GI upset. Polyuria/polydipsia are chronic effects. Severe toxicity causes seizures, coma, and death."
+            },
+            {
+                q: "A patient with Parkinson's disease is prescribed entacapone. The purpose of adding this drug to a levodopa/carbidopa regimen is to:",
+                options: ["Increase the central release of dopamine.", "Directly stimulate postsynaptic dopamine receptors.", "Inhibit the peripheral decarboxylation of levodopa.", "Inhibit the metabolism of levodopa by COMT in the periphery.", "Reduce the anticholinergic side effects of levodopa."],
+                correct: 3,
+                explanation: "Entacapone is a COMT inhibitor that reduces the peripheral metabolism of levodopa, increasing its half-life and providing more continuous dopaminergic stimulation, reducing 'off' time."
+            },
+            {
+                q: "A patient on a tricyclic antidepressant (TCA) for neuropathic pain presents to the ER after accidentally taking an overdose of his medication. An ECG is performed. Which of the following ECG findings is most characteristic of severe TCA toxicity?",
+                options: ["Shortened QT interval", "Peaked T waves", "Wide QRS complex", "Prolonged PR interval", "ST-segment elevation"],
+                correct: 2,
+                explanation: "TCA overdose causes sodium channel blockade, leading to widened QRS complex, ventricular arrhythmias, and seizures. Sodium bicarbonate is first-line treatment."
+            },
+            {
+                q: "A patient with Alzheimer's disease is started on donepezil. What is the mechanism of action of this drug?",
+                options: ["Antagonism of NMDA-type glutamate receptors", "Prevention of amyloid-beta plaque formation", "Reversible inhibition of acetylcholinesterase in the CNS", "Potentiation of GABA-A receptor activity", "Neuroprotection by acting as an antioxidant"],
+                correct: 2,
+                explanation: "Donepezil is a reversible acetylcholinesterase inhibitor that increases acetylcholine levels in the brain, used for mild to moderate Alzheimer's disease."
+            },
+            {
+                q: "A patient with Alzheimer's disease is on memantine. Which statement best describes its mechanism of action?",
+                options: ["It is an acetylcholinesterase inhibitor.", "It is a non-competitive NMDA receptor antagonist.", "It is a muscarinic M1 receptor agonist.", "It is a dopamine receptor agonist.", "It is a MAO-B inhibitor."],
+                correct: 1,
+                explanation: "Memantine is an NMDA receptor antagonist that prevents glutamate-mediated excitotoxicity, which is thought to contribute to neurodegeneration in Alzheimer's."
+            },
+            {
+                q: "A 60-year-old man with benign prostatic hyperplasia (BPH) is prescribed tamsulosin. By what mechanism does this drug improve urinary flow?",
+                options: ["Antagonism of alpha-1 adrenergic receptors in the prostate and bladder neck", "Antagonism of 5-alpha reductase, shrinking the prostate", "Stimulation of beta-2 adrenergic receptors, relaxing the detrusor muscle", "Antagonism of muscarinic receptors, decreasing bladder contractility", "Stimulation of alpha-1 adrenergic receptors, increasing sphincter tone"],
+                correct: 0,
+                explanation: "Tamsulosin is a selective alpha-1a adrenergic antagonist that relaxes smooth muscle in the prostate and bladder neck, improving urinary flow in BPH without significant blood pressure effects."
+            },
+            {
+                q: "A patient with asthma is given a selective beta-2 agonist for acute bronchospasm. Which of the following is a potential adverse effect of this medication, especially at higher doses?",
+                options: ["Tachycardia and tremor", "Dry mouth and urinary retention", "Miosis and bradycardia", "Sedation and respiratory depression", "Hypertension and bradycardia"],
+                correct: 0,
+                explanation: "Beta-2 agonists (albuterol) can cause tachycardia and tremor due to beta-1 cross-reactivity at high doses and beta-2-mediated vasodilation causing reflex tachycardia."
+            },
+            {
+                q: "A patient with hyperthyroidism is started on propranolol to control her symptoms of palpitations and anxiety. In addition to its beta-blocking effects, propranolol is unique among beta-blockers because it also:",
+                options: ["Has intrinsic sympathomimetic activity (ISA).", "Blocks alpha-1 adrenergic receptors.", "Inhibits the peripheral conversion of T4 to T3.", "Is a cardioselective beta-1 antagonist.", "Is a direct vasodilator."],
+                correct: 2,
+                explanation: "Propranolol inhibits the peripheral conversion of thyroxine (T4) to triiodothyronine (T3), making it particularly useful in hyperthyroidism."
+            },
+            {
+                q: "A 45-year-old woman presents with a severe, throbbing headache that recurs frequently. She has tried multiple NSAIDs without relief. Her physician prescribes a medication for prophylaxis of these headaches. Which of the following is a first-line prophylactic agent for migraine?",
+                options: ["Sumatriptan", "Ergotamine", "Propranolol", "Ibuprofen", "Ondansetron"],
+                correct: 2,
+                explanation: "Propranolol is a non-selective beta-blocker used for migraine prophylaxis. It is safe in pregnancy and is first-line for prevention."
+            },
+            {
+                q: "A patient on warfarin for a mechanical heart valve is started on rifampin for tuberculosis. One week later, his INR is subtherapeutic. This is because rifampin is a potent:",
+                options: ["Inhibitor of CYP450 enzymes, increasing warfarin metabolism.", "Inhibitor of platelet aggregation.", "Inducer of CYP450 enzymes, increasing warfarin metabolism.", "Antagonist of vitamin K, counteracting warfarin.", "Binder of warfarin in the gut, preventing its absorption."],
+                correct: 2,
+                explanation: "Rifampin is a potent CYP450 inducer that increases metabolism of warfarin, reducing its anticoagulant effect and requiring dose adjustment."
+            },
+            {
+                q: "A patient with status epilepticus is not responding to benzodiazepines. The next drug of choice is administered, which can cause respiratory depression and hypotension. This drug is a:",
+                options: ["Phenytoin", "Valproic acid", "Phenobarbital", "Levetiracetam", "Propofol"],
+                correct: 2,
+                explanation: "Phenobarbital is a second-line agent for status epilepticus after benzodiazepines. It can cause respiratory depression and hypotension, requiring careful monitoring."
+            },
+            {
+                q: "A 30-year-old woman with depression is started on a medication that causes significant postural hypotension, dry mouth, and sedation. She also notices that she has gained 5 kg in the first month. Which class of antidepressants is she most likely taking?",
+                options: ["SSRI", "SNRI", "Tricyclic antidepressant (TCA)", "MAOI", "Norepinephrine and dopamine reuptake inhibitor (NDRI)"],
+                correct: 2,
+                explanation: "TCAs cause significant anticholinergic effects (dry mouth, urinary retention), alpha-1 blockade (postural hypotension), H1 blockade (sedation, weight gain), and cardiac conduction delays."
+            },
+            {
+                q: "A patient is brought to the ER unconscious. A friend says he may have taken some 'pain pills.' He has pinpoint pupils and a respiratory rate of 6/min. Naloxone is administered. If the patient is opioid-dependent, the physician must be prepared to manage:",
+                options: ["A hypertensive crisis", "Severe bradycardia", "Acute, severe withdrawal symptoms", "Malignant hyperthermia", "Prolonged seizures"],
+                correct: 2,
+                explanation: "Naloxone rapidly reverses opioid effects but precipitates acute withdrawal in dependent individuals, causing agitation, nausea, vomiting, diarrhea, and autonomic instability."
+            },
+            {
+                q: "A patient with schizophrenia has been on an antipsychotic for years. He presents with a new onset of repetitive, involuntary tongue protrusion and lip-smacking movements. This condition is most likely:",
+                options: ["Acute dystonia", "Akathisia", "Parkinsonism", "Tardive dyskinesia", "Neuroleptic malignant syndrome"],
+                correct: 3,
+                explanation: "Tardive dyskinesia is a late-onset, potentially irreversible movement disorder from chronic antipsychotic use, characterized by orofacial dyskinesias (lip-smacking, tongue protrusion)."
+            },
+            {
+                q: "A young woman with recently diagnosed bipolar disorder is started on a medication. She is cautioned to avoid becoming pregnant while on this drug due to a high risk of neural tube defects and a specific fetal syndrome. Which drug is this?",
+                options: ["Lithium", "Lamotrigine", "Valproic acid", "Quetiapine", "Carbamazepine"],
+                correct: 2,
+                explanation: "Valproate has the highest risk of neural tube defects (3-5%) and is associated with fetal valproate syndrome (facial dysmorphism, developmental delay). It should be avoided in pregnancy."
+            },
+            {
+                q: "A patient on phenelzine (an MAOI) is about to undergo general anesthesia. This poses a significant risk because MAOIs can interact with indirect-acting sympathomimetics (like those in some anesthetics) to cause:",
+                options: ["Severe hypotension and bradycardia", "A hypertensive crisis", "Prolonged neuromuscular blockade", "Malignant hyperthermia", "Serotonin syndrome"],
+                correct: 1,
+                explanation: "MAOIs potentiate indirect-acting sympathomimetics (ephedrine), risking hypertensive crisis. Direct-acting agents (phenylephrine) are safer."
+            },
+            {
+                q: "A patient with chronic neuropathic pain is started on gabapentin. Its primary mechanism of action involves:",
+                options: ["Blockade of sodium channels", "Potentiation of GABA-A receptors", "Binding to the alpha-2-delta subunit of voltage-gated calcium channels", "Inhibition of GABA reuptake", "Antagonism of NMDA receptors"],
+                correct: 2,
+                explanation: "Gabapentin binds to the alpha-2-delta subunit of voltage-gated calcium channels, reducing calcium influx and neurotransmitter release, which is effective for neuropathic pain."
+            },
+            {
+                q: "A patient on long-term opioid therapy for chronic pain now requires higher doses to achieve the same level of pain relief. This phenomenon is best described as:",
+                options: ["Physical dependence", "Psychological addiction", "Tolerance", "Withdrawal", "Opioid-induced hyperalgesia"],
+                correct: 2,
+                explanation: "Tolerance is the need for increasing doses to achieve the same effect, due to receptor desensitization and downregulation."
+            },
+            {
+                q: "A neonate born to a mother who was using heroin during pregnancy is irritable, has a high-pitched cry, tremors, and poor feeding. This condition is best described as:",
+                options: ["Opioid toxicity", "Neonatal abstinence syndrome", "Serotonin syndrome", "A severe allergic reaction", "Hypoglycemic encephalopathy"],
+                correct: 1,
+                explanation: "Neonatal abstinence syndrome from maternal opioid use presents with irritability, high-pitched crying, tremors, poor feeding, diarrhea, and autonomic instability."
+            },
+            {
+                q: "A patient accidentally receives an injection of epinephrine instead of lidocaine during a dental procedure. Which of the following is he most likely to experience?",
+                options: ["Bradycardia and hypotension", "Pallor, tachycardia, and severe anxiety", "Bronchospasm and urticaria", "Sedation and respiratory depression", "Dry mouth and urinary retention"],
+                correct: 1,
+                explanation: "Epinephrine causes sympathetic effects: tachycardia, hypertension, pallor, anxiety, and tremor. It can also cause arrhythmias and angina in susceptible patients."
+            },
+            {
+                q: "A patient is given atropine to treat symptomatic bradycardia. By what mechanism does atropine increase heart rate?",
+                options: ["Direct stimulation of beta-1 adrenergic receptors", "Inhibition of the Na+/K+ ATPase pump in cardiac cells", "Antagonism of muscarinic receptors in the sinoatrial node", "Potentiation of the effects of the vagus nerve", "Blockade of calcium channels in the SA node"],
+                correct: 2,
+                explanation: "Atropine is a muscarinic antagonist that blocks vagal tone on the sinoatrial node, increasing heart rate."
+            },
+            {
+                q: "A patient with myasthenia gravis is started on pyridostigmine. The therapeutic effect of this drug is due to:",
+                options: ["Direct stimulation of nicotinic receptors at the neuromuscular junction.", "Inhibition of the enzyme that breaks down acetylcholine.", "Increasing the release of acetylcholine from the presynaptic terminal.", "Immunosuppression to reduce antibody production.", "Blocking the reuptake of acetylcholine."],
+                correct: 1,
+                explanation: "Pyridostigmine is a reversible acetylcholinesterase inhibitor that increases acetylcholine at the neuromuscular junction, improving muscle strength in myasthenia gravis."
+            },
+            {
+                q: "A patient with hypertension and angina is started on verapamil. He should be counseled to expect which potential adverse effect, related to its mechanism of action?",
+                options: ["Tachycardia", "Constipation", "Dry, persistent cough", "Bronchospasm", "Hyperglycemia"],
+                correct: 1,
+                explanation: "Verapamil, a non-dihydropyridine calcium channel blocker, commonly causes constipation by inhibiting smooth muscle contraction in the GI tract."
+            },
+            {
+                q: "A patient on digoxin for heart failure and atrial fibrillation presents with nausea, vomiting, and yellow-tinted vision (xanthopsia). An ECG shows multifocal PVCs. The next step in management, after confirming toxicity, would be to administer:",
+                options: ["Lidocaine", "Atropine", "Digoxin immune Fab (antibody fragments)", "Activated charcoal", "Magnesium sulfate"],
+                correct: 2,
+                explanation: "Digoxin immune Fab (antibody fragments) is the specific antidote for severe digoxin toxicity, binding digoxin and removing it from tissues."
+            },
+            {
+                q: "A patient is given a neuromuscular blocking drug as part of general anesthesia. To reverse the paralysis at the end of the procedure, the anesthesiologist administers neostigmine with glycopyrrolate. Why is glycopyrrolate given along with neostigmine?",
+                options: ["To potentiate the reversal effect of neostigmine.", "To prevent neostigmine-induced bradycardia and excessive secretions.", "To provide additional muscle relaxation.", "To prevent postoperative nausea and vomiting.", "To prolong the duration of action of neostigmine."],
+                correct: 1,
+                explanation: "Neostigmine increases acetylcholine at muscarinic receptors, causing bradycardia and secretions. Glycopyrrolate (anticholinergic) blocks these muscarinic effects."
+            },
+            {
+                q: "A patient with alcohol use disorder is given thiamine (vitamin B1) in the emergency department. This is crucial to prevent:",
+                options: ["Alcoholic ketoacidosis", "Hepatic encephalopathy", "Wernicke's encephalopathy", "Delirium tremens", "Gastric irritation"],
+                correct: 2,
+                explanation: "Thiamine should be given before glucose in suspected Wernicke's encephalopathy to prevent acute deterioration. Glucose metabolism consumes thiamine and can worsen the condition."
+            },
+            {
+                q: "A patient presents with a severe headache, nausea, and blurred vision shortly after consuming red wine and aged cheese. He is on a medication for depression. Which drug is he most likely taking?",
+                options: ["Fluoxetine", "Sertraline", "Phenelzine", "Bupropion", "Venlafaxine"],
+                correct: 2,
+                explanation: "Phenelzine is an MAOI. Aged cheese and red wine contain tyramine, which can cause a hypertensive crisis in patients on MAOIs due to tyramine-induced norepinephrine release."
+            },
+            {
+                q: "A 70-year-old man with Parkinson's disease is experiencing significant 'off' periods where his medications seem to stop working before the next dose is due. Which of the following strategies or drugs would be most helpful in managing these motor fluctuations?",
+                options: ["Increasing the dose of carbidopa.", "Adding an anticholinergic drug like trihexyphenidyl.", "Adding a COMT inhibitor like entacapone.", "Switching from levodopa to a dopamine agonist like pramipexole.", "Adding selegiline."],
+                correct: 2,
+                explanation: "COMT inhibitors (entacapone) reduce the peripheral metabolism of levodopa, increasing its half-life and providing more continuous dopaminergic stimulation, reducing 'off' time."
+            },
+            {
+                q: "A patient is on a medication that causes gynecomastia and galactorrhea due to hyperprolactinemia. This adverse effect is most characteristic of which class of drugs?",
+                options: ["SSRIs", "Typical (first-generation) antipsychotics", "Atypical (second-generation) antipsychotics", "Mood stabilizers like lithium", "Benzodiazepines"],
+                correct: 1,
+                explanation: "Typical antipsychotics (especially high-potency like haloperidol) cause significant D2 blockade in the pituitary, leading to hyperprolactinemia, galactorrhea, and gynecomastia."
+            },
+            {
+                q: "A patient is administered a drug that produces effects similar to the fight-or-flight response, including mydriasis, tachycardia, and increased blood pressure. This drug is most likely a(n):",
+                options: ["Muscarinic agonist", "Alpha-1 antagonist", "Beta-1 antagonist", "Beta-2 agonist", "Alpha-1 agonist"],
+                correct: 4,
+                explanation: "Alpha-1 agonists (phenylephrine) cause vasoconstriction, increased blood pressure, and reflex bradycardia. The description fits a sympathomimetic like epinephrine or norepinephrine."
+            },
+            {
+                q: "A patient with asthma is on low-dose inhaled corticosteroids for control. What is the primary mechanism by which these drugs provide benefit?",
+                options: ["Direct bronchodilation by relaxing airway smooth muscle", "Blocking the release of histamine from mast cells", "Reducing inflammation by suppressing inflammatory gene transcription", "Blocking muscarinic receptors to prevent bronchoconstriction", "Increasing the sensitivity of beta-2 receptors"],
+                correct: 2,
+                explanation: "Inhaled corticosteroids reduce airway inflammation by binding to glucocorticoid receptors and suppressing inflammatory gene transcription, reducing cytokine production and inflammatory cell infiltration."
+            },
+            {
+                q: "A patient with type 2 diabetes is started on metformin. Which of the following is a potentially serious adverse effect of metformin, especially in patients with renal insufficiency?",
+                options: ["Hypoglycemia", "Weight gain", "Lactic acidosis", "Peripheral edema", "Pancreatitis"],
+                correct: 2,
+                explanation: "Metformin can cause lactic acidosis, especially in patients with renal insufficiency, hepatic impairment, or conditions causing tissue hypoxia. It should be discontinued before contrast dye or surgery."
+            },
+            {
+                q: "A patient receives morphine for acute postoperative pain. An hour later, he complains of nausea and vomits. This is most likely due to morphine's action on the:",
+                options: ["Vestibular system", "Chemoreceptor trigger zone (CTZ)", "Gastrointestinal tract, causing stasis", "Cerebral cortex, increasing anxiety", "Peripheral opioid receptors in the gut"],
+                correct: 1,
+                explanation: "Opioids stimulate the chemoreceptor trigger zone (CTZ) in the area postrema, causing nausea and vomiting, especially in ambulatory patients."
+            },
+            {
+                q: "A patient with an acute myocardial infarction is given morphine. Besides pain relief, morphine provides a therapeutic benefit in this setting by:",
+                options: ["Increasing myocardial contractility", "Reducing preload and decreasing myocardial oxygen demand", "Thrombolysis of the occluding clot", "Preventing arrhythmias", "Dilating coronary arteries"],
+                correct: 1,
+                explanation: "Morphine causes venodilation, reducing preload and myocardial oxygen demand, which is beneficial in acute MI and pulmonary edema."
+            },
+            {
+                q: "A patient with severe rheumatoid arthritis is started on low-dose methotrexate. Folic acid is often co-administered to:",
+                options: ["Increase the anti-inflammatory effect of methotrexate.", "Decrease the incidence of hepatotoxicity.", "Reduce the severity of common side effects like stomatitis and myelosuppression.", "Enhance the renal excretion of methotrexate.", "Prevent the development of megaloblastic anemia from folate antagonism."],
+                correct: 2,
+                explanation: "Folic acid supplementation reduces methotrexate's common side effects (stomatitis, myelosuppression, GI upset) without reducing its anti-inflammatory efficacy."
+            },
+            {
+                q: "A patient on a corticosteroid (e.g., prednisone) for a prolonged period is at risk for many adverse effects. Which of the following is NOT a common adverse effect of long-term corticosteroid use?",
+                options: ["Osteoporosis", "Hyperglycemia", "Weight loss", "Immunosuppression", "Adrenal insufficiency upon withdrawal"],
+                correct: 2,
+                explanation: "Long-term corticosteroid use causes weight gain (not loss) due to increased appetite, fluid retention, and fat redistribution (central obesity, moon face, buffalo hump)."
+            },
+            {
+                q: "A patient with bipolar disorder is started on a second-generation antipsychotic that is considered first-line for acute mania and is less likely to cause extrapyramidal symptoms. Which of the following drugs fits this description?",
+                options: ["Haloperidol", "Chlorpromazine", "Risperidone", "Olanzapine", "Fluphenazine"],
+                correct: 3,
+                explanation: "Olanzapine is a second-generation antipsychotic with lower EPS risk, used for acute mania and bipolar maintenance. It has high metabolic risk (weight gain, diabetes)."
+            },
+            {
+                q: "A 28-year-old man with schizophrenia has persistent negative symptoms and is started on a drug that is a partial agonist at D2 and 5-HT1A receptors and an antagonist at 5-HT2A receptors. This drug has a lower risk of metabolic side effects. Which drug is it?",
+                options: ["Clozapine", "Aripiprazole", "Quetiapine", "Ziprasidone", "Risperidone"],
+                correct: 1,
+                explanation: "Aripiprazole is a D2 partial agonist (dopamine stabilizer) with low EPS, low hyperprolactinemia, and lower metabolic risk. It is used for schizophrenia and bipolar disorder."
+            },
+            {
+                q: "A patient with insomnia is prescribed a non-benzodiazepine hypnotic (Z-drug) like zolpidem. A unique and potentially dangerous adverse effect associated with this class is:",
+                options: ["Respiratory depression", "Complex sleep-related behaviors (e.g., sleep-driving)", "Physical dependence", "Rebound insomnia", "Tolerance"],
+                correct: 1,
+                explanation: "Z-drugs (zolpidem, eszopiclone) can cause complex sleep-related behaviors (sleep-driving, sleep-eating, sleep-walking) that patients may not remember."
+            },
+            {
+                q: "A patient with a history of opioid use disorder is started on buprenorphine/naloxone (Suboxone). The rationale for including naloxone in this sublingual formulation is to:",
+                options: ["Potentiate the analgesic effect of buprenorphine.", "Prevent constipation caused by buprenorphine.", "Deter intravenous abuse by precipitating withdrawal if injected.", "Speed up the onset of buprenorphine's effects.", "Reduce the risk of respiratory depression."],
+                correct: 2,
+                explanation: "Naloxone has poor sublingual bioavailability but if the formulation is crushed and injected, naloxone will precipitate withdrawal, deterring intravenous abuse."
+            },
+            {
+                q: "A patient on a stable dose of warfarin is started on an antibiotic for a urinary tract infection. A few days later, he presents with bruising and a significantly elevated INR. Which antibiotic, a potent CYP2C9 inhibitor, is most likely responsible?",
+                options: ["Ciprofloxacin", "Amoxicillin", "Metronidazole", "Nitrofurantoin", "Trimethoprim-sulfamethoxazole"],
+                correct: 2,
+                explanation: "Metronidazole inhibits CYP2C9, reducing warfarin metabolism and increasing INR, leading to bleeding risk. It also has its own anticoagulant effects."
+            },
+            {
+                q: "A patient is brought to the ER with a suspected drug overdose. He is agitated, hallucinating, has dilated pupils, dry skin, and urinary retention. His bowel sounds are absent. Which drug is most consistent with this toxidrome?",
+                options: ["Opioid (e.g., heroin)", "Benzodiazepine (e.g., diazepam)", "Anticholinergic (e.g., atropine)", "Cholinergic (e.g., organophosphate)", "Sympathomimetic (e.g., cocaine)"],
+                correct: 2,
+                explanation: "Anticholinergic toxidrome: 'mad as a hatter, hot as a hare, blind as a bat, dry as a bone, red as a beet' - delirium, hyperthermia, mydriasis, dry skin, urinary retention, ileus."
+            },
+            {
+                q: "A patient is brought to the ER with a suspected drug overdose. He is sweating profusely, has pinpoint pupils, is drooling, has involuntary urination and defecation, and is wheezing. Which drug is most consistent with this toxidrome?",
+                options: ["Opioid (e.g., heroin)", "Benzodiazepine (e.g., diazepam)", "Anticholinergic (e.g., atropine)", "Cholinergic (e.g., organophosphate pesticide)", "Sympathomimetic (e.g., amphetamine)"],
+                correct: 3,
+                explanation: "Cholinergic toxidrome: SLUDGE (Salivation, Lacrimation, Urination, Defecation, GI upset, Emesis) plus miosis, bronchospasm, bradycardia. Seen with organophosphate poisoning."
+            },
+            {
+                q: "A patient with multiple sclerosis and spasticity is prescribed baclofen. The primary mechanism of action of baclofen is as a(n):",
+                options: ["GABA-A receptor agonist", "GABA-B receptor agonist", "Central alpha-2 adrenergic agonist", "Inhibitor of glutamate release", "Sodium channel blocker"],
+                correct: 1,
+                explanation: "Baclofen is a GABA-B receptor agonist used for spasticity in MS and spinal cord injury. It acts at the spinal level to reduce muscle tone."
+            },
+            {
+                q: "A patient is given alteplase (tPA) for an acute ischemic stroke. What is the mechanism of action of this drug?",
+                options: ["Inhibition of platelet aggregation", "Antagonism of vitamin K-dependent clotting factors", "Conversion of plasminogen to plasmin, leading to fibrinolysis", "Direct inhibition of thrombin", "Activation of antithrombin III"],
+                correct: 2,
+                explanation: "Alteplase (tPA) is a tissue plasminogen activator that converts plasminogen to plasmin, which degrades fibrin clots, achieving thrombolysis."
+            },
+            {
+                q: "A patient with cancer pain is started on morphine. He is also prescribed a stimulant laxative (e.g., senna) to take concurrently. What is the purpose of this?",
+                options: ["To prevent nausea and vomiting", "To counteract the sedation caused by morphine", "To prevent the severe constipation caused by morphine", "To enhance the analgesic effect of morphine", "To prevent respiratory depression"],
+                correct: 2,
+                explanation: "Opioids cause severe constipation by activating mu receptors in the GI tract, decreasing motility. Stimulant laxatives are routinely co-prescribed for prevention."
+            },
+            {
+                q: "A patient on an SSRI for panic disorder experiences an episode of severe anxiety and agitation after missing a few doses. This is most likely due to:",
+                options: ["Rebound anxiety from the underlying panic disorder.", "A discontinuation syndrome from the sudden stoppage of the SSRI.", "The development of tolerance to the medication.", "The onset of serotonin syndrome.", "A new, unrelated panic attack."],
+                correct: 1,
+                explanation: "SSRI discontinuation syndrome can occur with missed doses, especially with short half-life SSRIs (paroxetine). Symptoms include dizziness, anxiety, agitation, and flu-like symptoms."
+            },
+            {
+                q: "A patient is about to receive a dose of IV contrast for a CT scan. She has a history of a prior allergic reaction to contrast. Pre-medication with which of the following drugs is most likely to prevent a reaction?",
+                options: ["Diphenhydramine and epinephrine", "Prednisone and diphenhydramine", "Albuterol and ipratropium", "Famotidine and omeprazole", "Acetaminophen and ibuprofen"],
+                correct: 1,
+                explanation: "Pre-medication for contrast allergy typically includes corticosteroids (prednisone) and antihistamines (diphenhydramine) to prevent or attenuate allergic reactions."
+            },
+            {
+                q: "A patient with diabetes insipidus is treated with desmopressin. This drug is a synthetic analog of:",
+                options: ["Oxytocin", "Antidiuretic hormone (ADH)", "Aldosterone", "Atrial natriuretic peptide (ANP)", "Corticotropin-releasing hormone (CRH)"],
+                correct: 1,
+                explanation: "Desmopressin is a synthetic analog of antidiuretic hormone (ADH, vasopressin) used for diabetes insipidus and nocturnal enuresis."
+            },
+            {
+                q: "A patient with severe, refractory psychosis is started on a drug that requires regular blood monitoring due to the risk of agranulocytosis. Which antipsychotic is this?",
+                options: ["Risperidone", "Olanzapine", "Clozapine", "Quetiapine", "Haloperidol"],
+                correct: 2,
+                explanation: "Clozapine carries a risk of agranulocytosis (1-2%), requiring regular CBC monitoring (weekly for 6 months, then biweekly). It is reserved for treatment-resistant schizophrenia."
+            },
+            {
+                q: "A patient is given isoproterenol in a controlled setting. Which of the following sets of hemodynamic effects would be expected?",
+                options: ["Increased heart rate, decreased mean arterial pressure", "Decreased heart rate, increased mean arterial pressure", "Increased heart rate, increased mean arterial pressure", "Decreased heart rate, decreased mean arterial pressure", "No change in heart rate, increased mean arterial pressure"],
+                correct: 0,
+                explanation: "Isoproterenol is a non-selective beta agonist (beta-1 and beta-2). It increases heart rate and contractility (beta-1) and causes vasodilation (beta-2), which may decrease mean arterial pressure."
+            },
+            {
+                q: "A patient on lithium therapy is advised to maintain a consistent salt and fluid intake. Why is this important?",
+                options: ["To prevent the development of diabetes insipidus.", "To prevent lithium-induced hypernatremia.", "Because sodium depletion can cause lithium reabsorption and toxicity.", "Because sodium loading enhances the therapeutic effect of lithium.", "To prevent weight gain, a common side effect of lithium."],
+                correct: 2,
+                explanation: "Lithium is reabsorbed in the proximal tubule along with sodium. Sodium depletion increases proximal tubule sodium reabsorption, leading to increased lithium reabsorption and toxicity."
+            },
+            {
+                q: "A patient with hypertension is started on losartan. This drug lowers blood pressure primarily by:",
+                options: ["Inhibiting the conversion of angiotensin I to angiotensin II.", "Blocking the angiotensin II type 1 (AT1) receptor.", "Inhibiting the reabsorption of sodium and water in the kidney.", "Blocking beta-1 adrenergic receptors in the heart.", "Causing direct vasodilation by opening potassium channels."],
+                correct: 1,
+                explanation: "Losartan is an angiotensin II receptor blocker (ARB) that selectively blocks AT1 receptors, preventing angiotensin II-mediated vasoconstriction and aldosterone release."
+            },
+            {
+                q: "A patient with a history of angina is prescribed nitroglycerin for acute attacks. The primary mechanism by which nitroglycerin relieves angina is:",
+                options: ["Increasing myocardial contractility.", "Increasing heart rate to improve cardiac output.", "Venodilation, which reduces preload and myocardial oxygen demand.", "Arteriolar constriction to maintain coronary perfusion pressure.", "Blockade of calcium channels in coronary arteries."],
+                correct: 2,
+                explanation: "Nitroglycerin causes venodilation, reducing preload (venous return) and decreasing myocardial oxygen demand, relieving angina. It also dilates coronary arteries."
+            },
+            {
+                q: "A patient is given a drug that causes miosis (pupil constriction), bradycardia, and bronchoconstriction. This drug is most likely a(n):",
+                options: ["Alpha-1 agonist", "Beta-2 agonist", "Muscarinic agonist", "Muscarinic antagonist", "Nicotinic agonist"],
+                correct: 2,
+                explanation: "Muscarinic agonists (e.g., pilocarpine, bethanechol) cause miosis, bradycardia, bronchoconstriction, increased salivation, and GI motility."
+            },
+            {
+                q: "A patient on an oral contraceptive experiences a sudden, severe pulmonary embolism. Which of the following inherited conditions would synergistically increase her risk for a thrombotic event while on OCPs?",
+                options: ["Hemophilia A", "Sickle cell trait", "Factor V Leiden mutation", "G6PD deficiency", "Hereditary spherocytosis"],
+                correct: 2,
+                explanation: "Factor V Leiden mutation causes resistance to activated protein C, increasing thrombotic risk. Combined with OCPs (which also increase thrombotic risk), the risk is synergistically increased."
+            },
+            {
+                q: "A patient with partial seizures is started on a drug that is a broad-spectrum AED, effective for both partial and generalized seizures. It has a unique mechanism of action involving the blockade of voltage-gated sodium channels and a weak inhibitory effect on carbonic anhydrase. Weight loss is a common side effect. Which drug is this?",
+                options: ["Gabapentin", "Topiramate", "Levetiracetam", "Oxcarbazepine", "Tiagabine"],
+                correct: 1,
+                explanation: "Topiramate blocks voltage-gated sodium channels, enhances GABA activity, and weakly inhibits carbonic anhydrase. It causes weight loss, paresthesias, and cognitive dulling."
+            }
+        ];
+
+        const totalQ = 100;
+        
+        // State variables
+        let currentIndex = 0;
+        let userAnswers = new Array(totalQ).fill(null);
+        let quizSubmitted = false;
+
+        // DOM elements
+        const quizContainer = document.getElementById('quizContainer');
+        const prevBtn = document.getElementById('prevBtn');
+        const nextBtn = document.getElementById('nextBtn');
+        const submitBtn = document.getElementById('submitBtn');
+        const reviewContainer = document.getElementById('reviewContainer');
+        const scoreSpan = document.getElementById('scoreDisplay');
+        const progressSpan = document.getElementById('progressText');
+
+        function renderQuestion(index) {
+            if (quizSubmitted) return;
+            const q = questions[index];
+            const selected = userAnswers[index];
+            
+            let html = `<div class="question-box">
+                <span class="q-num">Q${index+1} / ${totalQ}</span>
+                <div class="q-text">${q.q}</div>
+                <div class="options-grid">`;
+
+            q.options.forEach((opt, optIdx) => {
+                const selectedClass = (selected === optIdx) ? 'selected' : '';
+                html += `<div class="option-item ${selectedClass}" data-qidx="${index}" data-oidx="${optIdx}">
+                    <span class="option-prefix">${String.fromCharCode(65+optIdx)}</span>
+                    <span class="option-text">${opt}</span>
+                </div>`;
+            });
+            
+            html += `</div></div>`;
+            quizContainer.innerHTML = html;
+
+            // Add click listeners
+            document.querySelectorAll('.option-item').forEach(el => {
+                el.addEventListener('click', function() {
+                    if (quizSubmitted) return;
+                    const qidx = parseInt(this.dataset.qidx);
+                    const oidx = parseInt(this.dataset.oidx);
+                    
+                    // Remove selected from siblings
+                    this.parentNode.querySelectorAll('.option-item').forEach(opt => {
+                        opt.classList.remove('selected');
+                    });
+                    
+                    this.classList.add('selected');
+                    userAnswers[qidx] = oidx;
+                    updateScore();
+                });
+            });
+
+            progressSpan.innerText = `Question ${index+1} / ${totalQ}`;
+            updateScore();
+            updateNavButtons();
+        }
+
+        function updateScore() {
+            const answered = userAnswers.filter(a => a !== null).length;
+            scoreSpan.innerText = `${answered}/${totalQ}`;
+        }
+
+        function updateNavButtons() {
+            prevBtn.disabled = currentIndex === 0;
+            nextBtn.disabled = currentIndex === totalQ - 1;
+        }
+
+        prevBtn.addEventListener('click', () => {
+            if (currentIndex > 0 && !quizSubmitted) {
+                currentIndex--;
+                renderQuestion(currentIndex);
+            }
+        });
+
+        nextBtn.addEventListener('click', () => {
+            if (currentIndex < totalQ - 1 && !quizSubmitted) {
+                currentIndex++;
+                renderQuestion(currentIndex);
+            }
+        });
+
+        submitBtn.addEventListener('click', () => {
+            if (quizSubmitted) return;
+            
+            // Calculate score
+            let correctCount = 0;
+            for (let i = 0; i < totalQ; i++) {
+                if (userAnswers[i] !== null && userAnswers[i] === questions[i].correct) {
+                    correctCount++;
+                }
+            }
+            
+            quizSubmitted = true;
+            
+            // Disable option clicks
+            document.querySelectorAll('.option-item').forEach(el => {
+                el.style.pointerEvents = 'none';
+            });
+            
+            // Build review HTML
+            let reviewHtml = `<div class="review-title">
+                <i class="fas fa-check-circle"></i> 
+                Your Score: ${correctCount}/${totalQ}
+            </div>`;
+            
+            for (let i = 0; i < totalQ; i++) {
+                const q = questions[i];
+                const userChoice = userAnswers[i];
+                const isCorrect = (userChoice === q.correct);
+                const statusClass = isCorrect ? 'review-correct' : 'review-wrong';
+                const correctLetter = String.fromCharCode(65 + q.correct);
+                const userLetter = userChoice !== null ? String.fromCharCode(65 + userChoice) : 'Not answered';
+                
+                reviewHtml += `<div class="review-item ${statusClass}">
+                    <div class="review-question">Q${i+1}: ${q.q.substring(0, 80)}...</div>
+                    <div class="review-meta">
+                        <span><span class="review-answer">Your answer:</span> ${userLetter}</span>
+                        <span><span class="review-answer">Correct:</span> ${correctLetter}</span>
+                    </div>
+                    <div class="review-exp">${q.explanation}</div>
+                </div>`;
+            }
+            
+            reviewHtml += `<div style="text-align:center;"><span class="score-final">${correctCount}/${totalQ}</span></div>`;
+            reviewContainer.innerHTML = reviewHtml;
+            reviewContainer.classList.remove('hide');
+            
+            submitBtn.disabled = true;
+            submitBtn.innerText = 'Quiz Submitted';
+            
+            // Scroll to review
+            reviewContainer.scrollIntoView({ behavior: 'smooth' });
+        });
+
+        // Initialize
+        renderQuestion(0);
+    </script>
+</body>
+</html>

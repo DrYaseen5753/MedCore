@@ -1,0 +1,1190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MedCore · Block J Forensic Medicine Quiz</title>
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <!-- Google Fonts: Montserrat + Open Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        /* ---------- COLOR PALETTE ---------- 
+        Oxford Blue / Midnight Blue: #002147
+        Royal Blue: #1E5F8E
+        Bondi Blue / Robin Egg Blue: #0095B7
+        Slate Blue: #2C3E4F
+        Cloud Grey: #F5F7FA
+        Border Grey: #E5E9F0
+        */
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Open Sans', sans-serif;
+            color: #2C3E4F;
+            line-height: 1.6;
+            background-color: #F5F7FA;
+            padding: 20px;
+        }
+
+        .back-home {
+            background: #002147;
+            padding: 15px 30px;
+            margin-bottom: 20px;
+            border-radius: 50px;
+            max-width: 1200px;
+            margin: 0 auto 20px;
+        }
+
+        .back-home a {
+            color: white;
+            text-decoration: none;
+            font-size: 1.1rem;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 500;
+        }
+
+        .back-home i {
+            margin-right: 10px;
+            color: #0095B7;
+        }
+
+        .quiz-wrapper {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 32px;
+            box-shadow: 0 20px 40px -10px rgba(0, 33, 71, 0.15);
+            overflow: hidden;
+            border: 1px solid #E5E9F0;
+        }
+
+        .quiz-header {
+            background: #002147;
+            padding: 25px 30px;
+            color: white;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .logo {
+            font-size: 1.9rem;
+            font-weight: 700;
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        .logo .med {
+            color: white;
+        }
+
+        .logo .core {
+            color: #0095B7;
+        }
+
+        .badge {
+            background: #0095B7;
+            padding: 8px 20px;
+            border-radius: 40px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            font-family: 'Montserrat', sans-serif;
+            color: white;
+        }
+
+        .badge i {
+            margin-right: 6px;
+        }
+
+        .score-panel {
+            background: #F5F7FA;
+            padding: 15px 30px;
+            display: flex;
+            justify-content: space-between;
+            border-bottom: 2px solid #E5E9F0;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .score-display {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: #002147;
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        .score-display i {
+            color: #0095B7;
+            margin-right: 10px;
+        }
+
+        .progress-text {
+            background: white;
+            padding: 8px 20px;
+            border-radius: 40px;
+            font-weight: 600;
+            color: #2C3E4F;
+            border: 1px solid #E5E9F0;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.9rem;
+        }
+
+        .quiz-container {
+            padding: 30px;
+            max-height: 500px;
+            overflow-y: auto;
+        }
+
+        .question-box {
+            margin-bottom: 30px;
+            border-bottom: 1px dashed #E5E9F0;
+            padding-bottom: 25px;
+        }
+
+        .q-num {
+            background: #0095B7;
+            color: white;
+            padding: 5px 14px;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            display: inline-block;
+            margin-bottom: 15px;
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        .q-text {
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 20px;
+            color: #002147;
+            line-height: 1.5;
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        .options-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .option-item {
+            display: flex;
+            align-items: center;
+            background: #F5F7FA;
+            border: 2px solid #E5E9F0;
+            border-radius: 12px;
+            padding: 12px 20px;
+            cursor: pointer;
+            transition: all 0.15s ease;
+        }
+
+        .option-item:hover {
+            background: white;
+            border-color: #1E5F8E;
+        }
+
+        .option-item.selected {
+            background: white;
+            border-color: #0095B7;
+            box-shadow: 0 0 0 1px rgba(0, 149, 183, 0.2);
+        }
+
+        .option-prefix {
+            font-weight: 800;
+            background: white;
+            width: 32px;
+            height: 32px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            margin-right: 18px;
+            border: 2px solid #002147;
+            color: #002147;
+            font-size: 0.9rem;
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        .option-item.selected .option-prefix {
+            background: #002147;
+            color: white;
+            border-color: #002147;
+        }
+
+        .option-text {
+            font-size: 1rem;
+            font-weight: 500;
+            color: #2C3E4F;
+            font-family: 'Open Sans', sans-serif;
+        }
+
+        .nav-buttons {
+            display: flex;
+            justify-content: space-between;
+            padding: 0 30px 30px;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            background: white;
+            border: 2px solid #002147;
+            color: #002147;
+            font-weight: 600;
+            padding: 12px 30px;
+            border-radius: 8px;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            font-size: 0.95rem;
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        .btn:hover {
+            background: #002147;
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        .btn-primary {
+            background: #1E5F8E;
+            border-color: #1E5F8E;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #134674;
+            border-color: #134674;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(30, 95, 142, 0.2);
+        }
+
+        .btn:disabled {
+            opacity: 0.4;
+            pointer-events: none;
+        }
+
+        .review-section {
+            background: #F5F7FA;
+            border-radius: 20px;
+            padding: 30px;
+            margin: 0 30px 30px;
+            border: 2px solid #E5E9F0;
+            max-height: 500px;
+            overflow-y: auto;
+        }
+
+        .review-title {
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: #002147;
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        .review-title i {
+            color: #0095B7;
+        }
+
+        .review-item {
+            background: white;
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-left: 8px solid;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.02);
+            border: 1px solid #E5E9F0;
+            border-left-width: 8px;
+        }
+
+        .review-correct {
+            border-left-color: #1E5F8E;
+        }
+
+        .review-wrong {
+            border-left-color: #B0C4DE;
+        }
+
+        .review-question {
+            font-weight: 700;
+            font-size: 1rem;
+            margin-bottom: 10px;
+            color: #002147;
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        .review-meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px 30px;
+            margin: 10px 0;
+            font-size: 0.95rem;
+            color: #2C3E4F;
+        }
+
+        .review-answer {
+            font-weight: 600;
+            color: #002147;
+        }
+
+        .review-exp {
+            background: #F5F7FA;
+            padding: 15px;
+            border-radius: 10px;
+            margin-top: 12px;
+            font-style: italic;
+            border-left: 4px solid #0095B7;
+            font-size: 0.95rem;
+            color: #2C3E4F;
+        }
+
+        .hide {
+            display: none;
+        }
+
+        .score-final {
+            background: #002147;
+            color: white;
+            padding: 15px 30px;
+            border-radius: 8px;
+            font-size: 1.5rem;
+            display: inline-block;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+            margin-top: 20px;
+        }
+
+        @media (max-width: 600px) {
+            .quiz-container, .nav-buttons { padding: 20px; }
+            .review-section { margin: 0 20px 20px; }
+            .quiz-header { padding: 20px; }
+            .logo { font-size: 1.5rem; }
+        }
+    </style>
+</head>
+<body>
+    <div class="back-home">
+        <a href="index.html"><i class="fas fa-arrow-left"></i> Back to MedCore Home</a>
+    </div>
+
+    <div class="quiz-wrapper">
+        <div class="quiz-header">
+            <div class="logo"><span class="med">Med</span><span class="core">Core</span></div>
+            <div class="badge"><i class="fas fa-balance-scale"></i> Block J · Forensic Medicine (100 MCQs)</div>
+        </div>
+        <div class="score-panel">
+            <div class="score-display"><i class="fas fa-star"></i> <span id="scoreDisplay">0/100</span></div>
+            <div class="progress-text" id="progressText">Question 1 / 100</div>
+        </div>
+
+        <div class="quiz-container" id="quizContainer"></div>
+
+        <div class="nav-buttons">
+            <button class="btn" id="prevBtn"><i class="fas fa-arrow-left"></i> Previous</button>
+            <button class="btn btn-primary" id="submitBtn">Submit Quiz <i class="fas fa-clipboard-list"></i></button>
+            <button class="btn" id="nextBtn">Next <i class="fas fa-arrow-right"></i></button>
+        </div>
+        
+        <div id="reviewContainer" class="review-section hide"></div>
+    </div>
+
+    <script>
+        // ==================== 100 FORENSIC MEDICINE MCQs ====================
+        // Based on Block J syllabus: Neurotoxins, Cerebral Poisons, Somniferous Poisons, Inebriant Poisons,
+        // Sedatives & Hypnotics, Fuels & Agrochemicals, Hallucinogens, Drug Dependence, Insanity, 
+        // Forensic Psychiatry, Mental Health Act, Will, Civil & Criminal Responsibility, Deliriant Poisons,
+        // Head Injury, Vertebral & Spinal Injuries, Snake Bite Neurotoxins, Botulism, Peripheral Poisons
+        
+        const questions = [
+            // ===== CLASSIFICATION OF NEUROTOXINS (1-5) =====
+            {
+                q: "Which of the following is a cerebral poison?",
+                options: ["Morphine", "Strychnine", "Curare", "Snake venom", "Botulinum toxin"],
+                correct: 0,
+                explanation: "Cerebral poisons act on the brain: opium, alcohol, hypnotics, inebriants. Morphine is a somniferous cerebral poison."
+            },
+            {
+                q: "Strychnine is classified as which type of neurotoxin?",
+                options: ["Cerebral poison", "Spinal poison", "Peripheral poison", "Cardiac poison", "Vascular poison"],
+                correct: 1,
+                explanation: "Strychnine is a spinal poison that acts on the spinal cord, causing convulsions by blocking glycine receptors."
+            },
+            {
+                q: "Curare is an example of which type of neurotoxin?",
+                options: ["Cerebral poison", "Spinal poison", "Peripheral poison", "Inebriant poison", "Deliriant poison"],
+                correct: 2,
+                explanation: "Curare is a peripheral poison that acts at the neuromuscular junction, causing paralysis by blocking nicotinic ACh receptors."
+            },
+            {
+                q: "Which of the following is a deliriant poison?",
+                options: ["Morphine", "Alcohol", "Dhatura", "Strychnine", "Curare"],
+                correct: 2,
+                explanation: "Deliriant poisons cause delirium and include Dhatura, Cannabis indica, Hyoscyamus niger."
+            },
+            {
+                q: "Botulinum toxin is classified as which type of poison?",
+                options: ["Cerebral poison", "Spinal poison", "Peripheral poison", "Inebriant poison", "Somniferous poison"],
+                correct: 2,
+                explanation: "Botulinum toxin is a peripheral poison that blocks acetylcholine release at neuromuscular junctions, causing flaccid paralysis."
+            },
+            
+            // ===== SOMNIFEROUS POISONS: MORPHINE, OPIUM, HEROIN (6-15) =====
+            {
+                q: "A 25-year-old intravenous drug user is found dead with needle marks. Autopsy reveals pulmonary edema and constricted pupils. Most likely cause of death:",
+                options: ["Heroin overdose", "Cocaine toxicity", "Amphetamine overdose", "Alcohol poisoning", "Barbiturate overdose"],
+                correct: 0,
+                explanation: "Heroin overdose: triad of coma, respiratory depression, pinpoint pupils (miotic). Pulmonary edema common."
+            },
+            {
+                q: "Which of the following is characteristic of opium poisoning?",
+                options: ["Mydriasis", "Tachycardia", "Pinpoint pupils", "Hyperthermia", "Hypertension"],
+                correct: 2,
+                explanation: "Opium and morphine cause pinpoint pupils (miosis) due to stimulation of Edinger-Westphal nucleus."
+            },
+            {
+                q: "The specific antidote for morphine poisoning is:",
+                options: ["Flumazenil", "Naloxone", "Atropine", "Pralidoxime", "Activated charcoal"],
+                correct: 1,
+                explanation: "Naloxone is a competitive opioid antagonist that reverses respiratory depression and coma in opioid overdose."
+            },
+            {
+                q: "A newborn develops respiratory depression, hypotonia, and poor feeding. Mother has needle track marks. Most likely diagnosis:",
+                options: ["Neonatal sepsis", "Neonatal abstinence syndrome", "Birth asphyxia", "Hypoglycemia", "Meningitis"],
+                correct: 1,
+                explanation: "Neonatal abstinence syndrome from maternal opioid use: irritability, poor feeding, respiratory depression, tremors."
+            },
+            {
+                q: "Which of the following is NOT a feature of acute morphine poisoning?",
+                options: ["Coma", "Respiratory rate 6/min", "Pinpoint pupils", "Mydriasis", "Hypotension"],
+                correct: 3,
+                explanation: "Morphine causes miosis (pinpoint pupils), not mydriasis. Mydriasis occurs in hypoxia or mixed overdoses."
+            },
+            {
+                q: "The lethal dose of morphine in a non-tolerant adult is approximately:",
+                options: ["10 mg", "50 mg", "200 mg", "500 mg", "1000 mg"],
+                correct: 2,
+                explanation: "Lethal dose of morphine: 200-250 mg in non-tolerant adults; tolerance develops in chronic users."
+            },
+            {
+                q: "Chronic heroin use is associated with all EXCEPT:",
+                options: ["Constipation", "Weight loss", "Miosis", "Mydriasis", "Menstrual irregularities"],
+                correct: 3,
+                explanation: "Chronic opioid use causes miosis (not mydriasis), constipation, weight loss, endocrine dysfunction."
+            },
+            {
+                q: "Which of the following is a feature of opioid withdrawal?",
+                options: ["Miosis", "Bradycardia", "Yawning and lacrimation", "Constipation", "Respiratory depression"],
+                correct: 2,
+                explanation: "Opioid withdrawal: yawning, lacrimation, rhinorrhea, mydriasis, diarrhea, tachycardia, hypertension."
+            },
+            {
+                q: "Codeine is a prodrug converted to morphine by which enzyme?",
+                options: ["CYP2D6", "CYP3A4", "CYP2C9", "CYP2C19", "CYP1A2"],
+                correct: 0,
+                explanation: "Codeine is metabolized by CYP2D6 to morphine; poor metabolizers get no analgesia, ultra-rapid metabolizers risk toxicity."
+            },
+            {
+                q: "The time of onset of action of naloxone when given intravenously is:",
+                options: ["30 seconds", "2 minutes", "5 minutes", "10 minutes", "30 minutes"],
+                correct: 1,
+                explanation: "IV naloxone acts within 1-2 minutes; duration 20-90 minutes, shorter than many opioids, so repeat doses may be needed."
+            },
+            
+            // ===== INEBRIANT POISONS: ETHYL ALCOHOL, METHYL ALCOHOL (16-25) =====
+            {
+                q: "A 40-year-old chronic alcoholic presents with confusion, ataxia, and ophthalmoplegia. This is most likely:",
+                options: ["Delirium tremens", "Wernicke encephalopathy", "Korsakoff psychosis", "Alcohol withdrawal", "Methanol poisoning"],
+                correct: 1,
+                explanation: "Wernicke encephalopathy: triad of confusion, ataxia, ophthalmoplegia due to thiamine deficiency in alcoholics."
+            },
+            {
+                q: "A patient ingested an unknown liquid and presents with blurred vision, abdominal pain, and metabolic acidosis with increased anion gap. Most likely:",
+                options: ["Ethanol poisoning", "Methanol poisoning", "Isopropanol poisoning", "Ethylene glycol poisoning", "Acetaminophen overdose"],
+                correct: 1,
+                explanation: "Methanol poisoning: visual disturbances (optic neuropathy), abdominal pain, metabolic acidosis with high anion gap."
+            },
+            {
+                q: "The specific antidote for methanol poisoning is:",
+                options: ["Naloxone", "Flumazenil", "Fomepizole or ethanol", "N-acetylcysteine", "Sodium bicarbonate"],
+                correct: 2,
+                explanation: "Fomepizole (or ethanol) competitively inhibits alcohol dehydrogenase, preventing formation of toxic formic acid."
+            },
+            {
+                q: "The lethal blood alcohol concentration in a non-tolerant adult is approximately:",
+                options: ["50 mg/dL", "100 mg/dL", "200 mg/dL", "400 mg/dL", "800 mg/dL"],
+                correct: 4,
+                explanation: "Lethal BAC: 400-500 mg/dL (0.4-0.5%) in non-tolerant; tolerance may allow higher levels."
+            },
+            {
+                q: "Which of the following is a feature of alcohol withdrawal delirium (delirium tremens)?",
+                options: ["Miosis", "Bradycardia", "Visual hallucinations", "Hypotension", "Constipation"],
+                correct: 2,
+                explanation: "Delirium tremens: visual/tactile hallucinations, autonomic hyperactivity (tachycardia, hypertension), tremors, seizures."
+            },
+            {
+                q: "A patient presents with optic atrophy and blindness after consuming illicit liquor. Most likely cause:",
+                options: ["Ethanol", "Methanol", "Isopropanol", "Acetone", "Ethylene glycol"],
+                correct: 1,
+                explanation: "Methanol toxicity causes optic neuropathy and blindness due to formic acid accumulation."
+            },
+            {
+                q: "The treatment of methanol poisoning includes all EXCEPT:",
+                options: ["Fomepizole", "Hemodialysis", "Folate", "Thiamine", "Sodium bicarbonate"],
+                correct: 3,
+                explanation: "Thiamine is for Wernicke (ethanol-related), not specific for methanol. Treatment: fomepizole/ethanol, hemodialysis, folate, bicarbonate."
+            },
+            {
+                q: "Which laboratory finding is characteristic of methanol poisoning?",
+                options: ["Increased osmolal gap and increased anion gap", "Decreased osmolal gap", "Normal anion gap", "Hypokalemia", "Hyperglycemia"],
+                correct: 0,
+                explanation: "Methanol: early increased osmolal gap, late increased anion gap metabolic acidosis due to formic acid."
+            },
+            {
+                q: "A chronic alcoholic develops memory loss and confabulation. This is most likely:",
+                options: ["Wernicke encephalopathy", "Korsakoff psychosis", "Delirium tremens", "Alcohol hallucinosis", "Dementia"],
+                correct: 1,
+                explanation: "Korsakoff psychosis: irreversible memory loss, confabulation, due to thiamine deficiency; often follows Wernicke."
+            },
+            {
+                q: "Disulfiram causes aversive reaction with alcohol due to accumulation of:",
+                options: ["Acetaldehyde", "Acetic acid", "Formic acid", "Methanol", "Ethanol"],
+                correct: 0,
+                explanation: "Disulfiram inhibits aldehyde dehydrogenase → acetaldehyde accumulation → flushing, nausea, vomiting, hypotension."
+            },
+            
+            // ===== SEDATIVES & HYPNOTICS: CHLORAL HYDRATE, BARBITURATES (26-30) =====
+            {
+                q: "A patient found unconscious with hypothermia, hypotension, and respiratory depression. Bullous skin lesions (blisters) are present. Most likely poisoning:",
+                options: ["Opioid overdose", "Barbiturate overdose", "Alcohol intoxication", "TCA overdose", "Benzodiazepine overdose"],
+                correct: 1,
+                explanation: "Barbiturate overdose: coma, respiratory depression, hypothermia, hypotension, and characteristic bullous lesions (coma blisters)."
+            },
+            {
+                q: "Which of the following is TRUE about barbiturate withdrawal?",
+                options: ["Is less dangerous than alcohol withdrawal", "Can cause seizures and delirium", "Has no treatment", "Causes miosis", "Is always mild"],
+                correct: 1,
+                explanation: "Barbiturate withdrawal is severe: anxiety, tremors, seizures, delirium, can be fatal (similar to alcohol withdrawal)."
+            },
+            {
+                q: "Chloral hydrate overdose classically presents with:",
+                options: ["Pinpoint pupils", "Mydriasis", "'Mickey Finn' - coma, hypotension, arrhythmias", "Seizures", "Hyperthermia"],
+                correct: 2,
+                explanation: "Chloral hydrate ('knockout drops', 'Mickey Finn') causes coma, hypotension, cardiac arrhythmias, pungent odor."
+            },
+            {
+                q: "Which of the following is used to alkalinize urine to enhance barbiturate excretion?",
+                options: ["Ammonium chloride", "Sodium bicarbonate", "Vitamin C", "Acetazolamide", "Furosemide"],
+                correct: 1,
+                explanation: "Sodium bicarbonate alkalinizes urine, ionizes phenobarbital (weak acid), enhancing renal excretion."
+            },
+            {
+                q: "The most important measure in barbiturate overdose is:",
+                options: ["Forced diuresis", "Hemodialysis", "Respiratory support", "Activated charcoal", "Urine alkalinization"],
+                correct: 2,
+                explanation: "Airway management and respiratory support are most critical; supportive care is key."
+            },
+            
+            // ===== FUELS, AGROCHEMICAL POISONS, KEROSENE (31-35) =====
+            {
+                q: "A child accidentally ingests kerosene. Immediate management includes:",
+                options: ["Induce vomiting", "Gastric lavage", "Activated charcoal", "Avoid emesis, observe for aspiration", "Milk administration"],
+                correct: 3,
+                explanation: "Kerosene aspiration causes chemical pneumonitis; do NOT induce vomiting. Supportive care, observe for respiratory distress."
+            },
+            {
+                q: "Organophosphate poisoning causes which of the following?",
+                options: ["Miosis, bradycardia, salivation", "Mydriasis, tachycardia, dry skin", "Miosis, tachycardia, dry mouth", "Mydriasis, bradycardia, diarrhea", "Constipation, dry skin, mydriasis"],
+                correct: 0,
+                explanation: "Organophosphates inhibit acetylcholinesterase → cholinergic crisis: miosis, bradycardia, salivation, lacrimation, urination, defecation, GI upset."
+            },
+            {
+                q: "The specific antidote for organophosphate poisoning is:",
+                options: ["Naloxone", "Flumazenil", "Atropine and pralidoxime", "N-acetylcysteine", "Fomepizole"],
+                correct: 2,
+                explanation: "Atropine (muscarinic antagonist) and pralidoxime (reactivates acetylcholinesterase) are specific antidotes."
+            },
+            {
+                q: "Kerosene poisoning primarily affects which organ system?",
+                options: ["Cardiovascular", "Respiratory (aspiration pneumonitis)", "Central nervous system", "Hepatic", "Renal"],
+                correct: 1,
+                explanation: "Main complication of kerosene ingestion is aspiration pneumonitis; CNS depression also occurs."
+            },
+            {
+                q: "Aluminum phosphide (rice tablet) poisoning is characterized by:",
+                options: ["Miosis and bradycardia", "Refractory hypotension and metabolic acidosis", "Hepatotoxicity", "Nephrotoxicity", "Optic neuropathy"],
+                correct: 1,
+                explanation: "Aluminum phosphide releases phosphine gas → severe refractory hypotension, metabolic acidosis, cardiomyopathy, high mortality."
+            },
+            
+            // ===== HALLUCINOGENS: LSD, STIMULANTS: AMPHETAMINES (36-40) =====
+            {
+                q: "A 20-year-old presents with tachycardia, hypertension, dilated pupils, and hallucinations. He reports taking 'acid'. Most likely drug:",
+                options: ["Amphetamine", "LSD", "Cocaine", "MDMA", "PCP"],
+                correct: 1,
+                explanation: "LSD (lysergic acid diethylamide) causes hallucinations, synesthesias, dilated pupils, tachycardia, hypertension."
+            },
+            {
+                q: "Amphetamine toxicity presents with all EXCEPT:",
+                options: ["Mydriasis", "Tachycardia", "Hypertension", "Miosis", "Hyperthermia"],
+                correct: 3,
+                explanation: "Amphetamines cause mydriasis (dilated pupils), not miosis. They are sympathomimetics."
+            },
+            {
+                q: "Which of the following is a feature of LSD flashback?",
+                options: ["Re-experiencing hallucinogenic effects days to months later", "Permanent psychosis", "Seizures", "Respiratory depression", "Miosis"],
+                correct: 0,
+                explanation: "LSD flashbacks: recurrence of perceptual disturbances days to months after use, without re-ingestion."
+            },
+            {
+                q: "Treatment of amphetamine toxicity includes:",
+                options: ["Benzodiazepines for agitation and seizures", "Beta-blockers as first-line", "Naloxone", "Flumazenil", "Activated charcoal only"],
+                correct: 0,
+                explanation: "Benzodiazepines are first-line for agitation, seizures, and hypertension in stimulant toxicity."
+            },
+            {
+                q: "MDMA (Ecstasy) toxicity can cause life-threatening:",
+                options: ["Hyperthermia and hyponatremia", "Respiratory depression", "Miosis", "Bradycardia", "Constipation"],
+                correct: 0,
+                explanation: "MDMA causes serotonin syndrome: hyperthermia, hyponatremia (SIADH), hypertension, arrhythmias."
+            },
+            
+            // ===== DRUG DEPENDENCE (41-45) =====
+            {
+                q: "Which of the following is characteristic of physical dependence?",
+                options: ["Cravings only", "Withdrawal syndrome on cessation", "Tolerance always present", "Psychological need", "Compulsive use"],
+                correct: 1,
+                explanation: "Physical dependence: physiological adaptation causing withdrawal syndrome when drug stopped; tolerance may or may not be present."
+            },
+            {
+                q: "The most severe withdrawal syndrome with life-threatening potential is from:",
+                options: ["Opioids", "Alcohol and benzodiazepines", "Cocaine", "Cannabis", "Nicotine"],
+                correct: 1,
+                explanation: "Alcohol and benzodiazepine withdrawal can cause seizures and delirium tremens, which can be fatal."
+            },
+            {
+                q: "Opioid withdrawal is characterized by all EXCEPT:",
+                options: ["Diarrhea", "Yawning", "Mydriasis", "Miosis", "Rhinorrhea"],
+                correct: 3,
+                explanation: "Opioid withdrawal causes mydriasis (dilated pupils), not miosis. Miosis occurs during intoxication."
+            },
+            {
+                q: "Methadone is used in opioid maintenance therapy because it:",
+                options: ["Has long half-life and oral efficacy", "Is more euphorigenic than heroin", "Causes less dependence", "Is shorter acting", "Has no withdrawal"],
+                correct: 0,
+                explanation: "Methadone: long half-life (24-36 hrs), oral efficacy, prevents withdrawal and cravings without euphoria."
+            },
+            {
+                q: "Which medication is used for alcohol dependence to reduce cravings?",
+                options: ["Disulfiram", "Naltrexone", "Acamprosate", "Both B and C", "All of the above"],
+                correct: 3,
+                explanation: "Naltrexone (opioid antagonist) and acamprosate (glutamate modulator) reduce cravings; disulfiram causes aversive reaction."
+            },
+            
+            // ===== INSANITY AND CRIMINAL RESPONSIBILITY (46-55) =====
+            {
+                q: "According to the M'Naghten rule, a person is insane if they:",
+                options: ["Had an irresistible impulse", "Did not know the nature of the act or that it was wrong", "Had a personality disorder", "Was under stress", "Had substance abuse"],
+                correct: 1,
+                explanation: "M'Naghten rule: defendant is insane if, due to mental disease, they didn't know the nature/quality of the act or that it was wrong."
+            },
+            {
+                q: "The Durham rule states that an accused is not criminally responsible if:",
+                options: ["They had an irresistible impulse", "They didn't know right from wrong", "The unlawful act was the product of mental disease", "They were intoxicated", "They had low IQ"],
+                correct: 2,
+                explanation: "Durham rule (product test): accused not responsible if unlawful act was product of mental disease or defect."
+            },
+            {
+                q: "The irresistible impulse test refers to:",
+                options: ["Inability to control one's actions due to mental disease", "Not knowing right from wrong", "Product of mental illness", "Temporary insanity", "Substance-induced psychosis"],
+                correct: 0,
+                explanation: "Irresistible impulse test: defendant lacked capacity to control actions due to mental disease, even if they knew it was wrong."
+            },
+            {
+                q: "A person with schizophrenia commits a crime during a psychotic episode. Under M'Naghten rule, they are:",
+                options: ["Always responsible", "Not responsible if they didn't know act was wrong", "Responsible if they had an irresistible impulse", "Always not responsible", "Responsible only for minor crimes"],
+                correct: 1,
+                explanation: "If psychosis prevented them from knowing the nature or wrongfulness of the act, they may be found not guilty by reason of insanity."
+            },
+            {
+                q: "Testamentary capacity refers to the capacity to:",
+                options: ["Stand trial", "Make a valid will", "Enter a contract", "Consent to medical treatment", "Marry"],
+                correct: 1,
+                explanation: "Testamentary capacity: mental capacity to make a valid will (understand nature of will, property, and beneficiaries)."
+            },
+            {
+                q: "For a will to be valid, the testator must have all EXCEPT:",
+                options: ["Knowledge of nature of will", "Knowledge of extent of property", "Knowledge of beneficiaries", "Freedom from delusions affecting disposition", "Sound physical health"],
+                correct: 4,
+                explanation: "Physical health not required; must have sound mind (testamentary capacity) and be free from undue influence."
+            },
+            {
+                q: "A person with delusions that his son is trying to kill him disinherits the son. The will may be invalid because:",
+                options: ["Lack of testamentary capacity", "Delusions affected the disposition", "Undue influence", "Fraud", "Improper execution"],
+                correct: 1,
+                explanation: "If delusions directly affect the disposition (e.g., disinheriting due to paranoid delusion), will may be invalid."
+            },
+            {
+                q: "Civil responsibility of mentally ill patients refers to:",
+                options: ["Criminal liability", "Contractual capacity, marriage, divorce", "Testamentary capacity only", "Insanity defense", "None"],
+                correct: 1,
+                explanation: "Civil responsibility: capacity to enter contracts, marry, divorce, manage property; may be impaired in mental illness."
+            },
+            {
+                q: "A patient with bipolar disorder in a manic phase marries impulsively. The marriage may be voidable if:",
+                options: ["They had mania at the time", "They were not taking medication", "Family disapproves", "They have a history of mental illness", "They were not of sound mind at the time"],
+                correct: 4,
+                explanation: "Marriage requires sound mind; if manic episode impaired judgment/capacity, marriage may be voidable."
+            },
+            {
+                q: "The McNaughton rules apply to which legal context?",
+                options: ["Civil commitment", "Testamentary capacity", "Criminal responsibility", "Contractual capacity", "Guardianship"],
+                correct: 2,
+                explanation: "M'Naghten rules are used to determine criminal responsibility/insanity defense in criminal trials."
+            },
+            
+            // ===== FORENSIC PSYCHIATRY (56-60) =====
+            {
+                q: "Which of the following is a definition of insanity in forensic psychiatry?",
+                options: ["Any mental illness", "Psychosis only", "Mental disorder affecting legal responsibility/capacity", "Personality disorder", "Mental retardation"],
+                correct: 2,
+                explanation: "Insanity is a legal term: mental disorder that affects criminal responsibility or civil capacity, not a psychiatric diagnosis."
+            },
+            {
+                q: "Diminished responsibility (diminished capacity) means:",
+                options: ["Not guilty by reason of insanity", "Guilty of lesser charge due to mental abnormality", "Incompetent to stand trial", "Civil commitment", "Insanity defense"],
+                correct: 1,
+                explanation: "Diminished responsibility: mental abnormality reduces culpability, may reduce charge from murder to manslaughter."
+            },
+            {
+                q: "Fitness to stand trial requires the defendant to understand all EXCEPT:",
+                options: ["Nature of charges", "Court proceedings", "Ability to assist counsel", "Likely outcome of trial", "Legal technicalities"],
+                correct: 4,
+                explanation: "Fitness: understand charges, proceedings, can assist attorney; need not understand all legal technicalities."
+            },
+            {
+                q: "A person found not guilty by reason of insanity is typically:",
+                options: ["Released immediately", "Committed to psychiatric hospital", "Given outpatient treatment", "Sentenced to prison", "Fined"],
+                correct: 1,
+                explanation: "NGRI usually results in involuntary commitment to psychiatric hospital for treatment."
+            },
+            {
+                q: "Automatism in forensic psychiatry refers to:",
+                options: ["Automatic obedience", "Involuntary behavior without conscious control", "Stereotyped movements", "Catatonia", "Tics"],
+                correct: 1,
+                explanation: "Automatism: involuntary, unconscious behavior (e.g., during sleep, seizure, concussion); may negate criminal intent."
+            },
+            
+            // ===== MENTAL HEALTH ACT (61-65) =====
+            {
+                q: "Under the Mental Health Act, involuntary admission requires that the person:",
+                options: ["Has any mental illness", "Is dangerous to self or others due to mental illness", "Requests admission", "Has no family support", "Is homeless"],
+                correct: 1,
+                explanation: "Involuntary admission requires mental illness and risk of harm to self or others, or grave disability."
+            },
+            {
+                q: "The maximum duration of emergency involuntary admission without court order is typically:",
+                options: ["24 hours", "48-72 hours", "7 days", "14 days", "30 days"],
+                correct: 1,
+                explanation: "Emergency detention usually 48-72 hours for evaluation; longer requires court order."
+            },
+            {
+                q: "Rights of mentally ill patients include all EXCEPT:",
+                options: ["Right to treatment", "Right to refuse treatment in some cases", "Right to vote if competent", "Right to be released if not dangerous", "Right to demand any medication"],
+                correct: 4,
+                explanation: "Patients have right to treatment, but not to demand specific medications; treatment must be medically appropriate."
+            },
+            {
+                q: "Guardianship for a mentally ill person may be appointed if:",
+                options: ["They have any mental illness", "They are incompetent to manage affairs", "Family requests it", "They are hospitalized", "They are dangerous"],
+                correct: 1,
+                explanation: "Guardianship requires determination of incompetence to manage personal or financial affairs due to mental disability."
+            },
+            {
+                q: "The purpose of the Mental Health Act is primarily to:",
+                options: ["Punish mentally ill offenders", "Protect rights and provide treatment", "Save hospital costs", "Reduce crime", "Increase psychiatric beds"],
+                correct: 1,
+                explanation: "Mental Health Acts balance protection of rights with provision of treatment and protection of public."
+            },
+            
+            // ===== WILL (66-70) =====
+            {
+                q: "For a will to be valid, it must be signed by the testator in the presence of:",
+                options: ["One witness", "Two witnesses both present at the same time", "A lawyer", "A doctor", "A notary"],
+                correct: 1,
+                explanation: "Valid will: testator signs in presence of two witnesses who both attest and sign in presence of testator."
+            },
+            {
+                q: "A will made by a person with paranoid schizophrenia during a lucid interval is:",
+                options: ["Always invalid", "Valid if testamentary capacity present", "Valid only if approved by court", "Invalid regardless", "Requires psychiatric evaluation"],
+                correct: 1,
+                explanation: "If made during lucid interval with testamentary capacity (understanding nature, property, beneficiaries), will can be valid."
+            },
+            {
+                q: "Undue influence in making a will means:",
+                options: ["Persuasion", "Coercion destroying free will", "Advice", "Request", "Suggestion"],
+                correct: 1,
+                explanation: "Undue influence: coercion, fraud, or manipulation that overcomes testator's free will, making will invalid."
+            },
+            {
+                q: "A will is revoked by all EXCEPT:",
+                options: ["Marriage (in some jurisdictions)", "Destruction with intent to revoke", "Making a new will", "Divorce (affects gifts to former spouse)", "Mental illness after making will"],
+                correct: 4,
+                explanation: "Subsequent mental illness does not revoke a valid will; revocation requires specific acts (new will, destruction, etc.)."
+            },
+            {
+                q: "Codicil refers to:",
+                options: ["Invalid will", "Copy of will", "Amendment to existing will", "Witness statement", "Probate document"],
+                correct: 2,
+                explanation: "Codicil is a supplement modifying an existing will, executed with same formalities."
+            },
+            
+            // ===== DELIRIANT POISONS: DHATURA, HYOSCYAMUS, CANNABIS (71-75) =====
+            {
+                q: "A patient presents with hot, dry skin, dilated pupils, delirium, and urinary retention. Empty packet of 'angel's trumpet' found nearby. Most likely poisoning:",
+                options: ["Opioid", "Anticholinergic (Dhatura)", "Organophosphate", "Amphetamine", "LSD"],
+                correct: 1,
+                explanation: "Dhatura (stramonium) contains anticholinergic alkaloids (atropine, scopolamine) → 'hot as hare, blind as bat, dry as bone, red as beet, mad as hatter'."
+            },
+            {
+                q: "Cannabis indica (bhang, ganja, charas) produces which effect?",
+                options: ["Miosis and bradycardia", "Tachycardia and conjunctival congestion", "Mydriasis and dry skin", "Hypotension and miosis", "Bradycardia and dry mouth"],
+                correct: 1,
+                explanation: "Cannabis: tachycardia, conjunctival congestion (red eyes), dry mouth, increased appetite, euphoria."
+            },
+            {
+                q: "The antidote for Dhatura poisoning is:",
+                options: ["Naloxone", "Atropine", "Physostigmine", "Pralidoxime", "Flumazenil"],
+                correct: 2,
+                explanation: "Physostigmine (cholinesterase inhibitor) reverses anticholinergic delirium (use cautiously, may cause seizures)."
+            },
+            {
+                q: "Hyoscyamus niger (henbane) poisoning is similar to:",
+                options: ["Opioid poisoning", "Dhatura poisoning", "Alcohol intoxication", "Barbiturate overdose", "Cocaine toxicity"],
+                correct: 1,
+                explanation: "Hyoscyamus contains anticholinergic alkaloids, produces same anticholinergic syndrome as Dhatura."
+            },
+            {
+                q: "Chronic cannabis use is associated with:",
+                options: ["Respiratory depression", "Amotivational syndrome", "Miosis", "Constipation", "Tolerance to tachycardia"],
+                correct: 1,
+                explanation: "Amotivational syndrome: apathy, lack of goal-directed activity associated with chronic heavy cannabis use."
+            },
+            
+            // ===== HEAD INJURY (76-80) =====
+            {
+                q: "A patient after a road accident has lucid interval followed by rapid neurological deterioration. Most likely:",
+                options: ["Subdural hematoma", "Epidural hematoma", "Cerebral contusion", "Diffuse axonal injury", "Skull fracture"],
+                correct: 1,
+                explanation: "Epidural hematoma (often middle meningeal artery tear) classic lucid interval then deterioration."
+            },
+            {
+                q: "Battle sign (mastoid ecchymosis) indicates:",
+                options: ["Frontal bone fracture", "Basilar skull fracture (posterior fossa)", "Temporal bone fracture", "Orbital fracture", "Maxillary fracture"],
+                correct: 1,
+                explanation: "Battle sign: bruising over mastoid process, indicates basilar skull fracture (posterior fossa)."
+            },
+            {
+                q: "Raccoon eyes (periorbital ecchymosis) is a sign of:",
+                options: ["Orbital fracture", "Basilar skull fracture (anterior fossa)", "Subgaleal hematoma", "Epidural hematoma", "Subdural hematoma"],
+                correct: 1,
+                explanation: "Raccoon eyes: periorbital bruising, indicates anterior cranial fossa basilar skull fracture."
+            },
+            {
+                q: "CSF rhinorrhea indicates:",
+                options: ["Nasal fracture", "Dural tear with skull base fracture", "Sinusitis", "Allergic rhinitis", "Increased ICP"],
+                correct: 1,
+                explanation: "CSF leak from nose indicates fracture of cribriform plate or anterior skull base with dural tear."
+            },
+            {
+                q: "Which type of intracranial hemorrhage is most commonly associated with anticoagulant use in elderly?",
+                options: ["Epidural hematoma", "Acute subdural hematoma", "Chronic subdural hematoma", "Subarachnoid hemorrhage", "Intracerebral hemorrhage"],
+                correct: 2,
+                explanation: "Chronic subdural hematoma common in elderly, alcoholics, anticoagulant use; often minor trauma."
+            },
+            
+            // ===== VERTEBRAL AND SPINAL INJURIES (81-85) =====
+            {
+                q: "A patient with cervical spine injury presents with quadriplegia and areflexia initially. This is called:",
+                options: ["Spastic paralysis", "Spinal shock", "Decerebrate rigidity", "Decorticate rigidity", "Neurogenic shock"],
+                correct: 1,
+                explanation: "Spinal shock: temporary loss of all reflexes and tone below injury level immediately after spinal cord injury."
+            },
+            {
+                q: "Which cervical spine injury is associated with anterior cord syndrome?",
+                options: ["Loss of motor and pain/temperature, preserved proprioception", "Loss of proprioception, preserved motor", "Loss of all modalities", "Ipsilateral motor loss, contralateral pain loss", "Saddle anesthesia"],
+                correct: 0,
+                explanation: "Anterior cord syndrome (anterior spinal artery): loss of motor and spinothalamic (pain/temp), preserved dorsal columns (proprioception)."
+            },
+            {
+                q: "Central cord syndrome typically occurs in elderly with hyperextension injury and affects:",
+                options: ["Legs more than arms", "Arms more than legs", "One side only", "Sensory only", "Motor only"],
+                correct: 1,
+                explanation: "Central cord syndrome: affects central part of cord → upper extremities more affected than lower (arm > leg weakness)."
+            },
+            {
+                q: "Brown-Séquard syndrome (hemisection) results in:",
+                options: ["Ipsilateral motor loss, contralateral pain/temp loss", "Contralateral motor loss, ipsilateral pain loss", "Bilateral motor loss", "Bilateral sensory loss", "Saddle anesthesia"],
+                correct: 0,
+                explanation: "Brown-Séquard: ipsilateral UMN weakness (corticospinal) and proprioception loss (dorsal columns); contralateral pain/temp loss (spinothalamic)."
+            },
+            {
+                q: "Sacral sparing in spinal cord injury indicates:",
+                options: ["Complete injury", "Incomplete injury with preserved sacral fibers", "Cauda equina syndrome", "Conus medullaris syndrome", "Central cord syndrome"],
+                correct: 1,
+                explanation: "Sacral sparing: preserved sensation in perianal area indicates incomplete spinal cord injury (sacral fibers located peripherally)."
+            },
+            
+            // ===== SNAKE BITE NEUROTOXINS (86-92) =====
+            {
+                q: "A patient bitten by a snake presents with ptosis, diplopia, dysphagia, and descending paralysis. Most likely:",
+                options: ["Viper bite (hemotoxic)", "Elapid bite (neurotoxic)", "Sea snake bite", "Non-venomous bite", "Dry bite"],
+                correct: 1,
+                explanation: "Elapid snakes (cobra, krait) cause neurotoxic paralysis: ptosis, ophthalmoplegia, dysphagia, respiratory failure."
+            },
+            {
+                q: "The specific treatment for neurotoxic snake envenomation is:",
+                options: ["Antibiotics", "Tetanus toxoid", "Polyvalent antivenom", "Neostigmine", "Atropine"],
+                correct: 2,
+                explanation: "Polyvalent antivenom is specific; neostigmine may help with neurotoxicity in some elapid bites."
+            },
+            {
+                q: "Krait bite typically causes:",
+                options: ["Local swelling and bleeding", "Severe pain at bite site", "Minimal local reaction, predominant neurotoxicity", "Hematuria", "Vomiting immediately"],
+                correct: 2,
+                explanation: "Krait (elapid) bites often have minimal local signs but severe neurotoxicity, often occurring during sleep."
+            },
+            {
+                q: "The '20-minute whole blood clotting test' is used to detect:",
+                options: ["Neurotoxicity", "Hemotoxicity (coagulopathy)", "Cardiotoxicity", "Myotoxicity", "Nephrotoxicity"],
+                correct: 1,
+                explanation: "20WBCT: if blood does not clot or clots break down, indicates coagulopathy from hemotoxic venom (viper)."
+            },
+            {
+                q: "First aid for snake bite includes all EXCEPT:",
+                options: ["Immobilization of limb", "Pressure immobilization bandage (for neurotoxic)", "Tight tourniquet", "Reassurance", "Rapid transport to hospital"],
+                correct: 2,
+                explanation: "Tight tourniquets are harmful; pressure immobilization (for neurotoxic bites) and limb immobilization are recommended."
+            },
+            {
+                q: "Cobra venom contains neurotoxins that act by:",
+                options: ["Blocking sodium channels", "Blocking acetylcholine receptors at NMJ", "Inhibiting acetylcholinesterase", "Blocking voltage-gated calcium channels", "Enhancing GABA"],
+                correct: 1,
+                explanation: "Cobra neurotoxins (α-neurotoxins) are postsynaptic, competitively block nicotinic ACh receptors at NMJ."
+            },
+            {
+                q: "Sea snake venom causes:",
+                options: ["Neurotoxicity and myotoxicity", "Hemotoxicity only", "Cardiotoxicity only", "Nephrotoxicity", "Local necrosis"],
+                correct: 0,
+                explanation: "Sea snake venom has neurotoxins and myotoxins → paralysis and rhabdomyolysis."
+            },
+            
+            // ===== BOTULISM (93-96) =====
+            {
+                q: "A patient presents with descending flaccid paralysis, diplopia, dysphagia, and dilated pupils after eating home-canned food. Most likely:",
+                options: ["Guillain-Barré syndrome", "Myasthenia gravis", "Botulism", "Organophosphate poisoning", "Snake bite"],
+                correct: 2,
+                explanation: "Botulism: descending paralysis, cranial nerve palsies (diplopia, dysphagia), dilated pupils, anticholinergic signs."
+            },
+            {
+                q: "Botulinum toxin acts by:",
+                options: ["Blocking ACh release at presynaptic nerve terminals", "Blocking ACh receptors", "Inhibiting acetylcholinesterase", "Enhancing GABA", "Blocking sodium channels"],
+                correct: 0,
+                explanation: "Botulinum toxin cleaves SNARE proteins, preventing acetylcholine vesicle release at neuromuscular junction."
+            },
+            {
+                q: "The treatment of botulism includes:",
+                options: ["Antibiotics", "Antitoxin (equine) and supportive care", "Pyridostigmine", "Naloxone", "Flumazenil"],
+                correct: 1,
+                explanation: "Botulism antitoxin neutralizes circulating toxin; supportive care with mechanical ventilation often needed."
+            },
+            {
+                q: "Infant botulism is associated with:",
+                options: ["Honey consumption", "Home-canned food", "Soil exposure", "All of the above", "None"],
+                correct: 3,
+                explanation: "Infant botulism from ingestion of Clostridium botulinum spores (honey, soil); causes floppy baby syndrome."
+            },
+            
+            // ===== PERIPHERAL POISONS (97-100) =====
+            {
+                q: "Curare poisoning causes paralysis by:",
+                options: ["Depolarizing blockade", "Competitive blockade at NMJ", "Presynaptic inhibition", "Central nervous system depression", "Spinal cord inhibition"],
+                correct: 1,
+                explanation: "Curare is a competitive antagonist at nicotinic ACh receptors, causing flaccid paralysis."
+            },
+            {
+                q: "Conium maculatum (hemlock) poisoning causes:",
+                options: ["Seizures", "Ascending paralysis", "Miosis", "Tachycardia", "Hallucinations"],
+                correct: 1,
+                explanation: "Hemlock contains coniine, causes ascending paralysis similar to curare (Socrates' death)."
+            },
+            {
+                q: "Tick paralysis is caused by:",
+                options: ["Tick saliva neurotoxin", "Rickettsial infection", "Lyme disease", "Babesiosis", "Ehrlichiosis"],
+                correct: 0,
+                explanation: "Tick paralysis: neurotoxin in tick saliva causes ascending flaccid paralysis; removal of tick leads to recovery."
+            },
+            {
+                q: "Puffer fish (tetrodotoxin) poisoning causes:",
+                options: ["Descending paralysis and paresthesias", "Cholinergic crisis", "Hemorrhage", "Seizures", "Hallucinations"],
+                correct: 0,
+                explanation: "Tetrodotoxin blocks sodium channels → paresthesias, ascending/descending paralysis, respiratory failure."
+            }
+        ];
+
+        const totalQ = 100;
+        
+        // State variables
+        let currentIndex = 0;
+        let userAnswers = new Array(totalQ).fill(null);
+        let quizSubmitted = false;
+
+        // DOM elements
+        const quizContainer = document.getElementById('quizContainer');
+        const prevBtn = document.getElementById('prevBtn');
+        const nextBtn = document.getElementById('nextBtn');
+        const submitBtn = document.getElementById('submitBtn');
+        const reviewContainer = document.getElementById('reviewContainer');
+        const scoreSpan = document.getElementById('scoreDisplay');
+        const progressSpan = document.getElementById('progressText');
+
+        function renderQuestion(index) {
+            if (quizSubmitted) return;
+            const q = questions[index];
+            const selected = userAnswers[index];
+            
+            let html = `<div class="question-box">
+                <span class="q-num">Q${index+1} / ${totalQ}</span>
+                <div class="q-text">${q.q}</div>
+                <div class="options-grid">`;
+
+            q.options.forEach((opt, optIdx) => {
+                const selectedClass = (selected === optIdx) ? 'selected' : '';
+                html += `<div class="option-item ${selectedClass}" data-qidx="${index}" data-oidx="${optIdx}">
+                    <span class="option-prefix">${String.fromCharCode(65+optIdx)}</span>
+                    <span class="option-text">${opt}</span>
+                </div>`;
+            });
+            
+            html += `</div></div>`;
+            quizContainer.innerHTML = html;
+
+            // Add click listeners
+            document.querySelectorAll('.option-item').forEach(el => {
+                el.addEventListener('click', function() {
+                    if (quizSubmitted) return;
+                    const qidx = parseInt(this.dataset.qidx);
+                    const oidx = parseInt(this.dataset.oidx);
+                    
+                    // Remove selected from siblings
+                    this.parentNode.querySelectorAll('.option-item').forEach(opt => {
+                        opt.classList.remove('selected');
+                    });
+                    
+                    this.classList.add('selected');
+                    userAnswers[qidx] = oidx;
+                    updateScore();
+                });
+            });
+
+            progressSpan.innerText = `Question ${index+1} / ${totalQ}`;
+            updateScore();
+            updateNavButtons();
+        }
+
+        function updateScore() {
+            const answered = userAnswers.filter(a => a !== null).length;
+            scoreSpan.innerText = `${answered}/${totalQ}`;
+        }
+
+        function updateNavButtons() {
+            prevBtn.disabled = currentIndex === 0;
+            nextBtn.disabled = currentIndex === totalQ - 1;
+        }
+
+        prevBtn.addEventListener('click', () => {
+            if (currentIndex > 0 && !quizSubmitted) {
+                currentIndex--;
+                renderQuestion(currentIndex);
+            }
+        });
+
+        nextBtn.addEventListener('click', () => {
+            if (currentIndex < totalQ - 1 && !quizSubmitted) {
+                currentIndex++;
+                renderQuestion(currentIndex);
+            }
+        });
+
+        submitBtn.addEventListener('click', () => {
+            if (quizSubmitted) return;
+            
+            // Calculate score
+            let correctCount = 0;
+            for (let i = 0; i < totalQ; i++) {
+                if (userAnswers[i] !== null && userAnswers[i] === questions[i].correct) {
+                    correctCount++;
+                }
+            }
+            
+            quizSubmitted = true;
+            
+            // Disable option clicks
+            document.querySelectorAll('.option-item').forEach(el => {
+                el.style.pointerEvents = 'none';
+            });
+            
+            // Build review HTML
+            let reviewHtml = `<div class="review-title">
+                <i class="fas fa-check-circle"></i> 
+                Your Score: ${correctCount}/${totalQ}
+            </div>`;
+            
+            for (let i = 0; i < totalQ; i++) {
+                const q = questions[i];
+                const userChoice = userAnswers[i];
+                const isCorrect = (userChoice === q.correct);
+                const statusClass = isCorrect ? 'review-correct' : 'review-wrong';
+                const correctLetter = String.fromCharCode(65 + q.correct);
+                const userLetter = userChoice !== null ? String.fromCharCode(65 + userChoice) : 'Not answered';
+                
+                reviewHtml += `<div class="review-item ${statusClass}">
+                    <div class="review-question">Q${i+1}: ${q.q.substring(0, 80)}...</div>
+                    <div class="review-meta">
+                        <span><span class="review-answer">Your answer:</span> ${userLetter}</span>
+                        <span><span class="review-answer">Correct:</span> ${correctLetter}</span>
+                    </div>
+                    <div class="review-exp">${q.explanation}</div>
+                </div>`;
+            }
+            
+            reviewHtml += `<div style="text-align:center;"><span class="score-final">${correctCount}/${totalQ}</span></div>`;
+            reviewContainer.innerHTML = reviewHtml;
+            reviewContainer.classList.remove('hide');
+            
+            submitBtn.disabled = true;
+            submitBtn.innerText = 'Quiz Submitted';
+            
+            // Scroll to review
+            reviewContainer.scrollIntoView({ behavior: 'smooth' });
+        });
+
+        // Initialize
+        renderQuestion(0);
+    </script>
+</body>
+</html>

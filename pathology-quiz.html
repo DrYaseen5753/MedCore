@@ -1,0 +1,1152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MedCore · Block J Pathology & Microbiology Quiz</title>
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <!-- Google Fonts: Montserrat + Open Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        /* ---------- COLOR PALETTE ---------- 
+        Oxford Blue / Midnight Blue: #002147
+        Royal Blue: #1E5F8E
+        Bondi Blue / Robin Egg Blue: #0095B7
+        Slate Blue: #2C3E4F
+        Cloud Grey: #F5F7FA
+        Border Grey: #E5E9F0
+        */
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Open Sans', sans-serif;
+            color: #2C3E4F;
+            line-height: 1.6;
+            background-color: #F5F7FA;
+            padding: 20px;
+        }
+
+        .back-home {
+            background: #002147;
+            padding: 15px 30px;
+            margin-bottom: 20px;
+            border-radius: 50px;
+            max-width: 1200px;
+            margin: 0 auto 20px;
+        }
+
+        .back-home a {
+            color: white;
+            text-decoration: none;
+            font-size: 1.1rem;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 500;
+        }
+
+        .back-home i {
+            margin-right: 10px;
+            color: #0095B7;
+        }
+
+        .quiz-wrapper {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 32px;
+            box-shadow: 0 20px 40px -10px rgba(0, 33, 71, 0.15);
+            overflow: hidden;
+            border: 1px solid #E5E9F0;
+        }
+
+        .quiz-header {
+            background: #002147;
+            padding: 25px 30px;
+            color: white;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .logo {
+            font-size: 1.9rem;
+            font-weight: 700;
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        .logo .med {
+            color: white;
+        }
+
+        .logo .core {
+            color: #0095B7;
+        }
+
+        .badge {
+            background: #0095B7;
+            padding: 8px 20px;
+            border-radius: 40px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            font-family: 'Montserrat', sans-serif;
+            color: white;
+        }
+
+        .badge i {
+            margin-right: 6px;
+        }
+
+        .score-panel {
+            background: #F5F7FA;
+            padding: 15px 30px;
+            display: flex;
+            justify-content: space-between;
+            border-bottom: 2px solid #E5E9F0;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .score-display {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: #002147;
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        .score-display i {
+            color: #0095B7;
+            margin-right: 10px;
+        }
+
+        .progress-text {
+            background: white;
+            padding: 8px 20px;
+            border-radius: 40px;
+            font-weight: 600;
+            color: #2C3E4F;
+            border: 1px solid #E5E9F0;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.9rem;
+        }
+
+        .quiz-container {
+            padding: 30px;
+            max-height: 500px;
+            overflow-y: auto;
+        }
+
+        .question-box {
+            margin-bottom: 30px;
+            border-bottom: 1px dashed #E5E9F0;
+            padding-bottom: 25px;
+        }
+
+        .q-num {
+            background: #0095B7;
+            color: white;
+            padding: 5px 14px;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            display: inline-block;
+            margin-bottom: 15px;
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        .q-text {
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 20px;
+            color: #002147;
+            line-height: 1.5;
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        .options-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .option-item {
+            display: flex;
+            align-items: center;
+            background: #F5F7FA;
+            border: 2px solid #E5E9F0;
+            border-radius: 12px;
+            padding: 12px 20px;
+            cursor: pointer;
+            transition: all 0.15s ease;
+        }
+
+        .option-item:hover {
+            background: white;
+            border-color: #1E5F8E;
+        }
+
+        .option-item.selected {
+            background: white;
+            border-color: #0095B7;
+            box-shadow: 0 0 0 1px rgba(0, 149, 183, 0.2);
+        }
+
+        .option-prefix {
+            font-weight: 800;
+            background: white;
+            width: 32px;
+            height: 32px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            margin-right: 18px;
+            border: 2px solid #002147;
+            color: #002147;
+            font-size: 0.9rem;
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        .option-item.selected .option-prefix {
+            background: #002147;
+            color: white;
+            border-color: #002147;
+        }
+
+        .option-text {
+            font-size: 1rem;
+            font-weight: 500;
+            color: #2C3E4F;
+            font-family: 'Open Sans', sans-serif;
+        }
+
+        .nav-buttons {
+            display: flex;
+            justify-content: space-between;
+            padding: 0 30px 30px;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            background: white;
+            border: 2px solid #002147;
+            color: #002147;
+            font-weight: 600;
+            padding: 12px 30px;
+            border-radius: 8px;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            font-size: 0.95rem;
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        .btn:hover {
+            background: #002147;
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        .btn-primary {
+            background: #1E5F8E;
+            border-color: #1E5F8E;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #134674;
+            border-color: #134674;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(30, 95, 142, 0.2);
+        }
+
+        .btn:disabled {
+            opacity: 0.4;
+            pointer-events: none;
+        }
+
+        .review-section {
+            background: #F5F7FA;
+            border-radius: 20px;
+            padding: 30px;
+            margin: 0 30px 30px;
+            border: 2px solid #E5E9F0;
+            max-height: 500px;
+            overflow-y: auto;
+        }
+
+        .review-title {
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: #002147;
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        .review-title i {
+            color: #0095B7;
+        }
+
+        .review-item {
+            background: white;
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-left: 8px solid;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.02);
+            border: 1px solid #E5E9F0;
+            border-left-width: 8px;
+        }
+
+        .review-correct {
+            border-left-color: #1E5F8E;
+        }
+
+        .review-wrong {
+            border-left-color: #B0C4DE;
+        }
+
+        .review-question {
+            font-weight: 700;
+            font-size: 1rem;
+            margin-bottom: 10px;
+            color: #002147;
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        .review-meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px 30px;
+            margin: 10px 0;
+            font-size: 0.95rem;
+            color: #2C3E4F;
+        }
+
+        .review-answer {
+            font-weight: 600;
+            color: #002147;
+        }
+
+        .review-exp {
+            background: #F5F7FA;
+            padding: 15px;
+            border-radius: 10px;
+            margin-top: 12px;
+            font-style: italic;
+            border-left: 4px solid #0095B7;
+            font-size: 0.95rem;
+            color: #2C3E4F;
+        }
+
+        .hide {
+            display: none;
+        }
+
+        .score-final {
+            background: #002147;
+            color: white;
+            padding: 15px 30px;
+            border-radius: 8px;
+            font-size: 1.5rem;
+            display: inline-block;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+            margin-top: 20px;
+        }
+
+        @media (max-width: 600px) {
+            .quiz-container, .nav-buttons { padding: 20px; }
+            .review-section { margin: 0 20px 20px; }
+            .quiz-header { padding: 20px; }
+            .logo { font-size: 1.5rem; }
+        }
+    </style>
+</head>
+<body>
+    <div class="back-home">
+        <a href="index.html"><i class="fas fa-arrow-left"></i> Back to MedCore Home</a>
+    </div>
+
+    <div class="quiz-wrapper">
+        <div class="quiz-header">
+            <div class="logo"><span class="med">Med</span><span class="core">Core</span></div>
+            <div class="badge"><i class="fas fa-microscope"></i> Block J · Pathology & Microbiology (100 MCQs)</div>
+        </div>
+        <div class="score-panel">
+            <div class="score-display"><i class="fas fa-star"></i> <span id="scoreDisplay">0/100</span></div>
+            <div class="progress-text" id="progressText">Question 1 / 100</div>
+        </div>
+
+        <div class="quiz-container" id="quizContainer"></div>
+
+        <div class="nav-buttons">
+            <button class="btn" id="prevBtn"><i class="fas fa-arrow-left"></i> Previous</button>
+            <button class="btn btn-primary" id="submitBtn">Submit Quiz <i class="fas fa-clipboard-list"></i></button>
+            <button class="btn" id="nextBtn">Next <i class="fas fa-arrow-right"></i></button>
+        </div>
+        
+        <div id="reviewContainer" class="review-section hide"></div>
+    </div>
+
+    <script>
+        // ==================== 100 PATHOLOGY & MICROBIOLOGY MCQs ====================
+        const questions = [
+            {
+                q: "A 65-year-old man with a history of atrial fibrillation suddenly develops right-sided hemiparesis and aphasia. A CT scan performed 4 hours later is unremarkable. An MRI performed the next day shows a well-demarcated area of cytotoxic edema in the left middle cerebral artery territory. The initial CT scan was negative because the pathologic process at 4 hours is best characterized as:",
+                options: ["Hemorrhagic transformation", "Neuronal loss and gliosis", "Liquefactive necrosis", "Coagulative necrosis with inflammation", "Red infarction with blood extravasation"],
+                correct: 2,
+                explanation: "Ischemic stroke initially shows cytotoxic edema (intracellular swelling) which is not visible on CT in the first few hours. Neuronal injury begins with red neurons at 12-24 hours, followed by necrosis and inflammation later."
+            },
+            {
+                q: "A 70-year-old woman collapses and is brought to the ER. An autopsy later reveals a large area of softening and discoloration in the brain supplied by the anterior cerebral artery. Microscopic examination of the affected area at 48 hours would most likely show:",
+                options: ["Macrophages engulfing lipid debris", "Neutrophilic infiltration surrounding neurons", "Gliosis and cyst formation", "Neuronal shrinkage (red neurons) and eosinophilic cytoplasm", "Reactive astrocytosis"],
+                correct: 3,
+                explanation: "At 48 hours after an infarct, the key finding is neuronal necrosis with red neurons (shrunken, eosinophilic cytoplasm, pyknotic nuclei). Neutrophils appear later (days 2-5)."
+            },
+            {
+                q: "A 58-year-old man with a history of hypertension and diabetes presents with sudden onset of the 'worst headache of his life.' A non-contrast CT scan shows a hyperdense (bright) area in the subarachnoid space. Which of the following is the most common underlying cause of this finding?",
+                options: ["Hypertension", "Arteriovenous malformation", "Ruptured saccular (berry) aneurysm", "Amyloid angiopathy", "Head trauma"],
+                correct: 2,
+                explanation: "Subarachnoid hemorrhage (SAH) is most commonly caused by rupture of a saccular (berry) aneurysm (75-80%). Hypertension and amyloid angiopathy cause intraparenchymal hemorrhage."
+            },
+            {
+                q: "A 75-year-old patient with a history of hypertension develops a sudden, severe headache and loses consciousness. An autopsy reveals a large hemorrhage centered in the basal ganglia, putamen, and thalamus. This pattern of bleeding is most characteristic of:",
+                options: ["Ruptured berry aneurysm", "Hypertensive intracerebral hemorrhage", "Cerebral amyloid angiopathy", "Arteriovenous malformation rupture", "Hemorrhagic conversion of an ischemic stroke"],
+                correct: 1,
+                explanation: "Hypertensive hemorrhages typically occur in the basal ganglia (putamen 60%), thalamus, pons, and cerebellum. They result from rupture of Charcot-Bouchard microaneurysms."
+            },
+            {
+                q: "A 22-year-old college student presents to the student health center with a severe headache, fever, and neck stiffness. A lumbar puncture is performed. Which of the following CSF findings is most consistent with a diagnosis of viral (aseptic) meningitis?",
+                options: ["Neutrophilic pleocytosis, low glucose, high protein", "Lymphocytic pleocytosis, normal glucose, slightly elevated protein", "Hemorrhagic fluid with xanthochromia", "Normal cell count, normal glucose, normal protein", "Lymphocytic pleocytosis, low glucose, high protein"],
+                correct: 1,
+                explanation: "Viral meningitis typically shows lymphocytic pleocytosis, normal or slightly low glucose, and mildly elevated protein. Bacterial meningitis shows neutrophilic predominance, low glucose, and high protein."
+            },
+            {
+                q: "A 3-month-old infant is brought to the ER with fever, lethargy, and a bulging fontanelle. A lumbar puncture reveals turbid CSF with a neutrophilic predominance, very low glucose, and very high protein. Gram stain shows Gram-positive cocci. Which organism is the most common cause of meningitis in this age group?",
+                options: ["Neisseria meningitidis", "Streptococcus pneumoniae", "Group B Streptococcus (S. agalactiae)", "Haemophilus influenzae type b", "Listeria monocytogenes"],
+                correct: 2,
+                explanation: "Group B Streptococcus (S. agalactiae) is the most common cause of neonatal meningitis. E. coli and Listeria are also important causes in this age group."
+            },
+            {
+                q: "A 17-year-old unvaccinated adolescent presents with fulminant meningitis, disseminated intravascular coagulation (DIC), and a petechial rash. Waterhouse-Friderichsen syndrome is suspected, which would also involve:",
+                options: ["Diffuse cerebral edema", "Bilateral adrenal hemorrhage", "Myocardial necrosis", "Hepatic failure", "Renal papillary necrosis"],
+                correct: 1,
+                explanation: "Waterhouse-Friderichsen syndrome is caused by overwhelming Neisseria meningitidis sepsis, leading to DIC, adrenal hemorrhage, and circulatory collapse."
+            },
+            {
+                q: "A 60-year-old man with a history of COPD and chronic otitis media presents with fever, headache, and a new-onset seizure. A brain MRI reveals a ring-enhancing lesion in the temporal lobe. Which of the following is the most likely diagnosis?",
+                options: ["Glioblastoma multiforme", "Cerebral metastasis", "Brain abscess", "CNS lymphoma", "Toxoplasmosis"],
+                correct: 2,
+                explanation: "Brain abscess presents as a ring-enhancing lesion with surrounding edema. Common sources include otitis media (temporal lobe/cerebellum), dental infections (frontal lobe), and hematogenous spread."
+            },
+            {
+                q: "An HIV-positive patient with a CD4 count of 50/µL presents with multiple ring-enhancing lesions on MRI. Which opportunistic infection is the most likely cause?",
+                options: ["Cryptococcus neoformans", "Cytomegalovirus (CMV)", "Toxoplasma gondii", "JC virus", "Mycobacterium tuberculosis"],
+                correct: 2,
+                explanation: "Toxoplasma gondii is the most common cause of multiple ring-enhancing lesions in AIDS patients with low CD4 counts (<100). CNS lymphoma is also in the differential."
+            },
+            {
+                q: "A 45-year-old man with advanced AIDS presents with a progressive decline in cognitive and motor function. An MRI shows multifocal areas of demyelination. Which virus is the most likely cause?",
+                options: ["HIV (directly)", "Cytomegalovirus", "Epstein-Barr virus", "JC polyomavirus", "Herpes simplex virus"],
+                correct: 3,
+                explanation: "JC virus causes progressive multifocal leukoencephalopathy (PML), characterized by multifocal demyelination due to lytic infection of oligodendrocytes in immunocompromised patients."
+            },
+            {
+                q: "A 40-year-old woman presents with progressive memory loss, personality changes, and myoclonus. An EEG shows periodic sharp wave discharges. A brain biopsy reveals spongiform change (vacuolation) of the neuropil without inflammation. Which statement best describes the causative agent?",
+                options: ["It is a DNA virus that establishes latency in ganglia.", "It is a retrovirus that integrates into the host genome.", "It is an RNA virus that replicates in the cytoplasm.", "It is an infectious protein particle (prion) that converts normal cellular protein into an abnormal form.", "It is a bacterium that produces a neurotoxin."],
+                correct: 3,
+                explanation: "Creutzfeldt-Jakob disease is a prion disorder caused by misfolded prion protein (PrPSc) that converts normal cellular prion protein (PrPc) into an abnormal form, leading to spongiform change."
+            },
+            {
+                q: "A 55-year-old man presents with resting tremor, cogwheel rigidity, and bradykinesia. Pathologic examination of the brain at autopsy would most likely reveal pallor of the substantia nigra and the presence of:",
+                options: ["Neurofibrillary tangles", "Senile plaques", "Lewy bodies", "Bunina bodies", "Pick bodies"],
+                correct: 2,
+                explanation: "Parkinson disease is characterized by loss of pigmented dopaminergic neurons in the substantia nigra pars compacta and the presence of Lewy bodies (α-synuclein inclusions)."
+            },
+            {
+                q: "An 80-year-old woman is brought to the clinic by her family due to progressive memory loss, difficulty with familiar tasks, and disorientation. An MRI shows diffuse cerebral atrophy. Which histologic finding is most characteristic of her likely diagnosis?",
+                options: ["Lewy bodies in the substantia nigra", "Pick bodies in frontal lobe neurons", "Neurofibrillary tangles and senile plaques in the hippocampus and cortex", "Loss of Purkinje cells in the cerebellum", "Neuronal loss in the caudate nucleus"],
+                correct: 2,
+                explanation: "Alzheimer disease is characterized by extracellular amyloid plaques (Aβ) and intracellular neurofibrillary tangles (hyperphosphorylated tau)."
+            },
+            {
+                q: "A 45-year-old man presents with involuntary choreiform movements, psychiatric symptoms, and a positive family history for a similar disorder. This autosomal dominant disease is caused by a trinucleotide repeat expansion leading to atrophy of which brain structure?",
+                options: ["Substantia nigra", "Caudate nucleus and putamen (striatum)", "Hippocampus", "Frontal cortex", "Cerebellar vermis"],
+                correct: 1,
+                explanation: "Huntington disease is an autosomal dominant disorder caused by CAG trinucleotide repeat expansion in the huntingtin gene, leading to severe atrophy of the caudate nucleus and putamen."
+            },
+            {
+                q: "A 35-year-old man presents with progressive weakness and muscle wasting, fasciculations, hyperreflexia, and spasticity. There is no sensory loss. This clinical picture is most consistent with:",
+                options: ["Multiple Sclerosis", "Myasthenia Gravis", "Guillain-Barré Syndrome", "Amyotrophic Lateral Sclerosis (ALS)", "Duchenne Muscular Dystrophy"],
+                correct: 3,
+                explanation: "ALS presents with combined upper motor neuron (spasticity, hyperreflexia) and lower motor neuron (weakness, fasciculations, muscle wasting) signs, with no sensory loss."
+            },
+            {
+                q: "A 25-year-old woman presents with episodic diplopia, nystagmus, and weakness in one leg that comes and goes. An MRI of the brain and spine shows multiple periventricular white matter plaques. Which pathologic process is responsible for these lesions?",
+                options: ["Ischemic demyelination from small vessel disease", "Inflammatory demyelination with relative axonal preservation", "Wallerian degeneration of axons", "Central pontine myelinolysis", "Viral-induced lysis of oligodendrocytes"],
+                correct: 1,
+                explanation: "Multiple sclerosis is characterized by inflammatory demyelination with relative preservation of axons. Lesions are perivenular and show perivascular lymphocytic infiltration."
+            },
+            {
+                q: "A 60-year-old man with a long history of smoking presents with new-onset seizures and a progressive right-sided weakness. A brain MRI shows a large, irregular, ring-enhancing mass in the left frontal lobe crossing the corpus callosum, giving a 'butterfly' appearance. The most likely diagnosis is:",
+                options: ["Meningioma", "Oligodendroglioma", "Metastasis", "Glioblastoma multiforme", "CNS lymphoma"],
+                correct: 3,
+                explanation: "Glioblastoma is the most common malignant primary brain tumor. It often crosses the corpus callosum ('butterfly glioma') and shows pseudopalisading necrosis and microvascular proliferation."
+            },
+            {
+                q: "A 45-year-old woman presents with headaches and a CT scan reveals a well-circumscribed, extra-axial mass attached to the dura. Histologically, it shows whorls of cells and psammoma bodies. This tumor most likely arises from:",
+                options: ["Astrocytes", "Oligodendrocytes", "Ependymal cells", "Arachnoid cap cells", "Schwann cells"],
+                correct: 3,
+                explanation: "Meningioma arises from arachnoid cap cells. Histologic features include whorls, psammoma bodies, and EMA positivity. Most are benign (WHO grade I)."
+            },
+            {
+                q: "A 10-year-old child presents with headache, vomiting, and ataxia. An MRI shows a tumor in the cerebellum. Which of the following is the most common malignant brain tumor in children?",
+                options: ["Ependymoma", "Pilocytic astrocytoma", "Medulloblastoma", "Craniopharyngioma", "Hemangioblastoma"],
+                correct: 2,
+                explanation: "Medulloblastoma is the most common malignant brain tumor in children, arising in the cerebellum. Pilocytic astrocytoma is the most common pediatric brain tumor overall (but is benign)."
+            },
+            {
+                q: "A patient presents with a peripheral nerve sheath tumor. Which of the following inherited conditions is associated with an increased risk for developing multiple such tumors (neurofibromas) and is caused by a mutation on chromosome 17?",
+                options: ["Neurofibromatosis type 1 (von Recklinghausen disease)", "Neurofibromatosis type 2", "Tuberous sclerosis", "Von Hippel-Lindau disease", "Li-Fraumeni syndrome"],
+                correct: 0,
+                explanation: "NF1 (chromosome 17) causes neurofibromin deficiency, leading to neurofibromas, café-au-lait spots, Lisch nodules, and optic gliomas. NF2 (chromosome 22) causes schwannomas and meningiomas."
+            },
+            {
+                q: "A 30-year-old woman presents with fluctuating weakness, especially in the evening, and diplopia. Her symptoms improve with rest. An antibody-mediated attack against which of the following structures is the cause of her condition?",
+                options: ["Acetylcholine receptors at the neuromuscular junction", "Voltage-gated calcium channels at the motor nerve terminal", "Gangliosides in the peripheral nerves", "Myelin basic protein in the CNS", "The presynaptic membrane of the NMJ"],
+                correct: 0,
+                explanation: "Myasthenia gravis is caused by autoantibodies against nicotinic acetylcholine receptors at the neuromuscular junction, leading to reduced ACh receptors and simplified postsynaptic folds."
+            },
+            {
+                q: "A 65-year-old man with small cell lung carcinoma develops proximal muscle weakness and fatigability. His symptoms are similar to myasthenia gravis but do not improve significantly with anticholinesterase drugs. This paraneoplastic syndrome, Lambert-Eaton syndrome, is caused by antibodies against:",
+                options: ["Acetylcholine receptors", "Acetylcholinesterase", "Voltage-gated calcium channels", "Voltage-gated potassium channels", "Ganglioside GQ1b"],
+                correct: 2,
+                explanation: "Lambert-Eaton myasthenic syndrome (LEMS) is caused by autoantibodies against presynaptic voltage-gated calcium channels, reducing ACh release. It is associated with small cell lung cancer."
+            },
+            {
+                q: "A 50-year-old man presents with rapidly progressive weakness ascending from his legs to his arms and face over a few days. Deep tendon reflexes are absent. CSF analysis shows albuminocytologic dissociation (high protein, normal cell count). Which condition is most likely?",
+                options: ["Myasthenia Gravis", "Multiple Sclerosis", "Guillain-Barré syndrome", "Poliomyelitis", "Botulism"],
+                correct: 2,
+                explanation: "Guillain-Barré syndrome (AIDP) presents with ascending paralysis, areflexia, and albuminocytologic dissociation (high protein, normal cells) in CSF. Often post-infectious."
+            },
+            {
+                q: "An infant presents with poor feeding, hypotonia, constipation, and a descending paralysis. The parents report the infant was fed honey. Which neurotoxin is responsible?",
+                options: ["Tetanospasmin from Clostridium tetani", "Botulinum toxin from Clostridium botulinum", "Diphtheria toxin from Corynebacterium diphtheriae", "Neurotoxin from Clostridium perfringens", "Shiga toxin from Shigella dysenteriae"],
+                correct: 1,
+                explanation: "Infant botulism is caused by ingestion of Clostridium botulinum spores (often in honey), which colonize the gut and produce botulinum toxin, blocking ACh release at neuromuscular junctions."
+            },
+            {
+                q: "A 70-year-old diabetic man presents with a painful, burning sensation and numbness in a stocking-glove distribution in his lower extremities. Which of the following best describes the underlying pathology?",
+                options: ["Segmental demyelination of the dorsal columns", "Axonal degeneration beginning distally and progressing proximally", "Inflammatory infiltration of the dorsal root ganglia", "Ischemic necrosis of the ventral horn cells", "Amyloid deposition in the peripheral nerves"],
+                correct: 1,
+                explanation: "Diabetic peripheral neuropathy is a length-dependent axonal neuropathy, with distal axon degeneration progressing proximally ('dying back')."
+            },
+            {
+                q: "A patient presents with sudden, severe 'thunderclap' headache and photophobia. A lumbar puncture reveals uniformly blood-stained CSF that does not clear. The most likely diagnosis is:",
+                options: ["Bacterial meningitis", "Viral meningitis", "Subarachnoid hemorrhage", "Intracerebral hemorrhage", "Migraine headache"],
+                correct: 2,
+                explanation: "Subarachnoid hemorrhage presents with thunderclap headache and blood in CSF that does not clear from tube 1 to 4. Xanthochromia (yellow supernatant) appears after a few hours."
+            },
+            {
+                q: "A 68-year-old man with a history of atrial fibrillation not on anticoagulation suddenly develops difficulty speaking and right-sided weakness. A non-contrast head CT is normal. An MRI done 24 hours later shows an area of restricted diffusion. The most likely underlying mechanism is:",
+                options: ["Rupture of a Charcot-Bouchard aneurysm", "Local thrombosis of an atherosclerotic carotid artery", "Embolism from the heart to the middle cerebral artery", "Vasospasm following a subarachnoid hemorrhage", "Hypoperfusion during a hypotensive episode"],
+                correct: 2,
+                explanation: "Atrial fibrillation predisposes to left atrial thrombus formation, leading to cardioembolic stroke. Early CT may be normal; MRI with DWI shows restricted diffusion in acute infarction."
+            },
+            {
+                q: "A 75-year-old woman with hypertension and hyperlipidemia experiences several episodes of transient right-arm weakness and slurred speech over the past month, each lasting 10-15 minutes. These episodes are most likely due to:",
+                options: ["Emboli from the heart", "Intracerebral hemorrhage", "Thrombotic occlusion of a small penetrating artery", "Transient ischemic attacks (TIAs) from carotid artery stenosis", "Vasculitis of the cerebral arteries"],
+                correct: 3,
+                explanation: "TIAs are brief episodes of neurologic dysfunction due to focal cerebral ischemia. They are often harbingers of impending stroke and may result from carotid artery stenosis or emboli."
+            },
+            {
+                q: "A patient is found to have an ischemic stroke in the territory of the lenticulostriate arteries, affecting the basal ganglia and internal capsule. This type of small, deep infarct is most commonly caused by:",
+                options: ["Carotid artery dissection", "Cardiac emboli", "Hyaline arteriolosclerosis from chronic hypertension", "Cerebral amyloid angiopathy", "Hypercoagulable state"],
+                correct: 2,
+                explanation: "Lacunar infarcts are small, deep infarcts caused by lipohyalinosis and hyaline arteriolosclerosis from chronic hypertension, affecting penetrating arteries in basal ganglia, thalamus, and pons."
+            },
+            {
+                q: "A 30-year-old woman with systemic lupus erythematosus (SLE) presents with a new-onset seizure and confusion. An MRI shows multiple small infarcts. The most likely mechanism is:",
+                options: ["Atherosclerosis", "Thrombotic thrombocytopenic purpura (TTP)", "Non-bacterial thrombotic endocarditis (Libman-Sacks)", "Antiphospholipid antibody syndrome", "CNS vasculitis"],
+                correct: 3,
+                explanation: "Antiphospholipid antibody syndrome causes arterial and venous thrombosis, leading to strokes, miscarriages, and livedo reticularis. It is common in SLE."
+            },
+            {
+                q: "A 25-year-old previously healthy woman is brought to the ER in August with a high fever, severe headache, and nuchal rigidity. She recalls being bitten by mosquitoes while camping. Which virus is the most likely cause of her meningoencephalitis in the United States?",
+                options: ["Herpes simplex virus", "West Nile virus", "Rabies virus", "Varicella-zoster virus", "Measles virus"],
+                correct: 1,
+                explanation: "West Nile virus is the most common cause of arboviral encephalitis in the US. It is transmitted by mosquitoes and presents with fever, headache, and encephalitis."
+            },
+            {
+                q: "A 65-year-old man with a history of shingles (herpes zoster) now presents with severe, burning pain and a vesicular rash in the distribution of the ophthalmic division of the trigeminal nerve. This represents reactivation of virus latent in which ganglion?",
+                options: ["Dorsal root ganglion", "Trigeminal ganglion", "Geniculate ganglion", "Superior cervical ganglion", "Celiac ganglion"],
+                correct: 1,
+                explanation: "Varicella-zoster virus (VZV) causes chickenpox (primary) and then establishes latency in dorsal root or cranial nerve ganglia. Reactivation causes shingles (herpes zoster) in a dermatomal distribution."
+            },
+            {
+                q: "A patient with AIDS and a CD4 count <100/µL presents with fever, headache, and altered mental status. A CSF India ink stain is positive for encapsulated yeasts. Which organism is the most likely cause?",
+                options: ["Toxoplasma gondii", "Candida albicans", "Cryptococcus neoformans", "Histoplasma capsulatum", "Coccidioides immitis"],
+                correct: 2,
+                explanation: "Cryptococcus neoformans is a common opportunistic fungal infection in AIDS. India ink stain reveals encapsulated yeasts. CSF cryptococcal antigen is highly sensitive and specific."
+            },
+            {
+                q: "A 50-year-old man presents with a severe, unilateral, throbbing headache, and ipsilateral ptosis, miosis, and anhidrosis (Horner syndrome). This constellation of symptoms is most suggestive of:",
+                options: ["Migraine with aura", "Cluster headache", "Tension-type headache", "Trigeminal neuralgia", "Subarachnoid hemorrhage"],
+                correct: 1,
+                explanation: "Cluster headaches are severe, unilateral, and often associated with ipsilateral autonomic symptoms (Horner syndrome, lacrimation, nasal congestion). They occur in clusters over weeks."
+            },
+            {
+                q: "A 60-year-old man with known metastatic lung cancer presents with confusion and ataxia. An MRI shows multiple well-circumscribed lesions at the gray-white matter junction with surrounding vasogenic edema. The pathology of these lesions would most likely show:",
+                options: ["Infiltrating neoplastic glial cells", "Sheets of small blue cells", "Carcinoma cells with a desmoplastic response", "Meningothelial whorls", "Normal brain tissue with edema"],
+                correct: 2,
+                explanation: "Brain metastases are the most common intracranial tumors in adults. They typically occur at the gray-white matter junction, are multiple, and show carcinoma cells with a desmoplastic response."
+            },
+            {
+                q: "A newborn is noted to have a large, fluid-filled sac over the lumbosacral spine that contains meninges and spinal cord tissue. This congenital anomaly is best described as a:",
+                options: ["Spina bifida occulta", "Meningocele", "Myelomeningocele", "Encephalocele", "Anencephaly"],
+                correct: 2,
+                explanation: "Myelomeningocele is a neural tube defect where meninges and spinal cord tissue protrude through a spinal defect. It is associated with neurologic deficits below the level of the lesion."
+            },
+            {
+                q: "An infant develops progressive macrocephaly, setting-sun eyes, and vomiting. An ultrasound shows dilated lateral and third ventricles with a normal fourth ventricle. This pattern of non-communicating hydrocephalus is most likely due to obstruction at the:",
+                options: ["Foramen of Monro", "Aqueduct of Sylvius (cerebral aqueduct)", "Foramen of Luschka", "Foramen of Magendie", "Arachnoid granulations"],
+                correct: 1,
+                explanation: "Aqueductal stenosis causes obstructive hydrocephalus with dilation of lateral and third ventricles but a normal fourth ventricle. This can be congenital or acquired."
+            },
+            {
+                q: "A 40-year-old woman with a history of breast cancer presents with progressive cerebellar ataxia, dysarthria, and nystagmus. An extensive workup for metastatic disease is negative. This paraneoplastic cerebellar degeneration is most commonly associated with antibodies against:",
+                options: ["Hu (ANNA-1)", "Yo (PCA-1)", "Ri (ANNA-2)", "CV2 (CRMP-5)", "Amphiphysin"],
+                correct: 1,
+                explanation: "Anti-Yo antibodies are associated with paraneoplastic cerebellar degeneration in patients with breast or ovarian cancer. Anti-Hu is associated with small cell lung cancer and limbic encephalitis."
+            },
+            {
+                q: "A 20-year-old man is involved in a motor vehicle accident. He is now unable to move or feel anything below the level of the umbilicus. This is most consistent with:",
+                options: ["Complete transection of the spinal cord at the cervical level", "Complete transection of the spinal cord at the mid-thoracic level", "Central cord syndrome", "Anterior cord syndrome", "Brown-Séquard syndrome"],
+                correct: 1,
+                explanation: "The umbilicus corresponds to the T10 dermatome. Complete transection at the mid-thoracic level would cause paraplegia and sensory loss below that level."
+            },
+            {
+                q: "A patient with a stab wound to the right side of the neck presents with loss of pain and temperature sensation on the left side of the body and loss of proprioception and vibration on the right side. This pattern is characteristic of:",
+                options: ["Central cord syndrome", "Anterior cord syndrome", "Brown-Séquard syndrome (hemisection of the cord)", "Posterior cord syndrome", "Cauda equina syndrome"],
+                correct: 2,
+                explanation: "Brown-Séquard syndrome (hemisection) causes ipsilateral UMN weakness and loss of proprioception/vibration, with contralateral loss of pain/temperature (spinothalamic tract crosses)."
+            },
+            {
+                q: "A 70-year-old man presents with urinary retention, constipation, and bilateral leg weakness with saddle anesthesia. His symptoms came on gradually over a few months. This is most suggestive of:",
+                options: ["Guillain-Barré syndrome", "Cauda equina syndrome", "Transverse myelitis", "ALS", "Multiple sclerosis"],
+                correct: 1,
+                explanation: "Cauda equina syndrome involves compression of lumbosacral nerve roots, causing saddle anesthesia, urinary retention, bilateral leg weakness, and areflexia. It is a surgical emergency."
+            },
+            {
+                q: "A 3-year-old child presents with a rapidly progressive illness characterized by fever, sore throat, and within hours, difficulty swallowing and respiratory distress. Examination shows drooling and a cherry-red epiglottis. This life-threatening condition, epiglottitis, is most commonly caused by:",
+                options: ["Streptococcus pyogenes", "Staphylococcus aureus", "Haemophilus influenzae type b (Hib)", "Corynebacterium diphtheriae", "Moraxella catarrhalis"],
+                correct: 2,
+                explanation: "Epiglottitis is a life-threatening infection of the epiglottis, most commonly caused by Haemophilus influenzae type b (Hib). Vaccination has made it rare in children."
+            },
+            {
+                q: "A patient presents with a severe, throbbing headache, photophobia, and a rash. A lumbar puncture reveals a neutrophilic predominance, low glucose, and gram-negative diplococci. Treatment should be initiated immediately for:",
+                options: ["Haemophilus influenzae meningitis", "Streptococcus pneumoniae meningitis", "Neisseria meningitidis meningitis", "Listeria monocytogenes meningitis", "Group B Strep meningitis"],
+                correct: 2,
+                explanation: "Neisseria meningitidis is a gram-negative diplococcus that causes meningococcal meningitis, often with petechial rash and DIC. It is a medical emergency requiring immediate antibiotics."
+            },
+            {
+                q: "A 55-year-old man with a history of alcohol abuse presents with fever, cough, and purulent sputum. A chest X-ray shows a cavitary lesion in the right upper lobe. He later develops headache and focal seizures. Which organism is most likely responsible for his brain abscess?",
+                options: ["Streptococcus viridans", "Staphylococcus aureus", "Anaerobes (e.g., Bacteroides, Fusobacterium)", "Nocardia asteroides", "Aspergillus fumigatus"],
+                correct: 2,
+                explanation: "Brain abscess from a pulmonary source (lung abscess) is often caused by anaerobes and streptococci. Dental infections cause frontal lobe abscesses with oral anaerobes."
+            },
+            {
+                q: "An immunocompromised patient develops a brain abscess. The organism is a filamentous, Gram-positive, partially acid-fast bacterium found in soil. Which organism is most likely?",
+                options: ["Actinomyces israelii", "Nocardia asteroides", "Aspergillus fumigatus", "Candida albicans", "Mucor species"],
+                correct: 1,
+                explanation: "Nocardia is a filamentous, Gram-positive, partially acid-fast bacterium that causes brain abscesses in immunocompromised patients. It is found in soil."
+            },
+            {
+                q: "A diabetic patient in ketoacidosis presents with facial pain, black necrotic tissue in the nasal cavity, and ophthalmoplegia. This invasive fungal infection, rhinocerebral mucormycosis, is most commonly caused by fungi of the order:",
+                options: ["Aspergillus", "Candida", "Mucorales", "Cryptococcus", "Histoplasma"],
+                correct: 2,
+                explanation: "Mucormycosis (zygomycosis) is caused by fungi of the order Mucorales (Rhizopus, Mucor). It occurs in diabetic ketoacidosis, immunocompromised patients, and causes angioinvasion with necrosis."
+            },
+            {
+                q: "A patient presents with a severe, unilateral facial paralysis (Bell's palsy). Reactivation of which virus is thought to be the most common cause?",
+                options: ["Herpes simplex virus type 1", "Varicella-zoster virus", "Epstein-Barr virus", "Cytomegalovirus", "Human herpesvirus 6"],
+                correct: 0,
+                explanation: "Bell's palsy (idiopathic facial paralysis) is thought to be caused by reactivation of HSV-1 in the geniculate ganglion, leading to inflammation and compression of CN VII."
+            },
+            {
+                q: "A 70-year-old man presents with progressive dementia, ataxia, and urinary incontinence. An MRI shows significant enlargement of the cerebral ventricles out of proportion to sulcal atrophy, suggesting normal pressure hydrocephalus (NPH). Which of the following is a classic feature of NPH?",
+                options: ["Resting tremor", "Action myoclonus", "Gait apraxia (magnetic gait)", "Choreiform movements", "Fasciculations"],
+                correct: 2,
+                explanation: "Normal pressure hydrocephalus (NPH) presents with the classic triad: gait apraxia (magnetic gait), urinary incontinence, and dementia. Ventricles are enlarged out of proportion to atrophy."
+            },
+            {
+                q: "A patient with a history of polio as a child now presents, decades later, with progressive muscle weakness, pain, and fatigue. This condition is known as:",
+                options: ["Guillain-Barré syndrome", "Post-polio syndrome", "ALS", "Myasthenia gravis", "Muscular dystrophy"],
+                correct: 1,
+                explanation: "Post-polio syndrome occurs decades after acute polio, with progressive weakness, fatigue, and pain in previously affected muscles. It is thought to be due to chronic denervation."
+            },
+            {
+                q: "A 60-year-old man presents with a painful, red, swollen left eye and ophthalmoplegia. An MRI shows thrombosis of the cavernous sinus. Which of the following is a common source of infection leading to this condition?",
+                options: ["Dental infection", "Otitis media", "Facial skin infection near the nose and mouth", "Sinusitis of the sphenoid sinus", "Tonsillitis"],
+                correct: 2,
+                explanation: "Cavernous sinus thrombosis often results from spread of infection from the face (danger triangle), sinuses, or dental infections. Facial veins drain intracranially and lack valves."
+            },
+            {
+                q: "A 35-year-old man presents with a seizure. An MRI shows a calcified lesion in the temporal lobe. He immigrated from a region where pork is a dietary staple. Which of the following is the most likely diagnosis?",
+                options: ["Toxoplasmosis", "Neurocysticercosis", "Tuberculoma", "Primary CNS lymphoma", "Oligodendroglioma"],
+                correct: 1,
+                explanation: "Neurocysticercosis is caused by ingestion of Taenia solium eggs, leading to cyst formation in the brain. Calcified lesions are common and cause seizures in endemic areas."
+            },
+            {
+                q: "An autopsy on a patient who had severe, chronic hypertension reveals multiple small, fluid-filled cavities (lacunes) in the basal ganglia and pons. This finding is best described as:",
+                options: ["Binswanger disease", "Lacunar infarcts", "Cerebral amyloid angiopathy", "Status cribrosum", "Hippocampal sclerosis"],
+                correct: 1,
+                explanation: "Lacunar infarcts are small, deep infarcts (0.5-15 mm) caused by hypertensive small vessel disease. They occur in basal ganglia, thalamus, internal capsule, and pons."
+            },
+            {
+                q: "A 22-year-old woman presents with sudden-onset weakness in her legs and numbness that has progressed over 24 hours. She had a viral illness two weeks ago. An MRI shows a lesion in the thoracic spinal cord. The pathology of this condition, transverse myelitis, is characterized by:",
+                options: ["Ischemic necrosis of the anterior horn cells", "Inflammatory demyelination affecting both sides of the cord", "Compression by a herniated disc", "Bacterial abscess formation", "Wallerian degeneration of the dorsal columns"],
+                correct: 1,
+                explanation: "Transverse myelitis is an inflammatory demyelinating condition affecting both sides of the spinal cord, often post-infectious. It causes motor, sensory, and autonomic deficits below the lesion."
+            },
+            {
+                q: "A patient with a known cancer develops symptoms of syndrome of inappropriate antidiuretic hormone (SIADH). Which intracranial tumor is most commonly associated with this paraneoplastic syndrome?",
+                options: ["Meningioma", "Glioblastoma", "Metastatic small cell lung cancer", "Pituitary adenoma", "Craniopharyngioma"],
+                correct: 2,
+                explanation: "Small cell lung cancer is the most common cause of paraneoplastic SIADH. It can also cause Lambert-Eaton syndrome and other paraneoplastic neurologic syndromes."
+            },
+            {
+                q: "A 5-year-old child presents with truncal ataxia, headache, and vomiting. A tumor in the cerebellar vermis is found. Which histologic feature, such as Homer-Wright rosettes, would be characteristic of a medulloblastoma?",
+                options: ["Psammoma bodies", "Perivascular pseudorosettes", "Verocay bodies", "Small round blue cells with high mitotic rate", "Biphasic pattern with loose and compact areas"],
+                correct: 3,
+                explanation: "Medulloblastoma is a small round blue cell tumor with high mitotic rate. Homer-Wright rosettes (neuroblastic differentiation) may be seen. It is a WHO grade IV tumor."
+            },
+            {
+                q: "A 40-year-old woman presents with headache and bitemporal hemianopia. An MRI shows a suprasellar mass. Which of the following tumors is most likely to arise from remnants of Rathke's pouch?",
+                options: ["Pituitary adenoma", "Meningioma", "Craniopharyngioma", "Optic nerve glioma", "Germinoma"],
+                correct: 2,
+                explanation: "Craniopharyngioma arises from remnants of Rathke's pouch (squamous epithelial rests). It presents with bitemporal hemianopia (compressing optic chiasm) and endocrine dysfunction."
+            },
+            {
+                q: "A patient with a ruptured berry aneurysm survives the initial bleed but 7-10 days later develops confusion and new focal deficits. This is most likely due to:",
+                options: ["Re-bleeding from the same aneurysm", "Hydrocephalus", "Cerebral vasospasm", "Seizure", "Hyponatremia from SIADH"],
+                correct: 2,
+                explanation: "Cerebral vasospasm occurs 4-14 days after SAH, causing delayed cerebral ischemia and new neurologic deficits. It is treated with nimodipine and maintaining cerebral perfusion."
+            },
+            {
+                q: "A 70-year-old man with a history of hypertension presents with a sudden, severe headache and left-sided weakness. A CT scan shows a large hemorrhage in the right thalamus. Which of the following is the most likely underlying vascular pathology?",
+                options: ["Ruptured saccular aneurysm", "Charcot-Bouchard microaneurysm", "Cerebral amyloid angiopathy", "Arteriovenous malformation", "Fusiform aneurysm"],
+                correct: 1,
+                explanation: "Hypertensive hemorrhages are caused by rupture of Charcot-Bouchard microaneurysms in small penetrating arteries, typically in basal ganglia, thalamus, pons, and cerebellum."
+            },
+            {
+                q: "An 80-year-old normotensive woman presents with a lobar hemorrhage in the parieto-occipital region. She has no history of hypertension. Which vascular pathology is the most likely cause?",
+                options: ["Hypertensive vasculopathy", "Mycotic aneurysm", "Cerebral amyloid angiopathy", "Cavernous malformation", "Venous angioma"],
+                correct: 2,
+                explanation: "Cerebral amyloid angiopathy (CAA) is caused by amyloid deposition in cerebral vessels, leading to lobar hemorrhages in elderly, normotensive patients. It is associated with Alzheimer disease."
+            },
+            {
+                q: "A patient presents with sudden-onset excruciating headache and a third nerve palsy (ptosis, eye turned 'down and out', dilated pupil). This is highly suggestive of a posterior communicating artery aneurysm pressing on CN III. What is the most common cause of death in patients who survive the initial rupture of such an aneurysm?",
+                options: ["Re-bleeding", "Vasospasm and delayed cerebral ischemia", "Hydrocephalus", "Cardiac arrhythmias", "Infection"],
+                correct: 1,
+                explanation: "Re-bleeding is a major cause of morbidity and mortality after SAH, especially in the first 24 hours. Vasospasm is also a significant cause of delayed morbidity."
+            },
+            {
+                q: "A 60-year-old man with a history of smoking presents with progressive memory loss, personality changes, and ataxia. An MRI shows widespread white matter changes. This could represent metastatic spread of his lung cancer, but it is more likely a paraneoplastic syndrome known as:",
+                options: ["Lambert-Eaton syndrome", "Subacute cerebellar degeneration", "Limbic encephalitis", "Opsoclonus-myoclonus syndrome", "Stiff-person syndrome"],
+                correct: 2,
+                explanation: "Limbic encephalitis is a paraneoplastic syndrome associated with small cell lung cancer and anti-Hu antibodies, presenting with memory loss, personality changes, and seizures."
+            },
+            {
+                q: "A patient with an aggressive brain tumor has a poor prognosis. The tumor is composed of poorly differentiated, pleomorphic astrocytes with pseudopalisading necrosis and microvascular proliferation. This tumor is classified as a WHO grade:",
+                options: ["I (Pilocytic astrocytoma)", "II (Diffuse astrocytoma)", "III (Anaplastic astrocytoma)", "IV (Glioblastoma)", "It cannot be graded based on this information"],
+                correct: 3,
+                explanation: "Glioblastoma (WHO grade IV) is characterized by pseudopalisading necrosis, microvascular proliferation, and marked pleomorphism. It has a poor prognosis."
+            },
+            {
+                q: "A 30-year-old man presents with new-onset seizures. An MRI shows a well-demarcated, calcified mass in the frontal lobe. A biopsy reveals tumor cells with a 'fried egg' appearance (clear halo around nucleus) and a 'chicken-wire' capillary network. The most likely diagnosis is:",
+                options: ["Glioblastoma", "Oligodendroglioma", "Ependymoma", "Meningioma", "Pilocytic astrocytoma"],
+                correct: 1,
+                explanation: "Oligodendroglioma shows round nuclei with perinuclear halos ('fried egg' appearance) and branching capillaries ('chicken-wire'). It has 1p/19q co-deletion and IDH mutation."
+            },
+            {
+                q: "A 5-year-old boy presents with headache and vomiting. An MRI shows a tumor in the fourth ventricle. Which tumor is characterized by the formation of ependymal rosettes and canals?",
+                options: ["Medulloblastoma", "Pilocytic astrocytoma", "Ependymoma", "Choroid plexus papilloma", "Brainstem glioma"],
+                correct: 2,
+                explanation: "Ependymoma arises from ependymal cells lining the ventricles. It shows perivascular pseudorosettes and ependymal rosettes/canals. Common in fourth ventricle in children."
+            },
+            {
+                q: "A patient with neurofibromatosis type 2 is at high risk for developing which of the following tumors?",
+                options: ["Optic nerve glioma", "Bilateral vestibular schwannomas (acoustic neuromas)", "Neurofibromas", "Pheochromocytoma", "Meningioma"],
+                correct: 1,
+                explanation: "NF2 (chromosome 22) is associated with bilateral vestibular schwannomas, meningiomas, and ependymomas. NF1 is associated with optic gliomas and neurofibromas."
+            },
+            {
+                q: "A newborn presents with severe hypotonia, areflexia, and difficulty breathing. The infant has a frog-leg posture. A muscle biopsy shows grouped atrophy, suggesting denervation. This condition, Werdnig-Hoffmann disease (spinal muscular atrophy type 1), is caused by a genetic defect affecting:",
+                options: ["The acetylcholine receptor", "The dystrophin gene", "The survival motor neuron (SMN) gene", "The gene for myelin basic protein", "Mitochondrial DNA"],
+                correct: 2,
+                explanation: "Spinal muscular atrophy (SMA) is caused by homozygous deletion of the SMN1 gene, leading to loss of anterior horn cells and progressive muscle weakness."
+            },
+            {
+                q: "A patient presents with progressive weakness, fasciculations, and areflexia in the upper and lower limbs, with no sensory loss. A muscle biopsy shows neurogenic atrophy. This clinical picture is most consistent with a disorder primarily affecting:",
+                options: ["Upper motor neurons (corticospinal tract)", "Lower motor neurons (anterior horn cells)", "The neuromuscular junction", "Skeletal muscle fibers", "Peripheral sensory nerves"],
+                correct: 1,
+                explanation: "Lower motor neuron lesions cause weakness, fasciculations, and areflexia. Neurogenic atrophy on biopsy indicates denervation from anterior horn cell or peripheral nerve pathology."
+            },
+            {
+                q: "A patient with a history of chronic otitis media develops fever, headache, and a painful swelling behind the ear. This progresses to a cranial nerve palsy. This clinical scenario is most suggestive of:",
+                options: ["Meningitis", "Brain abscess", "Otitic hydrocephalus", "Lateral sinus thrombosis", "Bezold abscess"],
+                correct: 3,
+                explanation: "Lateral sinus thrombosis is a complication of otitis media/mastoiditis. It can cause fever, headache, papilledema, and cranial nerve palsies (CN VI)."
+            },
+            {
+                q: "A 45-year-old woman presents with painful, red nodules along the veins of her leg. This is most likely thrombophlebitis migrans, which can be a paraneoplastic manifestation of which type of cancer?",
+                options: ["Lung cancer", "Breast cancer", "Pancreatic cancer", "Colon cancer", "Prostate cancer"],
+                correct: 2,
+                explanation: "Trousseau syndrome (migratory thrombophlebitis) is associated with mucin-producing adenocarcinomas, especially pancreatic cancer. It is a hypercoagulable state."
+            },
+            {
+                q: "An HIV-positive patient presents with a ring-enhancing brain lesion. A brain biopsy shows organisms within macrophages that are positive on silver stain. Which organism, a fungus, is a known cause of brain abscesses in immunocompromised patients?",
+                options: ["Cryptococcus", "Candida", "Aspergillus", "Histoplasma", "Coccidioides"],
+                correct: 2,
+                explanation: "Aspergillus can cause brain abscesses in immunocompromised patients. It is angioinvasive, causing thrombosis, infarction, and hemorrhagic necrosis."
+            },
+            {
+                q: "A 25-year-old man presents with fever, headache, and confusion. He has a petechial rash. A peripheral blood smear shows Gram-negative diplococci. This organism's virulence is largely due to its:",
+                options: ["Exotoxin A", "Endotoxin (Lipopolysaccharide)", "Neurotoxin", "Cytotoxin", "Enterotoxin"],
+                correct: 1,
+                explanation: "Neisseria meningitidis virulence is due to its endotoxin (LPS), which triggers massive cytokine release, leading to septic shock, DIC, and Waterhouse-Friderichsen syndrome."
+            },
+            {
+                q: "A patient presents with a brain abscess. The organism is a Gram-positive, filamentous, anaerobic bacterium that causes sulfur granules in tissue. Which organism is this?",
+                options: ["Nocardia", "Actinomyces", "Streptomyces", "Clostridium", "Mycobacterium"],
+                correct: 1,
+                explanation: "Actinomyces israelii is a Gram-positive, filamentous, anaerobic bacterium that causes actinomycosis. It forms sulfur granules in tissue. Nocardia is aerobic and partially acid-fast."
+            },
+            {
+                q: "A 60-year-old man presents with progressive difficulty walking, loss of bladder control, and back pain. An MRI shows an intradural, extramedullary mass. Which of the following is the most common primary intradural, extramedullary tumor in adults?",
+                options: ["Ependymoma", "Astrocytoma", "Meningioma", "Schwannoma (nerve sheath tumor)", "Hemangioblastoma"],
+                correct: 3,
+                explanation: "Schwannoma (nerve sheath tumor) is the most common intradural extramedullary tumor in adults, arising from nerve roots. Meningioma is also common in this location."
+            },
+            {
+                q: "A 10-year-old boy presents with back pain and scoliosis. An MRI shows an intramedullary mass in the cervical spinal cord. Which of the following is the most common intramedullary tumor in children?",
+                options: ["Ependymoma", "Pilocytic astrocytoma", "Meningioma", "Schwannoma", "Hemangioblastoma"],
+                correct: 1,
+                explanation: "Astrocytoma (usually pilocytic) is the most common intramedullary tumor in children. Ependymoma is more common in adults."
+            },
+            {
+                q: "A patient with a history of a bleeding disorder is found to have numerous, mulberry-like clusters of abnormal vessels on MRI. These are most likely cavernous malformations (cavernomas), which are prone to bleeding. They are characterized pathologically by:",
+                options: ["Direct arteriovenous connections without a capillary bed", "Dilated, thin-walled vessels with no intervening brain parenchyma", "A single, dilated, tortuous artery", "A network of abnormal arteries and veins with gliotic brain in between", "Telangiectasias composed of dilated capillaries"],
+                correct: 1,
+                explanation: "Cavernous malformations (cavernomas) are composed of dilated, thin-walled vessels with no intervening brain parenchyma. They are prone to bleeding and cause seizures."
+            },
+            {
+                q: "A 55-year-old man with hypertension presents with a sudden, severe headache, vomiting, and loss of consciousness. He dies within 24 hours. An autopsy reveals a large hemorrhage in the pons. This is a classic presentation of:",
+                options: ["Lobar hemorrhage from amyloid angiopathy", "Hypertensive pontine hemorrhage", "Ruptured basilar artery aneurysm", "Hemorrhage into a pontine glioma", "Cavernous malformation rupture"],
+                correct: 1,
+                explanation: "Pontine hemorrhage is a classic complication of severe hypertension. It presents with sudden coma, quadriplegia, pinpoint pupils, and death. It is often fatal."
+            },
+            {
+                q: "A 20-year-old woman presents with episodic weakness that is brought on by exercise and relieved by rest. She is diagnosed with myasthenia gravis. The characteristic pathologic finding at the neuromuscular junction is:",
+                options: ["Destruction of the presynaptic terminal", "Simplified postsynaptic folds with a reduced number of ACh receptors", "Inflammatory infiltration of the muscle fiber", "Mitochondrial abnormalities", "Deposition of amyloid"],
+                correct: 1,
+                explanation: "Myasthenia gravis shows simplified postsynaptic folds and a reduced number of acetylcholine receptors due to antibody-mediated attack."
+            },
+            {
+                q: "A patient presents with a painful, swollen, and erythematous eye with proptosis. Imaging shows a mass in the orbit. Which tumor, most common in adults, arises from the lacrimal gland?",
+                options: ["Rhabdomyosarcoma", "Optic nerve glioma", "Adenoid cystic carcinoma", "Lymphoma", "Meningioma"],
+                correct: 2,
+                explanation: "Adenoid cystic carcinoma is the most common malignant tumor of the lacrimal gland. Lymphoma is also common in the orbit."
+            },
+            {
+                q: "A patient presents with hearing loss and tinnitus. An MRI shows a tumor at the cerebellopontine angle. Which tumor, arising from Schwann cells, is the most common at this location?",
+                options: ["Meningioma", "Epidermoid cyst", "Vestibular schwannoma (acoustic neuroma)", "Facial nerve schwannoma", "Metastasis"],
+                correct: 2,
+                explanation: "Vestibular schwannoma (acoustic neuroma) is the most common cerebellopontine angle tumor. It arises from Schwann cells of the vestibular nerve."
+            },
+            {
+                q: "A patient with a history of a seizure disorder is found to have a congenital lesion characterized by disorganized cortex, large bizarre neurons, and loss of lamination. This malformation is known as:",
+                options: ["Polymicrogyria", "Lissencephaly", "Pachygyria", "Cortical dysplasia", "Heterotopia"],
+                correct: 3,
+                explanation: "Focal cortical dysplasia is a malformation of cortical development characterized by disorganized cortex, dysmorphic neurons, and balloon cells. It is a common cause of epilepsy."
+            },
+            {
+                q: "A patient with metastatic cancer develops progressive dementia and ataxia. An MRI shows extensive white matter damage. This could be due to radiation therapy, but a diffuse infiltration of the leptomeninges by carcinoma cells, known as carcinomatous meningitis, is also possible. CSF cytology in carcinomatous meningitis would show:",
+                options: ["Lymphocytes", "Neutrophils", "Malignant cells", "Red blood cells", "No cells"],
+                correct: 2,
+                explanation: "Carcinomatous meningitis (leptomeningeal carcinomatosis) is diagnosed by finding malignant cells in CSF. Multiple lumbar punctures may be needed for diagnosis."
+            },
+            {
+                q: "A 45-year-old woman presents with headache, vomiting, and papilledema. An MRI reveals a tumor in the lateral ventricle. This tumor, which is often calcified and shows psammoma bodies, is most likely a:",
+                options: ["Choroid plexus papilloma", "Central neurocytoma", "Subependymoma", "Meningioma", "Ependymoma"],
+                correct: 3,
+                explanation: "Intraventricular meningioma arises from arachnoid cap cells in the choroid plexus. It can show psammoma bodies and calcification."
+            },
+            {
+                q: "A patient with a rapidly progressive dementia and startle myoclonus is diagnosed with sporadic Creutzfeldt-Jakob disease. The pathologic hallmark is spongiform change, which is best described as:",
+                options: ["Swelling of axons", "Vacuolation in the neuropil of the gray matter", "Demyelination with relative axonal sparing", "Infiltration of the cortex by microglia", "Reactive astrocytosis only"],
+                correct: 1,
+                explanation: "Spongiform change in CJD refers to vacuolation in the neuropil of the gray matter, giving a sponge-like appearance. It is caused by prion protein accumulation."
+            },
+            {
+                q: "A child presents with developmental delay, seizures, and hepatosplenomegaly. A diagnosis of Tay-Sachs disease is made. The pathologic finding in the brain of this patient would be:",
+                options: ["Lewy bodies", "Neurofibrillary tangles", "Ballooned neurons with membranous cytoplasmic bodies", "Pick bodies", "Bunina bodies"],
+                correct: 2,
+                explanation: "Tay-Sachs disease (GM2 gangliosidosis) shows ballooned neurons with membranous cytoplasmic bodies due to accumulation of GM2 ganglioside. It is caused by hexosaminidase A deficiency."
+            },
+            {
+                q: "A patient presents with a peripheral neuropathy and is found to have an IgM monoclonal gammopathy. The neuropathy in this case is most likely due to antibody attack against:",
+                options: ["Myelin-associated glycoprotein (MAG)", "Acetylcholine receptors", "Voltage-gated calcium channels", "Ganglioside GM1", "Sulfatide"],
+                correct: 0,
+                explanation: "Anti-MAG neuropathy is associated with IgM monoclonal gammopathy, causing a demyelinating peripheral neuropathy with sensory ataxia and tremor."
+            },
+            {
+                q: "A patient is diagnosed with leprosy. The form of leprosy with the most significant peripheral nerve involvement, where nerves are palpably enlarged and the skin lesions are few, is:",
+                options: ["Tuberculoid leprosy", "Lepromatous leprosy", "Borderline leprosy", "Indeterminate leprosy", "All forms have equal nerve involvement"],
+                correct: 0,
+                explanation: "Tuberculoid leprosy has few skin lesions but significant nerve involvement, with palpable enlarged nerves. Lepromatous leprosy has numerous skin lesions but less nerve involvement."
+            },
+            {
+                q: "A patient presents with facial palsy, paresthesia, and a rash in the external auditory canal. This is Ramsay Hunt syndrome, caused by reactivation of:",
+                options: ["HSV-1 in the trigeminal ganglion", "VZV in the geniculate ganglion", "VZV in a dorsal root ganglion", "HSV-2 in the sacral ganglion", "EBV in the cervical ganglion"],
+                correct: 1,
+                explanation: "Ramsay Hunt syndrome is caused by reactivation of VZV in the geniculate ganglion, causing facial palsy, ear pain, and vesicles in the external auditory canal."
+            },
+            {
+                q: "A 30-year-old woman presents with recurrent episodes of vertigo, tinnitus, and hearing loss. This is most consistent with Meniere disease, which is thought to be caused by:",
+                options: ["Labyrinthitis", "Endolymphatic hydrops (increased endolymph)", "Benign paroxysmal positional vertigo (BPPV)", "Acoustic neuroma", "Perilymph fistula"],
+                correct: 1,
+                explanation: "Meniere disease is caused by endolymphatic hydrops (increased endolymph pressure), leading to episodic vertigo, tinnitus, and sensorineural hearing loss."
+            },
+            {
+                q: "A patient experiences a transient episode of monocular blindness (amaurosis fugax), described as a 'curtain coming down' over one eye. The most likely cause is:",
+                options: ["Migraine with aura", "Temporal arteritis", "Embolus to the ophthalmic artery (a branch of the internal carotid)", "Retinal vein occlusion", "Optic neuritis"],
+                correct: 2,
+                explanation: "Amaurosis fugax is transient monocular vision loss due to embolism from carotid artery stenosis. It is a harbinger of stroke."
+            },
+            {
+                q: "A patient with a long history of poorly controlled hypertension presents with progressive cognitive decline. Pathologically, this is associated with thickening of the walls of small arteries and arterioles, along with multiple small infarcts and white matter damage. This condition is known as:",
+                options: ["Alzheimer disease", "Pick disease", "Multi-infarct dementia (vascular dementia)", "Lewy body dementia", "Frontotemporal dementia"],
+                correct: 2,
+                explanation: "Vascular dementia (multi-infarct dementia) results from cumulative damage from multiple small infarcts due to hypertensive small vessel disease."
+            },
+            {
+                q: "A patient presents with a spinal cord syndrome characterized by loss of pain and temperature sensation in the upper extremities but preservation of these sensations in the lower extremities. There is also weakness in the hands. This pattern is classic for:",
+                options: ["Anterior cord syndrome", "Posterior cord syndrome", "Central cord syndrome", "Brown-Séquard syndrome", "Cauda equina syndrome"],
+                correct: 2,
+                explanation: "Central cord syndrome affects the central part of the cord, damaging spinothalamic and corticospinal tracts centrally. Upper extremities are more affected than lower."
+            },
+            {
+                q: "A 20-year-old man experiences a traumatic injury that results in paraplegia. In the weeks following the injury, his muscles become spastic, and his deep tendon reflexes become hyperactive. This is due to loss of:",
+                options: ["Lower motor neuron input", "Upper motor neuron input", "Sensory input from muscle spindles", "Input from the cerebellum", "Input from the basal ganglia"],
+                correct: 1,
+                explanation: "UMN lesions cause spasticity and hyperreflexia due to loss of inhibitory input from descending tracts. LMN lesions cause flaccid paralysis and areflexia."
+            },
+            {
+                q: "An infant is born with a neural tube defect. The mother did not take folic acid during pregnancy. Which of the following is the most severe form of neural tube defect, characterized by the absence of the cranial vault and cerebral hemispheres?",
+                options: ["Spina bifida occulta", "Meningocele", "Myelomeningocele", "Encephalocele", "Anencephaly"],
+                correct: 4,
+                explanation: "Anencephaly is the most severe neural tube defect, with absence of the cranial vault and cerebral hemispheres. It is incompatible with life."
+            },
+            {
+                q: "A patient with AIDS and a CD4 count of 20/µL presents with rapidly progressive dementia, gait disturbance, and urinary incontinence. An MRI shows diffuse, confluent white matter hyperintensities. This is most likely:",
+                options: ["Primary CNS lymphoma", "Toxoplasmosis", "Progressive multifocal leukoencephalopathy (PML)", "HIV encephalitis", "CMV encephalitis"],
+                correct: 3,
+                explanation: "PML is caused by JC virus, leading to multifocal demyelination. MRI shows confluent white matter lesions without mass effect or enhancement."
+            },
+            {
+                q: "A patient presents with a rapidly progressive dementia and myoclonus. A brain biopsy shows numerous prion protein (PrPSc) deposits. Which of the following is NOT a human prion disease?",
+                options: ["Kuru", "Gerstmann-Sträussler-Scheinker syndrome", "Fatal familial insomnia", "Subacute sclerosing panencephalitis (SSPE)", "Variant Creutzfeldt-Jakob disease"],
+                correct: 3,
+                explanation: "SSPE is caused by persistent measles virus infection, not prions. It presents years after primary infection with progressive neurologic decline."
+            },
+            {
+                q: "A 10-year-old boy presents with progressively worsening headaches and vomiting that are worse in the morning. An exam reveals papilledema. This suggests increased intracranial pressure. Which of the following is a potential complication of untreated, severe intracranial hypertension?",
+                options: ["Cerebral hemorrhage", "Brain herniation", "Hydrocephalus ex-vacuo", "Subdural hematoma", "Meningitis"],
+                correct: 1,
+                explanation: "Brain herniation is a life-threatening complication of increased ICP, where brain tissue is displaced past fixed structures (falx, tentorium, foramen magnum)."
+            },
+            {
+                q: "A patient with a known frontal lobe tumor begins to exhibit signs of uncal herniation. Which of the following is an early sign of uncal herniation?",
+                options: ["Contralateral hemiparesis from compression of the cerebral peduncle", "Ipsilateral dilated pupil from compression of CN III", "Bradycardia and hypertension (Cushing's triad)", "Decerebrate posturing", "Loss of consciousness"],
+                correct: 1,
+                explanation: "Uncal herniation compresses CN III, causing ipsilateral dilated pupil (blown pupil). Later, compression of the cerebral peduncle causes contralateral hemiparesis."
+            },
+            {
+                q: "A patient with advanced liver disease develops confusion, tremor (asterixis), and coma. The primary pathologic process in hepatic encephalopathy is thought to be related to:",
+                options: ["Accumulation of false neurotransmitters in the brain", "Increased ammonia levels leading to astrocyte swelling and altered neurotransmission", "Cerebral edema from fluid overload", "Direct neurotoxicity of bilirubin", "Hypoglycemia from liver failure"],
+                correct: 1,
+                explanation: "Hepatic encephalopathy is caused by increased ammonia and other toxins, leading to astrocyte swelling and altered neurotransmission. Ammonia is metabolized by astrocytes to glutamine, causing osmotic stress."
+            },
+            {
+                q: "A patient presents with progressive cerebellar ataxia. An MRI shows marked atrophy of the cerebellum with preservation of the pons. A family history reveals an autosomal dominant pattern of inheritance. This is most likely:",
+                options: ["Friedreich ataxia", "Spinocerebellar ataxia (SCA)", "Ataxia-telangiectasia", "Multiple system atrophy (MSA)", "Fragile X-associated tremor/ataxia syndrome (FXTAS)"],
+                correct: 1,
+                explanation: "Spinocerebellar ataxias (SCAs) are autosomal dominant disorders with progressive cerebellar ataxia and variable other features. There are many genetic types."
+            },
+            {
+                q: "A patient with a history of chronic alcohol abuse presents with acute onset of ophthalmoplegia, nystagmus, ataxia, and confusion. This is classic for Wernicke encephalopathy, which is caused by a deficiency of:",
+                options: ["Niacin (B3)", "Cobalamin (B12)", "Thiamine (B1)", "Pyridoxine (B6)", "Folate"],
+                correct: 2,
+                explanation: "Wernicke encephalopathy is caused by thiamine (vitamin B1) deficiency, often in alcoholics. It presents with confusion, ataxia, and ophthalmoplegia. Korsakoff syndrome is a chronic sequel."
+            }
+        ];
+
+        const totalQ = 100;
+        
+        // State variables
+        let currentIndex = 0;
+        let userAnswers = new Array(totalQ).fill(null);
+        let quizSubmitted = false;
+
+        // DOM elements
+        const quizContainer = document.getElementById('quizContainer');
+        const prevBtn = document.getElementById('prevBtn');
+        const nextBtn = document.getElementById('nextBtn');
+        const submitBtn = document.getElementById('submitBtn');
+        const reviewContainer = document.getElementById('reviewContainer');
+        const scoreSpan = document.getElementById('scoreDisplay');
+        const progressSpan = document.getElementById('progressText');
+
+        function renderQuestion(index) {
+            if (quizSubmitted) return;
+            const q = questions[index];
+            const selected = userAnswers[index];
+            
+            let html = `<div class="question-box">
+                <span class="q-num">Q${index+1} / ${totalQ}</span>
+                <div class="q-text">${q.q}</div>
+                <div class="options-grid">`;
+
+            q.options.forEach((opt, optIdx) => {
+                const selectedClass = (selected === optIdx) ? 'selected' : '';
+                html += `<div class="option-item ${selectedClass}" data-qidx="${index}" data-oidx="${optIdx}">
+                    <span class="option-prefix">${String.fromCharCode(65+optIdx)}</span>
+                    <span class="option-text">${opt}</span>
+                </div>`;
+            });
+            
+            html += `</div></div>`;
+            quizContainer.innerHTML = html;
+
+            // Add click listeners
+            document.querySelectorAll('.option-item').forEach(el => {
+                el.addEventListener('click', function() {
+                    if (quizSubmitted) return;
+                    const qidx = parseInt(this.dataset.qidx);
+                    const oidx = parseInt(this.dataset.oidx);
+                    
+                    // Remove selected from siblings
+                    this.parentNode.querySelectorAll('.option-item').forEach(opt => {
+                        opt.classList.remove('selected');
+                    });
+                    
+                    this.classList.add('selected');
+                    userAnswers[qidx] = oidx;
+                    updateScore();
+                });
+            });
+
+            progressSpan.innerText = `Question ${index+1} / ${totalQ}`;
+            updateScore();
+            updateNavButtons();
+        }
+
+        function updateScore() {
+            const answered = userAnswers.filter(a => a !== null).length;
+            scoreSpan.innerText = `${answered}/${totalQ}`;
+        }
+
+        function updateNavButtons() {
+            prevBtn.disabled = currentIndex === 0;
+            nextBtn.disabled = currentIndex === totalQ - 1;
+        }
+
+        prevBtn.addEventListener('click', () => {
+            if (currentIndex > 0 && !quizSubmitted) {
+                currentIndex--;
+                renderQuestion(currentIndex);
+            }
+        });
+
+        nextBtn.addEventListener('click', () => {
+            if (currentIndex < totalQ - 1 && !quizSubmitted) {
+                currentIndex++;
+                renderQuestion(currentIndex);
+            }
+        });
+
+        submitBtn.addEventListener('click', () => {
+            if (quizSubmitted) return;
+            
+            // Calculate score
+            let correctCount = 0;
+            for (let i = 0; i < totalQ; i++) {
+                if (userAnswers[i] !== null && userAnswers[i] === questions[i].correct) {
+                    correctCount++;
+                }
+            }
+            
+            quizSubmitted = true;
+            
+            // Disable option clicks
+            document.querySelectorAll('.option-item').forEach(el => {
+                el.style.pointerEvents = 'none';
+            });
+            
+            // Build review HTML
+            let reviewHtml = `<div class="review-title">
+                <i class="fas fa-check-circle"></i> 
+                Your Score: ${correctCount}/${totalQ}
+            </div>`;
+            
+            for (let i = 0; i < totalQ; i++) {
+                const q = questions[i];
+                const userChoice = userAnswers[i];
+                const isCorrect = (userChoice === q.correct);
+                const statusClass = isCorrect ? 'review-correct' : 'review-wrong';
+                const correctLetter = String.fromCharCode(65 + q.correct);
+                const userLetter = userChoice !== null ? String.fromCharCode(65 + userChoice) : 'Not answered';
+                
+                reviewHtml += `<div class="review-item ${statusClass}">
+                    <div class="review-question">Q${i+1}: ${q.q.substring(0, 80)}...</div>
+                    <div class="review-meta">
+                        <span><span class="review-answer">Your answer:</span> ${userLetter}</span>
+                        <span><span class="review-answer">Correct:</span> ${correctLetter}</span>
+                    </div>
+                    <div class="review-exp">${q.explanation}</div>
+                </div>`;
+            }
+            
+            reviewHtml += `<div style="text-align:center;"><span class="score-final">${correctCount}/${totalQ}</span></div>`;
+            reviewContainer.innerHTML = reviewHtml;
+            reviewContainer.classList.remove('hide');
+            
+            submitBtn.disabled = true;
+            submitBtn.innerText = 'Quiz Submitted';
+            
+            // Scroll to review
+            reviewContainer.scrollIntoView({ behavior: 'smooth' });
+        });
+
+        // Initialize
+        renderQuestion(0);
+    </script>
+</body>
+</html>

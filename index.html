@@ -1,0 +1,1322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MedCore · Simplifying Clinical Medicine</title>
+    <!-- Font Awesome 6 (Free) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <!-- Google Fonts: Montserrat + Open Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+    
+    <!-- ========== PWA MANIFEST AND META TAGS ========== -->
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#002147">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="MedCore">
+    <link rel="apple-touch-icon" href="/icons/icon-152x152.png">
+    <!-- ========== END PWA TAGS ========== -->
+    
+    <style>
+        /* ---------- COLOR PALETTE ---------- 
+        Oxford Blue / Midnight Blue: #002147
+        Royal Blue: #1E5F8E
+        Bondi Blue / Robin Egg Blue: #0095B7
+        Slate Blue: #2C3E4F
+        Cloud Grey: #F5F7FA
+        Border Grey: #E5E9F0
+        */
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Open Sans', sans-serif;
+            color: #2C3E4F;
+            line-height: 1.6;
+            background-color: #FFFFFF;
+        }
+
+        h1, h2, h3, h4, h5 {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 600;
+            color: #002147;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* ---------- BUTTONS ---------- */
+        .btn {
+            display: inline-block;
+            padding: 12px 28px;
+            border-radius: 8px;
+            font-weight: 600;
+            font-family: 'Montserrat', sans-serif;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            border: none;
+            font-size: 0.95rem;
+        }
+
+        .btn-primary {
+            background-color: #1E5F8E;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background-color: #134674;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(30, 95, 142, 0.2);
+        }
+
+        .btn-secondary {
+            background-color: transparent;
+            color: #002147;
+            border: 2px solid #002147;
+        }
+
+        .btn-secondary:hover {
+            background-color: #002147;
+            color: white;
+        }
+
+        .btn-small {
+            display: inline-block;
+            padding: 6px 16px;
+            background: #1E5F8E;
+            color: white;
+            text-decoration: none;
+            border-radius: 6px;
+            font-weight: 500;
+            font-size: 0.85rem;
+            transition: all 0.3s ease;
+            border: none;
+        }
+
+        .btn-small:hover {
+            background: #134674;
+            transform: translateY(-2px);
+        }
+
+        .btn-outline {
+            display: inline-block;
+            padding: 6px 16px;
+            background: transparent;
+            color: #002147;
+            text-decoration: none;
+            border-radius: 6px;
+            font-size: 0.85rem;
+            border: 2px solid #002147;
+            transition: all 0.3s ease;
+        }
+
+        .btn-outline:hover {
+            background: #002147;
+            color: white;
+        }
+
+        /* ---------- HEADER & NAV ---------- */
+        header {
+            background-color: #FFFFFF;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.02);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-bottom: 1px solid #E5E9F0;
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 0;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        .logo .med {
+            color: #002147;
+        }
+
+        .logo .core {
+            color: #0095B7;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+            align-items: center;
+        }
+
+        .nav-links a {
+            font-weight: 500;
+            transition: color 0.3s;
+            color: #2C3E4F;
+        }
+
+        .nav-links a:hover {
+            color: #1E5F8E;
+        }
+
+        .menu-icon {
+            display: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: #002147;
+        }
+
+        /* ---------- HERO SECTION ---------- */
+        .hero {
+            background: linear-gradient(135deg, #F5F7FA 0%, #FFFFFF 100%);
+            padding: 80px 0;
+        }
+
+        .hero .container {
+            display: flex;
+            align-items: center;
+            gap: 50px;
+        }
+
+        .hero-content {
+            flex: 1;
+        }
+
+        .hero-content h1 {
+            font-size: 2.8rem;
+            line-height: 1.2;
+            margin-bottom: 20px;
+            color: #002147;
+        }
+
+        .hero-content p {
+            font-size: 1.2rem;
+            color: #2C3E4F;
+            margin-bottom: 30px;
+            max-width: 500px;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .hero-image {
+            flex: 1;
+            text-align: center;
+        }
+
+        .hero-image i {
+            font-size: 15rem;
+            color: #0095B7;
+            opacity: 0.15;
+        }
+
+        /* ---------- MISSION SECTION ---------- */
+        .mission {
+            background: #F5F7FA;
+            padding: 60px 0;
+            text-align: center;
+            border-bottom: 1px solid #E5E9F0;
+        }
+
+        .mission h2 {
+            font-size: 2rem;
+            margin-bottom: 20px;
+            color: #002147;
+        }
+
+        .mission p {
+            max-width: 700px;
+            margin: 0 auto;
+            color: #2C3E4F;
+            font-size: 1.1rem;
+        }
+
+        .mission i {
+            color: #0095B7;
+            margin-right: 10px;
+        }
+
+        /* ---------- MAIN CARDS SECTION ---------- */
+        .main-cards-section {
+            padding: 80px 0;
+            background: #FFFFFF;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .section-title h2 {
+            font-size: 2.2rem;
+            margin-bottom: 15px;
+            color: #002147;
+        }
+
+        .section-title p {
+            color: #2C3E4F;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .main-cards-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 30px;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .main-card {
+            border-radius: 16px;
+            padding: 40px 30px;
+            text-align: center;
+            cursor: pointer;
+            box-shadow: 0 5px 20px rgba(0, 33, 71, 0.05);
+            transition: all 0.3s ease;
+            border: 1px solid #E5E9F0;
+            background: #FFFFFF;
+        }
+
+        .main-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(30, 95, 142, 0.1);
+            border-color: #1E5F8E;
+        }
+
+        .main-card i {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            color: #1E5F8E;
+        }
+
+        .main-card h3 {
+            color: #002147;
+            font-size: 2rem;
+            margin-bottom: 10px;
+        }
+
+        .main-card p {
+            color: #2C3E4F;
+            margin-bottom: 20px;
+        }
+
+        .main-card span {
+            color: #0095B7;
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+
+        /* ---------- EXPANDED CONTENT ---------- */
+        .expanded-content {
+            margin-top: 50px;
+        }
+
+        .section-heading {
+            color: #002147;
+            margin-bottom: 30px;
+            font-size: 1.8rem;
+            border-left: 4px solid #0095B7;
+            padding-left: 20px;
+        }
+
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+        }
+
+        .card {
+            background: #FFFFFF;
+            border-radius: 12px;
+            padding: 25px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.02);
+            border: 1px solid #E5E9F0;
+            transition: all 0.3s;
+            text-align: center;
+        }
+
+        .card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(30, 95, 142, 0.05);
+            border-color: #1E5F8E;
+        }
+
+        .card i {
+            font-size: 2.2rem;
+            color: #1E5F8E;
+            margin-bottom: 15px;
+        }
+
+        .card h4 {
+            margin-bottom: 10px;
+            color: #002147;
+        }
+
+        .card p {
+            color: #2C3E4F;
+            margin-bottom: 20px;
+            font-size: 0.9rem;
+        }
+
+        /* ---------- YEAR CARDS ---------- */
+        .year-cards-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        .year-card {
+            background: #F5F7FA;
+            border-radius: 10px;
+            padding: 20px 10px;
+            text-align: center;
+            cursor: pointer;
+            border: 1px solid #E5E9F0;
+            transition: all 0.3s;
+        }
+
+        .year-card:hover {
+            border-color: #1E5F8E;
+            background: #FFFFFF;
+        }
+
+        .year-card i {
+            font-size: 1.8rem;
+            color: #1E5F8E;
+            margin-bottom: 10px;
+        }
+
+        .year-card h4 {
+            margin-bottom: 5px;
+            font-size: 1rem;
+            color: #002147;
+        }
+
+        .year-card span {
+            color: #2C3E4F;
+            font-size: 0.75rem;
+        }
+
+        .year-card.highlighted {
+            background: #FFFFFF;
+            border: 2px solid #0095B7;
+        }
+
+        /* ---------- BLOCKS GRID ---------- */
+        .blocks-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        .block-card {
+            background: #FFFFFF;
+            border-radius: 10px;
+            padding: 20px 10px;
+            text-align: center;
+            cursor: pointer;
+            border: 1px solid #E5E9F0;
+            transition: all 0.3s;
+        }
+
+        .block-card:hover {
+            border-color: #1E5F8E;
+        }
+
+        .block-card i {
+            font-size: 1.8rem;
+            color: #1E5F8E;
+            margin-bottom: 10px;
+        }
+
+        .block-card h5 {
+            margin: 5px 0;
+            font-size: 1rem;
+            color: #002147;
+        }
+
+        .block-card.highlighted {
+            background: #F5F7FA;
+            border: 2px solid #0095B7;
+        }
+
+        /* ---------- SUBJECTS GRID ---------- */
+        .subjects-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .subject-card {
+            background: #F5F7FA;
+            border-radius: 10px;
+            padding: 20px;
+            text-align: center;
+            border: 1px solid #E5E9F0;
+            transition: all 0.3s;
+        }
+
+        .subject-card:hover {
+            border-color: #1E5F8E;
+            background: #FFFFFF;
+        }
+
+        .subject-card i {
+            font-size: 1.8rem;
+            color: #1E5F8E;
+            margin-bottom: 10px;
+        }
+
+        .subject-card h5 {
+            font-size: 1rem;
+            margin-bottom: 15px;
+            color: #002147;
+        }
+
+        .subject-card.highlighted {
+            background: #FFFFFF;
+            border: 2px solid #0095B7;
+        }
+
+        /* ---------- BLOCK CONTENT ---------- */
+        .block-content {
+            margin-top: 30px;
+            padding: 25px;
+            background: #FFFFFF;
+            border-radius: 12px;
+            border: 1px solid #E5E9F0;
+        }
+
+        .block-content h5 {
+            color: #002147;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            font-size: 1.2rem;
+        }
+
+        .block-content h5 i {
+            color: #0095B7;
+            margin-right: 10px;
+        }
+
+        .year-subjects {
+            margin-top: 30px;
+            padding: 25px;
+            background: #F5F7FA;
+            border-radius: 12px;
+            border: 1px solid #E5E9F0;
+        }
+
+        .year-subjects h4 {
+            color: #002147;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+        }
+
+        .year-subjects h4 i {
+            color: #0095B7;
+            margin-right: 10px;
+        }
+
+        .coming-soon {
+            color: #2C3E4F;
+            font-size: 0.85rem;
+            background: #E5E9F0;
+            padding: 5px 15px;
+            border-radius: 6px;
+            display: inline-block;
+        }
+
+        /* ---------- CLINICAL SERIES SECTION ---------- */
+        .clinical-series {
+            background: #F5F7FA;
+            padding: 60px 0;
+            border-top: 1px solid #E5E9F0;
+            border-bottom: 1px solid #E5E9F0;
+        }
+
+        .clinical-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .clinical-card {
+            background: white;
+            border-radius: 16px;
+            padding: 30px;
+            text-align: center;
+            border: 1px solid #E5E9F0;
+            transition: all 0.3s;
+        }
+
+        .clinical-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(30, 95, 142, 0.1);
+            border-color: #1E5F8E;
+        }
+
+        .clinical-card i {
+            font-size: 2.5rem;
+            color: #1E5F8E;
+            margin-bottom: 20px;
+        }
+
+        .clinical-card h3 {
+            margin-bottom: 15px;
+            color: #002147;
+        }
+
+        .clinical-card p {
+            color: #2C3E4F;
+            margin-bottom: 20px;
+        }
+
+        /* ---------- CTA SECTION ---------- */
+        .cta {
+            background: #002147;
+            color: white;
+            padding: 80px 0;
+            text-align: center;
+        }
+
+        .cta h2 {
+            color: white;
+            font-size: 2.2rem;
+            margin-bottom: 15px;
+        }
+
+        .cta p {
+            color: #B0C4DE;
+            margin-bottom: 30px;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .cta .btn-primary {
+            background-color: #0095B7;
+            color: white;
+        }
+
+        .cta .btn-primary:hover {
+            background-color: #007A99;
+            box-shadow: 0 5px 15px rgba(0, 149, 183, 0.3);
+        }
+
+        /* ---------- HIGH-YIELD VAULT ---------- */
+        .vault-section {
+            padding: 60px 0;
+            background: white;
+        }
+
+        .vault-header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .vault-header h2 {
+            font-size: 2.2rem;
+            color: #002147;
+            margin-bottom: 15px;
+        }
+
+        .vault-header p {
+            color: #2C3E4F;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .vault-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+        }
+
+        .vault-item {
+            background: #F5F7FA;
+            border-radius: 12px;
+            padding: 25px 15px;
+            text-align: center;
+            border: 1px solid #E5E9F0;
+            transition: all 0.3s;
+        }
+
+        .vault-item:hover {
+            border-color: #1E5F8E;
+            transform: translateY(-3px);
+        }
+
+        .vault-item i {
+            font-size: 2rem;
+            color: #1E5F8E;
+            margin-bottom: 15px;
+        }
+
+        .vault-item h4 {
+            color: #002147;
+            margin-bottom: 5px;
+            font-size: 1.1rem;
+        }
+
+        .vault-item p {
+            color: #2C3E4F;
+            font-size: 0.85rem;
+        }
+
+        /* ---------- FOOTER ---------- */
+        footer {
+            background-color: #002147;
+            color: #B0C4DE;
+            padding: 50px 0 20px;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-col h4 {
+            color: white;
+            margin-bottom: 20px;
+            font-size: 1.1rem;
+        }
+
+        .footer-col ul {
+            list-style: none;
+        }
+
+        .footer-col ul li {
+            margin-bottom: 10px;
+        }
+
+        .footer-col ul li a {
+            color: #B0C4DE;
+            transition: color 0.3s;
+        }
+
+        .footer-col ul li a:hover {
+            color: #0095B7;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .social-links a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 36px;
+            height: 36px;
+            background-color: rgba(255,255,255,0.05);
+            border-radius: 50%;
+            transition: background 0.3s;
+            color: white;
+        }
+
+        .social-links a:hover {
+            background-color: #0095B7;
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255,255,255,0.05);
+            font-size: 0.9rem;
+        }
+
+        .hide {
+            display: none;
+        }
+
+        /* ---------- RESPONSIVE ---------- */
+        @media (max-width: 768px) {
+            .navbar {
+                flex-wrap: wrap;
+            }
+
+            .menu-icon {
+                display: block;
+            }
+
+            .nav-links {
+                display: none;
+                width: 100%;
+                flex-direction: column;
+                gap: 15px;
+                padding: 20px 0;
+            }
+
+            .nav-links.active {
+                display: flex;
+            }
+
+            .hero .container {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .hero-content p {
+                margin-left: auto;
+                margin-right: auto;
+            }
+
+            .hero-buttons {
+                justify-content: center;
+            }
+
+            .hero-image i {
+                font-size: 10rem;
+            }
+
+            .main-cards-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .year-cards-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .blocks-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .subjects-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .clinical-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .vault-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <nav class="navbar">
+                <a href="#" class="logo">
+                    <span class="med">Med</span><span class="core">Core</span>
+                </a>
+                <div class="menu-icon" id="mobile-menu">
+                    <i class="fas fa-bars"></i>
+                </div>
+                <div class="nav-links" id="nav-links">
+                    <a href="#home">About</a>
+                    <a href="#clinical">Clinical Series</a>
+                    <a href="#vault">High-Yield Vault</a>
+                    <a href="#research">Research</a>
+                    <a href="#" class="btn-primary" style="padding: 8px 20px; border-radius: 6px;">Access the Vault</a>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <!-- Hero Section -->
+        <section class="hero" id="home">
+            <div class="container">
+                <div class="hero-content">
+                    <h1>Simplifying Clinical Medicine</h1>
+                    <p>Your hub for high-yield medical education, visual study notes, and clinical breakdowns. Designed for clarity, built for medical professionals and students.</p>
+                    <div class="hero-buttons">
+                        <a href="#vault" class="btn btn-primary">Access the Vault</a>
+                        <a href="#mission" class="btn btn-secondary">The MedCore Mission</a>
+                    </div>
+                </div>
+                <div class="hero-image">
+                    <i class="fas fa-stethoscope"></i>
+                </div>
+            </div>
+        </section>
+
+        <!-- Mission Section -->
+        <section class="mission" id="mission">
+            <div class="container">
+                <h2><i class="fas fa-bullseye"></i> The MedCore Mission</h2>
+                <p>To transform complex medical concepts into clear, visual, and high-yield learning resources that empower medical professionals and students to excel in their clinical journey.</p>
+            </div>
+        </section>
+
+        <!-- Main Cards Section -->
+        <section class="main-cards-section" id="mdcat">
+            <div class="container">
+                <div class="section-title">
+                    <h2>What do you want to study today?</h2>
+                    <p>Click on any card to explore resources and quizzes</p>
+                </div>
+                
+                <div class="main-cards-grid">
+                    <!-- MDCAT Main Card -->
+                    <div class="main-card" onclick="toggleMainCard('mdcat-content')">
+                        <i class="fas fa-pencil-alt"></i>
+                        <h3>MDCAT</h3>
+                        <p>Entry Test Preparation</p>
+                        <span><i class="fas fa-chevron-down"></i> Click to Expand</span>
+                    </div>
+                    
+                    <!-- Medical Studies Main Card -->
+                    <div class="main-card" onclick="toggleMainCard('medical-content')">
+                        <i class="fas fa-stethoscope"></i>
+                        <h3>Medical Studies</h3>
+                        <p>MBBS Curriculum (1st - Final Year)</p>
+                        <span><i class="fas fa-chevron-down"></i> Click to Expand</span>
+                    </div>
+                </div>
+
+                <!-- MDCAT Content -->
+                <div id="mdcat-content" class="expanded-content hide">
+                    <h3 class="section-heading">MDCAT Resources</h3>
+                    
+                    <div class="card-grid">
+                        <!-- Biology Card -->
+                        <div class="card" style="border: 2px solid #0095B7;">
+                            <i class="fas fa-dna"></i>
+                            <h4>Biology</h4>
+                            <p>2000+ MCQs, Past Papers, Topic-wise Tests</p>
+                            <div>
+                                <a href="#" class="btn-small">MCQs</a>
+                                <a href="#" class="btn-outline">Past Papers</a>
+                            </div>
+                        </div>
+                        
+                        <!-- Other Subjects Coming Soon -->
+                        <div class="card">
+                            <i class="fas fa-flask"></i>
+                            <h4>Chemistry</h4>
+                            <div style="text-align: center; padding: 20px 0;">
+                                <span class="coming-soon">Coming Soon</span>
+                            </div>
+                        </div>
+                        
+                        <div class="card">
+                            <i class="fas fa-atom"></i>
+                            <h4>Physics</h4>
+                            <div style="text-align: center; padding: 20px 0;">
+                                <span class="coming-soon">Coming Soon</span>
+                            </div>
+                        </div>
+                        
+                        <div class="card">
+                            <i class="fas fa-language"></i>
+                            <h4>English</h4>
+                            <div style="text-align: center; padding: 20px 0;">
+                                <span class="coming-soon">Coming Soon</span>
+                            </div>
+                        </div>
+                        
+                        <div class="card">
+                            <i class="fas fa-brain"></i>
+                            <h4>Logical Reasoning</h4>
+                            <div style="text-align: center; padding: 20px 0;">
+                                <span class="coming-soon">Coming Soon</span>
+                            </div>
+                        </div>
+                        
+                        <!-- Aggregate Calculator -->
+                        <div class="card" style="background: #F5F7FA;">
+                            <i class="fas fa-calculator"></i>
+                            <h4>Aggregate Calculator</h4>
+                            <p>Calculate your MDCAT merit</p>
+                            <a href="#" class="btn-small">Calculate Now</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Medical Studies Content -->
+                <div id="medical-content" class="expanded-content hide">
+                    
+                    <!-- Year Cards -->
+                    <div class="year-cards-grid">
+                        <div class="year-card" onclick="toggleYear('first-year-content')">
+                            <i class="fas fa-book"></i>
+                            <h4>1st Year</h4>
+                            <span><i class="fas fa-chevron-down"></i> Click</span>
+                        </div>
+                        <div class="year-card" onclick="toggleYear('second-year-content')">
+                            <i class="fas fa-heart"></i>
+                            <h4>2nd Year</h4>
+                            <span><i class="fas fa-chevron-down"></i> Click</span>
+                        </div>
+                        <div class="year-card" onclick="toggleYear('third-year-content')">
+                            <i class="fas fa-stethoscope"></i>
+                            <h4>3rd Year</h4>
+                            <span><i class="fas fa-chevron-down"></i> Click</span>
+                        </div>
+                        <div class="year-card highlighted" onclick="toggleYear('fourth-year-content')">
+                            <i class="fas fa-user-md"></i>
+                            <h4>4th Year</h4>
+                            <span><i class="fas fa-chevron-down"></i> Click</span>
+                        </div>
+                        <div class="year-card" onclick="toggleYear('final-year-content')">
+                            <i class="fas fa-graduation-cap"></i>
+                            <h4>Final Year</h4>
+                            <span><i class="fas fa-chevron-down"></i> Click</span>
+                        </div>
+                    </div>
+
+                    <!-- Year Content Sections -->
+                    <div id="first-year-content" class="year-subjects hide">
+                        <h4><i class="fas fa-book-open"></i> 1st Year MBBS</h4>
+                        <div style="text-align: center; padding: 40px; background: white; border-radius: 8px;">
+                            <i class="fas fa-tools" style="font-size: 4rem; color: #B0C4DE; margin-bottom: 20px;"></i>
+                            <h5 style="color: #002147; margin-bottom: 10px;">Resources Coming Soon</h5>
+                            <p style="color: #2C3E4F;">We're preparing comprehensive study materials for 1st Year.</p>
+                            <span class="coming-soon">Stay Tuned!</span>
+                        </div>
+                    </div>
+
+                    <div id="second-year-content" class="year-subjects hide">
+                        <h4><i class="fas fa-book-open"></i> 2nd Year MBBS</h4>
+                        <div style="text-align: center; padding: 40px; background: white; border-radius: 8px;">
+                            <i class="fas fa-tools" style="font-size: 4rem; color: #B0C4DE; margin-bottom: 20px;"></i>
+                            <h5 style="color: #002147; margin-bottom: 10px;">Resources Coming Soon</h5>
+                            <p style="color: #2C3E4F;">We're preparing comprehensive study materials for 2nd Year.</p>
+                            <span class="coming-soon">Stay Tuned!</span>
+                        </div>
+                    </div>
+
+                    <div id="third-year-content" class="year-subjects hide">
+                        <h4><i class="fas fa-book-open"></i> 3rd Year MBBS</h4>
+                        <div style="text-align: center; padding: 40px; background: white; border-radius: 8px;">
+                            <i class="fas fa-tools" style="font-size: 4rem; color: #B0C4DE; margin-bottom: 20px;"></i>
+                            <h5 style="color: #002147; margin-bottom: 10px;">Resources Coming Soon</h5>
+                            <p style="color: #2C3E4F;">We're preparing comprehensive study materials for 3rd Year.</p>
+                            <span class="coming-soon">Stay Tuned!</span>
+                        </div>
+                    </div>
+
+                    <!-- 4TH YEAR -->
+                    <div id="fourth-year-content" class="year-subjects hide">
+                        <h4><i class="fas fa-book-open"></i> 4th Year MBBS Blocks</h4>
+                        
+                        <div style="margin-bottom: 30px;">
+                            <div class="blocks-grid">
+                                <div class="block-card highlighted" onclick="toggleBlock('block-j')">
+                                    <i class="fas fa-cube"></i>
+                                    <h5>Block J</h5>
+                                    <span style="color: #2C3E4F; font-size: 0.75rem;"><i class="fas fa-chevron-down"></i> Click</span>
+                                </div>
+                                <div class="block-card" onclick="toggleBlock('block-k')">
+                                    <i class="fas fa-cube"></i>
+                                    <h5>Block K</h5>
+                                    <span style="color: #2C3E4F; font-size: 0.75rem;"><i class="fas fa-chevron-down"></i> Click</span>
+                                </div>
+                                <div class="block-card" onclick="toggleBlock('block-l')">
+                                    <i class="fas fa-cube"></i>
+                                    <h5>Block L</h5>
+                                    <span style="color: #2C3E4F; font-size: 0.75rem;"><i class="fas fa-chevron-down"></i> Click</span>
+                                </div>
+                                <div class="block-card" onclick="toggleBlock('block-m1')">
+                                    <i class="fas fa-cube"></i>
+                                    <h5>Block M1</h5>
+                                    <span style="color: #2C3E4F; font-size: 0.75rem;"><i class="fas fa-chevron-down"></i> Click</span>
+                                </div>
+                                <div class="block-card" onclick="toggleBlock('block-m2')">
+                                    <i class="fas fa-cube"></i>
+                                    <h5>Block M2</h5>
+                                    <span style="color: #2C3E4F; font-size: 0.75rem;"><i class="fas fa-chevron-down"></i> Click</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Block J Content -->
+                        <div id="block-j" class="block-content hide">
+                            <h5><i class="fas fa-cube"></i> Block J - Neurosciences-II Module</h5>
+                            
+                            <div class="subjects-grid">
+                                <div class="subject-card highlighted">
+                                    <i class="fas fa-capsules"></i>
+                                    <h5>Pharmacology</h5>
+                                    <a href="pharmacology-quiz.html" class="btn-small">Take Quiz</a>
+                                </div>
+                                <div class="subject-card">
+                                    <i class="fas fa-microscope"></i>
+                                    <h5>Pathology</h5>
+                                    <a href="pathology-quiz.html" class="btn-small">Take Quiz</a>
+                                </div>
+                                <div class="subject-card">
+                                    <i class="fas fa-balance-scale"></i>
+                                    <h5>Forensic Medicine</h5>
+                                    <a href="forensic-quiz.html" class="btn-small">Take Quiz</a>
+                                </div>
+                                <div class="subject-card">
+                                    <i class="fas fa-users"></i>
+                                    <h5>Community Medicine</h5>
+                                    <a href="community-quiz.html" class="btn-small">Take Quiz</a>
+                                </div>
+                                <div class="subject-card">
+                                    <i class="fas fa-heart"></i>
+                                    <h5>Medicine</h5>
+                                    <a href="medicine-quiz.html" class="btn-small">Take Quiz</a>
+                                </div>
+                                <div class="subject-card">
+                                    <i class="fas fa-stethoscope"></i>
+                                    <h5>Minor Subjects</h5>
+                                    <a href="minor-quiz.html" class="btn-small">Take Quiz</a>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Other Blocks Coming Soon -->
+                        <div id="block-k" class="block-content hide">
+                            <h5><i class="fas fa-cube"></i> Block K - GIT & Hapatobiliary-II Module</h5>
+                            <div style="text-align: center; padding: 30px;">
+                                <i class="fas fa-tools" style="font-size: 3rem; color: #B0C4DE; margin-bottom: 15px;"></i>
+                                <p style="color: #2C3E4F;">Resources for Block K are being prepared.</p>
+                                <span class="coming-soon">Coming Soon</span>
+                            </div>
+                        </div>
+
+                        <div id="block-l" class="block-content hide">
+                            <h5><i class="fas fa-cube"></i> Block L - Renal-2+Endocrine & Reproduction-2 Modules</h5>
+                            <div style="text-align: center; padding: 30px;">
+                                <i class="fas fa-tools" style="font-size: 3rem; color: #B0C4DE; margin-bottom: 15px;"></i>
+                                <p style="color: #2C3E4F;">Resources for Block L are being prepared.</p>
+                                <span class="coming-soon">Coming Soon</span>
+                            </div>
+                        </div>
+
+                        <div id="block-m1" class="block-content hide">
+                            <h5><i class="fas fa-cube"></i> Block M1 - ENT</h5>
+                            <div style="text-align: center; padding: 30px;">
+                                <i class="fas fa-tools" style="font-size: 3rem; color: #B0C4DE; margin-bottom: 15px;"></i>
+                                <p style="color: #2C3E4F;">Resources for Block M1 are being prepared.</p>
+                                <span class="coming-soon">Coming Soon</span>
+                            </div>
+                        </div>
+
+                        <div id="block-m2" class="block-content hide">
+                            <h5><i class="fas fa-cube"></i> Block M2 - Eye</h5>
+                            <div style="text-align: center; padding: 30px;">
+                                <i class="fas fa-tools" style="font-size: 3rem; color: #B0C4DE; margin-bottom: 15px;"></i>
+                                <p style="color: #2C3E4F;">Resources for Block M2 are being prepared.</p>
+                                <span class="coming-soon">Coming Soon</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Final Year -->
+                    <div id="final-year-content" class="year-subjects hide">
+                        <h4><i class="fas fa-book-open"></i> Final Year MBBS</h4>
+                        <div style="text-align: center; padding: 40px; background: white; border-radius: 8px;">
+                            <i class="fas fa-tools" style="font-size: 4rem; color: #B0C4DE; margin-bottom: 20px;"></i>
+                            <h5 style="color: #002147; margin-bottom: 10px;">Resources Coming Soon</h5>
+                            <p style="color: #2C3E4F;">We're preparing comprehensive study materials for Final Year.</p>
+                            <span class="coming-soon">Stay Tuned!</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Clinical Series Section -->
+        <section class="clinical-series" id="clinical">
+            <div class="container">
+                <div class="section-title">
+                    <h2>Clinical Series</h2>
+                    <p>Comprehensive clinical breakdowns for medical professionals</p>
+                </div>
+                <div class="clinical-grid">
+                    <div class="clinical-card">
+                        <i class="fas fa-heartbeat"></i>
+                        <h3>Cardiology</h3>
+                        <p>ECG interpretation, heart sounds, clinical cases</p>
+                        <a href="#" class="btn-small">Coming Soon</a>
+                    </div>
+                    <div class="clinical-card">
+                        <i class="fas fa-lungs"></i>
+                        <h3>Pulmonology</h3>
+                        <p>Respiratory physiology, breath sounds, case studies</p>
+                        <a href="#" class="btn-small">Coming Soon</a>
+                    </div>
+                    <div class="clinical-card">
+                        <i class="fas fa-brain"></i>
+                        <h3>Neurology</h3>
+                        <p>Neuroanatomy, localizing lesions, clinical scenarios</p>
+                        <a href="#" class="btn-small">Coming Soon</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- High-Yield Vault Section -->
+        <section class="vault-section" id="vault">
+            <div class="container">
+                <div class="vault-header">
+                    <h2>High-Yield Vault</h2>
+                    <p>Quick access to essential medical knowledge</p>
+                </div>
+                <div class="vault-grid">
+                    <div class="vault-item">
+                        <i class="fas fa-tablets"></i>
+                        <h4>Pharmacology</h4>
+                        <p>Drug classifications & mechanisms</p>
+                    </div>
+                    <div class="vault-item">
+                        <i class="fas fa-dna"></i>
+                        <h4>Pathology</h4>
+                        <p>Disease processes & histology</p>
+                    </div>
+                    <div class="vault-item">
+                        <i class="fas fa-heart"></i>
+                        <h4>Medicine</h4>
+                        <p>Clinical presentations & management</p>
+                    </div>
+                    <div class="vault-item">
+                        <i class="fas fa-flask"></i>
+                        <h4>Microbiology</h4>
+                        <p>Organisms & infections</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Call to Action -->
+        <section class="cta" id="research">
+            <div class="container">
+                <h2>Ready to transform your medical education?</h2>
+                <p>Join thousands of medical professionals and students using MedCore for high-yield learning.</p>
+                <a href="#" class="btn btn-primary">Access the Vault</a>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-col">
+                    <h4>MedCore</h4>
+                    <p>Simplifying clinical medicine for students and professionals.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="#">About Us</a></li>
+                        <li><a href="#">Clinical Series</a></li>
+                        <li><a href="#">High-Yield Vault</a></li>
+                        <li><a href="#">Research</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Resources</h4>
+                    <ul>
+                        <li><a href="#">MDCAT Prep</a></li>
+                        <li><a href="#">Medical Notes</a></li>
+                        <li><a href="#">Video Lectures</a></li>
+                        <li><a href="#">Blog</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Contact</h4>
+                    <ul>
+                        <li><i class="fas fa-envelope"></i> info@medcore.com</li>
+                        <li><i class="fas fa-phone"></i> +92 300 1234567</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2026 MedCore. All rights reserved. Simplifying Clinical Medicine.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Existing JavaScript -->
+    <script>
+        // Mobile menu toggle
+        const menuIcon = document.getElementById('mobile-menu');
+        const navLinks = document.getElementById('nav-links');
+
+        menuIcon.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+        });
+
+        // Toggle functions
+        function toggleMainCard(cardId) {
+            const card = document.getElementById(cardId);
+            card.classList.toggle('hide');
+        }
+
+        function toggleYear(yearId) {
+            const year = document.getElementById(yearId);
+            year.classList.toggle('hide');
+        }
+
+        function toggleBlock(blockId) {
+            const block = document.getElementById(blockId);
+            block.classList.toggle('hide');
+        }
+
+        // Smooth scrolling
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+    </script>
+    
+    <!-- ========== PWA SERVICE WORKER ========== -->
+    <script>
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', function() {
+                navigator.serviceWorker.register('/sw.js').then(function(registration) {
+                    console.log('✅ MedCore PWA installed successfully! You can now add to home screen.');
+                }, function(err) {
+                    console.log('❌ PWA installation failed: ', err);
+                });
+            });
+        }
+    </script>
+    <!-- ========== END PWA SERVICE WORKER ========== -->
+    
+</body>
+</html>
